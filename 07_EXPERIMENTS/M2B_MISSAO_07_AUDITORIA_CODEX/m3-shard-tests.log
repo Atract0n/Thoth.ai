@@ -1,0 +1,72 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\llipper.ink\AppData\Local\Temp\thoth-m07-33c0abe822984cc590d2f062a34b0649\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\_M3_WORKSPACE
+configfile: pyproject.toml
+plugins: hypothesis-6.170.34, anyio-4.16.0
+collecting ... collected 16 items
+
+06_TRAINING/m3/tests/test_byte_bpe.py::test_deterministic_frozen_roundtrip_and_tie_break FAILED [  6%]
+06_TRAINING/m3/tests/test_byte_bpe.py::test_tokenizer_shard_integration PASSED [ 12%]
+06_TRAINING/m3/tests/test_byte_bpe.py::test_rejects_non_nfc_training_material PASSED [ 18%]
+06_TRAINING/m3/tests/test_token_shard.py::test_document_mode_and_persistent_resume PASSED [ 25%]
+06_TRAINING/m3/tests/test_token_shard.py::test_packed_mode_keeps_eos_boundary PASSED [ 31%]
+06_TRAINING/m3/tests/test_token_shard.py::test_fails_closed_on_tampering[tokens.bin] PASSED [ 37%]
+06_TRAINING/m3/tests/test_token_shard.py::test_fails_closed_on_tampering[offsets.npy] PASSED [ 43%]
+06_TRAINING/m3/tests/test_token_shard.py::test_fails_closed_on_tampering[manifest.json] PASSED [ 50%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents0] PASSED [ 56%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents1] PASSED [ 62%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents2] PASSED [ 68%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents3] PASSED [ 75%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents4] PASSED [ 81%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents5] PASSED [ 87%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents6] PASSED [ 93%]
+06_TRAINING/m3/tests/test_token_shard.py::test_shard_feeds_real_thoth_model_and_masks_padding PASSED [100%]
+
+================================== FAILURES ===================================
+______________ test_deterministic_frozen_roundtrip_and_tie_break ______________
+
+    def test_deterministic_frozen_roundtrip_and_tie_break():
+        train = json.dumps(["ab", "ac", "Café!", "Ação 123456"], ensure_ascii=False).encode()
+        model = fit_train(train, vocabulary_size=261)
+>       assert model.merges == ((ord("a") + 4, ord("b") + 4),)
+E       assert ((53, 54),) == ((101, 102),)
+E         
+E         At index 0 diff: (53, 54) != (101, 102)
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E               (
+E         -         101,
+E         ?         ^^^
+E         +         53,
+E         ?         ^^
+E         -         102,
+E         ?         ^^^
+E         +         54,
+E         ?         ^^
+E               ),
+E           )
+
+06_TRAINING\m3\tests\test_byte_bpe.py:16: AssertionError
+- generated xml file: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\07_EXPERIMENTS\M2B_MISSAO_07_AUDITORIA_CODEX\m3-shard-tests.xml -
+=========================== short test summary info ===========================
+FAILED 06_TRAINING/m3/tests/test_byte_bpe.py::test_deterministic_frozen_roundtrip_and_tie_break - assert ((53, 54),) == ((101, 102),)
+  
+  At index 0 diff: (53, 54) != (101, 102)
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    (
+        (
+  -         101,
+  ?         ^^^
+  +         53,
+  ?         ^^
+  -         102,
+  ?         ^^^
+  +         54,
+  ?         ^^
+        ),
+    )
+======================== 1 failed, 15 passed in 11.10s ========================

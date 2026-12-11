@@ -1,0 +1,351 @@
+{
+  "contract_version": "0.7.0-draft",
+  "engine_version": "0.7.0.dev7",
+  "environment": {
+    "cpu_count": 8,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "python_version": "3.15.1",
+    "rss_end_mib": 0.0,
+    "rss_start_mib": 0.0,
+    "torch_loaded": false
+  },
+  "metric_1_and_2_inference_latency_and_ram": {
+    "depth5_chain_dag": {
+      "iterations": 100,
+      "max_ms": 23.7167,
+      "mean_ms": 10.7714,
+      "p50_ms": 9.6106,
+      "p95_ms": 18.2624,
+      "peak_tracemalloc_kib": 38.44
+    },
+    "finite_identifiability_81_hyps": {
+      "iterations": 100,
+      "max_ms": 5.3089,
+      "mean_ms": 3.5883,
+      "p50_ms": 3.3904,
+      "p95_ms": 4.1957,
+      "peak_tracemalloc_kib": 5.16
+    },
+    "single_boolean_slot": {
+      "iterations": 100,
+      "max_ms": 4.4457,
+      "mean_ms": 2.1453,
+      "p50_ms": 1.7811,
+      "p95_ms": 3.5998,
+      "peak_tracemalloc_kib": 32.17
+    },
+    "temporal_20_slices_undercuts": {
+      "iterations": 100,
+      "max_ms": 216.5545,
+      "mean_ms": 144.2595,
+      "p50_ms": 140.5175,
+      "p95_ms": 188.1941,
+      "peak_tracemalloc_kib": 507.33
+    }
+  },
+  "metric_3_and_4_scaling_by_intervals_n_m": [
+    {
+      "bit_length_B": 16,
+      "n_equals_m": 10,
+      "neg_cover_ms": 0.154,
+      "neg_ops_per_mlog2m": 1.866,
+      "neg_peak_kib": 0.58,
+      "neg_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 5,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 57,
+        "slice_evaluations": 0
+      },
+      "pos_ops_per_nlog2n": 0.602,
+      "pos_peak_kib": 0.4,
+      "pos_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 0,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 20,
+        "slice_evaluations": 0
+      },
+      "pos_witness_ms": 0.137
+    },
+    {
+      "bit_length_B": 16,
+      "n_equals_m": 100,
+      "neg_cover_ms": 2.214,
+      "neg_ops_per_mlog2m": 1.117,
+      "neg_peak_kib": 9.4,
+      "neg_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 49,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 693,
+        "slice_evaluations": 0
+      },
+      "pos_ops_per_nlog2n": 0.301,
+      "pos_peak_kib": 1.12,
+      "pos_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 0,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 200,
+        "slice_evaluations": 0
+      },
+      "pos_witness_ms": 1.027
+    },
+    {
+      "bit_length_B": 16,
+      "n_equals_m": 1000,
+      "neg_cover_ms": 18.205,
+      "neg_ops_per_mlog2m": 0.902,
+      "neg_peak_kib": 133.11,
+      "neg_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 499,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 8490,
+        "slice_evaluations": 0
+      },
+      "pos_ops_per_nlog2n": 0.201,
+      "pos_peak_kib": 8.87,
+      "pos_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 0,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 2000,
+        "slice_evaluations": 0
+      },
+      "pos_witness_ms": 4.018
+    },
+    {
+      "bit_length_B": 16,
+      "n_equals_m": 5000,
+      "neg_cover_ms": 97.357,
+      "neg_ops_per_mlog2m": 0.865,
+      "neg_peak_kib": 633.95,
+      "neg_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 2543,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 50603,
+        "slice_evaluations": 0
+      },
+      "pos_ops_per_nlog2n": 0.163,
+      "pos_peak_kib": 41.12,
+      "pos_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 0,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 10000,
+        "slice_evaluations": 0
+      },
+      "pos_witness_ms": 24.693
+    },
+    {
+      "bit_length_B": 16,
+      "n_equals_m": 10000,
+      "neg_cover_ms": 185.674,
+      "neg_ops_per_mlog2m": 0.849,
+      "neg_peak_kib": 1230.29,
+      "neg_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 5172,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 107581,
+        "slice_evaluations": 0
+      },
+      "pos_ops_per_nlog2n": 0.151,
+      "pos_peak_kib": 83.4,
+      "pos_telemetry": {
+        "cell_evaluations": 0,
+        "dag_edge_traversals": 0,
+        "dag_slot_visits": 0,
+        "greedy_cover_steps": 0,
+        "heap_operations": 0,
+        "max_rational_bit_length": 20,
+        "memo_hits": 0,
+        "memo_misses": 0,
+        "rational_comparisons": 20000,
+        "slice_evaluations": 0
+      },
+      "pos_witness_ms": 47.656
+    }
+  ],
+  "metric_5_scaling_by_rational_bit_length_B": [
+    {
+      "n_equals_m": 500,
+      "neg_cover_ms": 7.633,
+      "neg_rational_comparisons": 4042,
+      "observed_max_rational_bit_length": 20,
+      "pos_rational_comparisons": 1000,
+      "pos_witness_ms": 3.249,
+      "target_bit_length_B": 16
+    },
+    {
+      "n_equals_m": 500,
+      "neg_cover_ms": 4.906,
+      "neg_rational_comparisons": 4021,
+      "observed_max_rational_bit_length": 68,
+      "pos_rational_comparisons": 1000,
+      "pos_witness_ms": 3.351,
+      "target_bit_length_B": 64
+    },
+    {
+      "n_equals_m": 500,
+      "neg_cover_ms": 4.57,
+      "neg_rational_comparisons": 4361,
+      "observed_max_rational_bit_length": 260,
+      "pos_rational_comparisons": 1000,
+      "pos_witness_ms": 1.923,
+      "target_bit_length_B": 256
+    },
+    {
+      "n_equals_m": 500,
+      "neg_cover_ms": 7.09,
+      "neg_rational_comparisons": 3911,
+      "observed_max_rational_bit_length": 1028,
+      "pos_rational_comparisons": 1000,
+      "pos_witness_ms": 2.081,
+      "target_bit_length_B": 1024
+    }
+  ],
+  "metric_6_sqlite_retrieval_vs_in_memory_and_selective_subgraph": [
+    {
+      "in_memory_query_eval_mean_ms": 1.2477,
+      "in_memory_query_eval_p95_ms": 2.1971,
+      "relevant_ancestor_slots_visited_per_query": 3,
+      "sqlite_file_size_kib": 204.0,
+      "sqlite_snapshot_load_mean_ms": 8.409,
+      "sqlite_snapshot_load_p95_ms": 10.584,
+      "total_kb_propositions": 25
+    },
+    {
+      "in_memory_query_eval_mean_ms": 1.2218,
+      "in_memory_query_eval_p95_ms": 2.0121,
+      "relevant_ancestor_slots_visited_per_query": 3,
+      "sqlite_file_size_kib": 508.0,
+      "sqlite_snapshot_load_mean_ms": 18.043,
+      "sqlite_snapshot_load_p95_ms": 20.518,
+      "total_kb_propositions": 100
+    },
+    {
+      "in_memory_query_eval_mean_ms": 1.2466,
+      "in_memory_query_eval_p95_ms": 2.5595,
+      "relevant_ancestor_slots_visited_per_query": 3,
+      "sqlite_file_size_kib": 1128.0,
+      "sqlite_snapshot_load_mean_ms": 50.057,
+      "sqlite_snapshot_load_p95_ms": 62.095,
+      "total_kb_propositions": 250
+    }
+  ],
+  "metric_7_diamond_memoization_on_vs_off": [
+    {
+      "jcs_sha256": "285c2d39540d26c7172353fea0404b908e7836ee350d7d2fb1a5ffa441d9b08b",
+      "jcs_sha256_bit_exact_parity": true,
+      "root_numeric_claims": 40,
+      "shared_root_fanout": 4,
+      "speedup_ratio_off_over_on": 2.337,
+      "with_memo_hits_per_query": 3,
+      "with_memo_mean_ms": 6.436,
+      "with_memo_misses_per_query": 6,
+      "without_memo_mean_ms": 15.0395,
+      "without_memo_misses_per_query": 9
+    },
+    {
+      "jcs_sha256": "581c2de2a283ee71ed0ed213e2b5f1b15f714b7ea24bac18152368551e069db8",
+      "jcs_sha256_bit_exact_parity": true,
+      "root_numeric_claims": 40,
+      "shared_root_fanout": 12,
+      "speedup_ratio_off_over_on": 4.831,
+      "with_memo_hits_per_query": 11,
+      "with_memo_mean_ms": 8.3055,
+      "with_memo_misses_per_query": 14,
+      "without_memo_mean_ms": 40.1222,
+      "without_memo_misses_per_query": 25
+    },
+    {
+      "jcs_sha256": "75ce00ad734ea6cdd9756ec11abadc3ef4e319fbfb54f42641bc39e9d2db13a3",
+      "jcs_sha256_bit_exact_parity": true,
+      "root_numeric_claims": 40,
+      "shared_root_fanout": 24,
+      "speedup_ratio_off_over_on": 6.073,
+      "with_memo_hits_per_query": 23,
+      "with_memo_mean_ms": 18.2984,
+      "with_memo_misses_per_query": 26,
+      "without_memo_mean_ms": 111.1252,
+      "without_memo_misses_per_query": 49
+    }
+  ],
+  "metric_8_brute_force_oracle_concordance": {
+    "per_oracle": {
+      "oracle_brute_fixed_point_dag": {
+        "divergences": 0,
+        "elapsed_ms": 33142.27,
+        "trials": 500
+      },
+      "oracle_brute_neg_cover_1d": {
+        "divergences": 0,
+        "elapsed_ms": 808.12,
+        "trials": 3000
+      },
+      "oracle_brute_subsets_1d": {
+        "divergences": 0,
+        "elapsed_ms": 4735.97,
+        "trials": 5000
+      },
+      "oracle_brute_temporal_ref": {
+        "divergences": 0,
+        "elapsed_ms": 3756.22,
+        "trials": 200
+      }
+    },
+    "total_divergences": 0,
+    "total_trials": 8700
+  },
+  "scope_note": "Pure symbolic M2-B CPU profiling only (zero PyTorch, zero GPU, zero Colab credits). Strictly separated from future M5 neural-cognitive evaluation."
+}

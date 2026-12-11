@@ -1,0 +1,3 @@
+PASS: 5 round-trips NFC com ByteTokenizer DEV9.
+PASS: pesos e cursor JSON recuperados pelo checkpoint DEV9.
+LACUNA EXP-N4: estado de otimizador, scheduler, scaler e RNG não faz parte do checkpoint de referência.

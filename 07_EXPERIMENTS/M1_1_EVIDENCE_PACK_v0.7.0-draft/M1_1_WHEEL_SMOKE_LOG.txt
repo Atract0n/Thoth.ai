@@ -1,0 +1,92 @@
+# THOTH.ai M1.1 Wheel Packaging & Outside-Checkout Verification Log (M1-R01)
+# Shipped Wheel: thoth_ai_m1-0.7.0.dev2-py3-none-any.whl (68546 bytes, SHA-256: 602E07D602F4B222E8ECA113007472BBA1117A19C257CF13D9132A5558F71EDC)
+# Cross-platform verification of exact shipped wheel on Windows: CROSS_VERIFY_SHIPPED_WHEEL_ON_WINDOWS_OK: C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\win_wheel_venv\Lib\site-packages\thoth_memory\__init__.py
+
+=== LINUX x86_64 PYTHON 3.12.13 WHEEL OUTSIDE-CHECKOUT SMOKE & FULL TEST SUITE ===
+Kernel: Linux llipper 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 Linux
+CWD: /tmp/thoth_outside_cwd
+Checkout /tmp/thoth_m1_1_src deleted before execution: YES
+
+LINUX_WHEEL_OUTSIDE_CHECKOUT_SMOKE_OK
+thoth_memory.__file__ = /tmp/thoth_m1_1_wheel_venv/lib/python3.12/site-packages/thoth_memory/__init__.py
+thoth_runtime.__file__ = /tmp/thoth_m1_1_wheel_venv/lib/python3.12/site-packages/thoth_runtime/__init__.py
+loaded_schemas = ('common_defs.schema.json', 'entities.schema.json', 'query_decision.schema.json', 'slot_dependency_rule.schema.json', 'write_requests.schema.json')
+
+--- Full pytest executed OUTSIDE checkout against installed wheel ---
+........................................................................ [ 73%]
+..s.......................                                               [100%]
+=============================== warnings summary ===============================
+../thoth_outside_tests/mem_tests/test_addendum_slot_dag.py:43
+  /tmp/thoth_outside_tests/mem_tests/test_addendum_slot_dag.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.m1_addendum - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_addendum
+
+../thoth_outside_tests/mem_tests/test_attestation_security.py:18
+  /tmp/thoth_outside_tests/mem_tests/test_attestation_security.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31
+  /tmp/thoth_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.m1_jcs - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_jcs
+
+../thoth_outside_tests/mem_tests/test_m1_1_regressions.py:44
+  /tmp/thoth_outside_tests/mem_tests/test_m1_1_regressions.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.m1_1_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_1_regression
+
+../thoth_outside_tests/mem_tests/test_owner_ed25519.py:18
+  /tmp/thoth_outside_tests/mem_tests/test_owner_ed25519.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_outside_tests/mem_tests/test_write_policy_sqlite.py:30
+  /tmp/thoth_outside_tests/mem_tests/test_write_policy_sqlite.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.m1_sqlite - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_sqlite
+
+../thoth_outside_tests/rt_tests/test_contracts_v070.py:22
+  /tmp/thoth_outside_tests/rt_tests/test_contracts_v070.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.m1_contracts - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_contracts
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] ../thoth_outside_tests/mem_tests/test_m1_1_regressions.py:752: Lockfiles are repository-root artifacts outside installed wheel site-packages.
+97 passed, 1 skipped, 7 warnings in 17.56s
+
+=== WINDOWS PYTHON 3.15.1 WHEEL BUILD & OUTSIDE-CHECKOUT SMOKE ===
+Wheel: thoth_ai_m1-0.7.0.dev2-py3-none-any.whl (68699 bytes, SHA-256: 45E4DDAC5E34BF3D6669A26D5815929C89C0CA61E782EA0FB81D3352DA626CAC)
+Wheel members (32):
+  - thoth_adapter/__init__.py
+  - thoth_ai_m1-0.7.0.dev2.dist-info/METADATA
+  - thoth_ai_m1-0.7.0.dev2.dist-info/RECORD
+  - thoth_ai_m1-0.7.0.dev2.dist-info/WHEEL
+  - thoth_ai_m1-0.7.0.dev2.dist-info/licenses/NOTICE_PROPRIETARY.md
+  - thoth_ai_m1-0.7.0.dev2.dist-info/top_level.txt
+  - thoth_cognitive/__init__.py
+  - thoth_memory/__init__.py
+  - thoth_memory/attestation.py
+  - thoth_memory/owner_auth_ed25519.py
+  - thoth_memory/procedural/__init__.py
+  - thoth_memory/procedural/episodic_privacy_policy.yaml
+  - thoth_memory/procedural/owner_public_keys.json
+  - thoth_memory/procedural/positive_rules_v0.1.yaml
+  - thoth_memory/procedural/procedural_integrity.json
+  - thoth_memory/procedural/write_policy_v0.1.yaml
+  - thoth_memory/rfc8785_jcs.py
+  - thoth_memory/schema.sql
+  - thoth_memory/slot_dependency_validator.py
+  - thoth_memory/thoth_norm_v1.py
+  - thoth_memory/write_policy.py
+  - thoth_neural/__init__.py
+  - thoth_runtime/__init__.py
+  - thoth_runtime/errors.py
+  - thoth_runtime/models_pydantic.py
+  - thoth_runtime/schema_registry.py
+  - thoth_runtime/schemas_v070/__init__.py
+  - thoth_runtime/schemas_v070/common_defs.schema.json
+  - thoth_runtime/schemas_v070/entities.schema.json
+  - thoth_runtime/schemas_v070/query_decision.schema.json
+  - thoth_runtime/schemas_v070/slot_dependency_rule.schema.json
+  - thoth_runtime/schemas_v070/write_requests.schema.json
+
+Smoke output (CWD outside checkout):
+WIN_WHEEL_OUTSIDE_CHECKOUT_SMOKE_OK
+thoth_memory.__file__ = C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\win_wheel_venv\Lib\site-packages\thoth_memory\__init__.py
+thoth_runtime.__file__ = C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\win_wheel_venv\Lib\site-packages\thoth_runtime\__init__.py
+loaded_schemas = ('common_defs.schema.json', 'entities.schema.json', 'query_decision.schema.json', 'slot_dependency_rule.schema.json', 'write_requests.schema.json')

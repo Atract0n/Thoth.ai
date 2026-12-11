@@ -1,0 +1,86 @@
+{
+  "base": "d80297d5324d9a7beafe91eb56537e539d60a75c",
+  "branch": "m3/cpu-synthetic",
+  "files": [
+    {
+      "path": "06_TRAINING/m3/benchmark_dev9_l4.py",
+      "bytes": 4121,
+      "sha256": "16725bed07fb5682341c2c55a21ebc3e59366e275edd182492deeb1112994865"
+    },
+    {
+      "path": "06_TRAINING/m3/benchmark_shard_cpu.py",
+      "bytes": 2765,
+      "sha256": "7f8c5e04c24b48400f989696fa041c9e3c61a704da73d48c381cb06784f8c446"
+    },
+    {
+      "path": "06_TRAINING/m3/benchmark_shard_t4.py",
+      "bytes": 8971,
+      "sha256": "8f42836cc1dd1ed06c2ebf730a0508aad9d4b7636e088df15641310c9418dc0f"
+    },
+    {
+      "path": "06_TRAINING/m3/byte_bpe.py",
+      "bytes": 4492,
+      "sha256": "1b18b648f36a74d5ab26da25021ebd71dc9fa177458c6625967ecae6058ded95"
+    },
+    {
+      "path": "06_TRAINING/m3/colab_t4_preflight.ipynb",
+      "bytes": 3950,
+      "sha256": "a9f0fc7bf8d0b689abbaac19c1f2e44f56d62163f27dec879d496804115c1add"
+    },
+    {
+      "path": "06_TRAINING/m3/corpus_manifest.py",
+      "bytes": 4596,
+      "sha256": "33739d273fb5c9e759b840804cb0901aef6158ca2905d85f84bef5fd1be6f5ea"
+    },
+    {
+      "path": "06_TRAINING/m3/cpu_checkpoint.py",
+      "bytes": 7445,
+      "sha256": "234224ca3f0da1e4c4ed848313c646aa3f89a776886ac3dd06b7e8aff0073b2b"
+    },
+    {
+      "path": "06_TRAINING/m3/prepare_shards.py",
+      "bytes": 4501,
+      "sha256": "0348d6be3452ffc09964836908303bd0986c6f4136d3f5d784009eb4d7b4f13f"
+    },
+    {
+      "path": "06_TRAINING/m3/README.md",
+      "bytes": 3970,
+      "sha256": "81c768a3a14e7730b3816458c40fe6922825c085d6a13df5480a42cb802f9d15"
+    },
+    {
+      "path": "06_TRAINING/m3/run_resume_cpu.py",
+      "bytes": 5506,
+      "sha256": "3cf06196752be84aa94ace43895cfffd4c2f5ed89fbdfb9f144ce4532f5b4a23"
+    },
+    {
+      "path": "06_TRAINING/m3/stage_colab_dev9.py",
+      "bytes": 1297,
+      "sha256": "51e8559b098d7cfd212c3b75bcd07909684af040421a665f6095d6f594d4bfde"
+    },
+    {
+      "path": "06_TRAINING/m3/tests/test_byte_bpe.py",
+      "bytes": 2106,
+      "sha256": "9fb134bf7163b565f22a09d6d27896546a2387567479021ad608d64920552aa9"
+    },
+    {
+      "path": "06_TRAINING/m3/tests/test_corpus_manifest.py",
+      "bytes": 6670,
+      "sha256": "eefc8e3ebf623249a34e829bd736b52e9ccb7f2a84574bd1d1132ff4f264e0a6"
+    },
+    {
+      "path": "06_TRAINING/m3/tests/test_cpu_checkpoint.py",
+      "bytes": 4010,
+      "sha256": "0876cbdd49f1ae717c2aae2b445bbc72be5314723f90ebce1f4e6686b85d573b"
+    },
+    {
+      "path": "06_TRAINING/m3/tests/test_token_shard.py",
+      "bytes": 4715,
+      "sha256": "0318ed43283eb4e2537456c749885f629b0714e58ab2877289bcb02ed0c649d9"
+    },
+    {
+      "path": "06_TRAINING/m3/token_shard.py",
+      "bytes": 7886,
+      "sha256": "5cf36a810160fdf7842d87fd1decd607adb4094f496cf96b7b61da4cd0276d79"
+    }
+  ]
+}

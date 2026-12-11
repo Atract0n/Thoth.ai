@@ -1,0 +1,107 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\m1_venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\_M2B_DEV9_WORKSPACE
+configfile: pyproject.toml
+plugins: hypothesis-6.170.34
+collecting ... collected 16 items
+
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_01_claim_omission_rejected FAILED [  6%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_02_claim_duplication_rejected FAILED [ 12%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_03_evidence_omission_rejected FAILED [ 18%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_04_evidence_duplication_rejected FAILED [ 25%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_05_evidence_undercutter_omission_rejected FAILED [ 31%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_06_evidence_undercutter_duplication_rejected FAILED [ 37%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_07_justification_undercutter_omission_rejected FAILED [ 43%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_08_justification_undercutter_duplication_rejected FAILED [ 50%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_09_justification_omission_rejected FAILED [ 56%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_10_justification_duplication_rejected FAILED [ 62%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_11_incompatible_key_entity_or_noncanonical_order_rejected FAILED [ 68%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_12_direct_constructor_and_replace_cannot_bypass_invariant FAILED [ 75%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_13_input_permutation_canonical_equality PASSED [ 81%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_14_legitimate_contradictory_query_preserves_conflict_and_provenance PASSED [ 87%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_15_jcs_sha256_parity_across_valid_construction_paths PASSED [ 93%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_e2e_cannot_hide_evidence_via_secondary_index_manipulation FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_idx_01_claim_omission_rejected _____________________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:306: in test_idx_01_claim_omission_rejected
+    with pytest.raises(ThothError) as exc1:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+___________________ test_idx_02_claim_duplication_rejected ____________________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:327: in test_idx_02_claim_duplication_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+___________________ test_idx_03_evidence_omission_rejected ____________________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:338: in test_idx_03_evidence_omission_rejected
+    with pytest.raises(ThothError) as exc1:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+__________________ test_idx_04_evidence_duplication_rejected __________________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:358: in test_idx_04_evidence_duplication_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_____________ test_idx_05_evidence_undercutter_omission_rejected ______________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:368: in test_idx_05_evidence_undercutter_omission_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+____________ test_idx_06_evidence_undercutter_duplication_rejected ____________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:381: in test_idx_06_evidence_undercutter_duplication_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+___________ test_idx_07_justification_undercutter_omission_rejected ___________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:391: in test_idx_07_justification_undercutter_omission_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_________ test_idx_08_justification_undercutter_duplication_rejected __________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:404: in test_idx_08_justification_undercutter_duplication_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_________________ test_idx_09_justification_omission_rejected _________________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:414: in test_idx_09_justification_omission_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_______________ test_idx_10_justification_duplication_rejected ________________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:428: in test_idx_10_justification_duplication_rejected
+    with pytest.raises(ThothError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_____ test_idx_11_incompatible_key_entity_or_noncanonical_order_rejected ______
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:449: in test_idx_11_incompatible_key_entity_or_noncanonical_order_rejected
+    with pytest.raises(ThothError) as exc1:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_____ test_idx_12_direct_constructor_and_replace_cannot_bypass_invariant ______
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:483: in test_idx_12_direct_constructor_and_replace_cannot_bypass_invariant
+    with pytest.raises(ThothError) as exc1:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+_______ test_e2e_cannot_hide_evidence_via_secondary_index_manipulation ________
+03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:786: in test_e2e_cannot_hide_evidence_via_secondary_index_manipulation
+    with pytest.raises(ThothError) as exc_ev:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ThothError
+=========================== short test summary info ===========================
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_01_claim_omission_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_02_claim_duplication_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_03_evidence_omission_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_04_evidence_duplication_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_05_evidence_undercutter_omission_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_06_evidence_undercutter_duplication_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_07_justification_undercutter_omission_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_08_justification_undercutter_duplication_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_09_justification_omission_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_10_justification_duplication_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_11_incompatible_key_entity_or_noncanonical_order_rejected - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_12_direct_constructor_and_replace_cannot_bypass_invariant - Failed: DID NOT RAISE ThothError
+FAILED 03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_e2e_cannot_hide_evidence_via_secondary_index_manipulation - Failed: DID NOT RAISE ThothError
+======================== 13 failed, 3 passed in 5.38s =========================

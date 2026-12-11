@@ -1,0 +1,8 @@
+test_artifact_tamper_and_invalid_cursor (__main__.ShardTests.test_artifact_tamper_and_invalid_cursor) ... ok
+test_document_bounds_and_padding_mask (__main__.ShardTests.test_document_bounds_and_padding_mask) ... ok
+test_resume_in_next_document (__main__.ShardTests.test_resume_in_next_document) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.057s
+
+OK

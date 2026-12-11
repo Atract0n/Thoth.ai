@@ -1,0 +1,87 @@
+Python=3.15.1 ZIP_SHA256=4256759cc6dd3c14cab0db1bfbd6fb4462bec5ec71e5f5bbdfcc14c6d10486f3
+
+verify_distribution.py
+PASS: 14 SHA-256 externos; ZIP 117; wheel 59; RECORD 59; paridade ZIP/wheel 54; delta DEV8→DEV9: 1/5/0/111.
+
+validate_m3_protocol.py
+test_bpb_invariant_under_token_segmentation (__main__.ProtocolTests.test_bpb_invariant_under_token_segmentation) ... ok
+test_resume_preserves_all_100_batch_identities (__main__.ProtocolTests.test_resume_preserves_all_100_batch_identities) ... ok
+test_seal_detects_changed_bytes (__main__.ProtocolTests.test_seal_detects_changed_bytes) ... ok
+test_training_and_evaluation_boundaries (__main__.ProtocolTests.test_training_and_evaluation_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+validate_m3_dev9_integration.py
+PASS: 5 round-trips NFC com ByteTokenizer DEV9.
+PASS: pesos e cursor JSON recuperados pelo checkpoint DEV9.
+LACUNA EXP-N4: estado de otimizador, scheduler, scaler e RNG não faz parte do checkpoint de referência.
+
+validate_m3_resume_cpu.py
+PASS: 100 passos; perdas, cursores, LR, escala, pesos, AdamW e RNG idênticos.
+PASS: adulteração de JSON e safetensors rejeitada antes da restauração.
+
+validate_m3_atomic_cpu.py
+PASS: interrupção simulada preservou passo 50 e trajetória até o passo 62.
+PASS: nova geração no passo 63 recuperada após publicação.
+PASS: alteração no manifesto detectada pelo hash do ponteiro.
+
+validate_m3_leak_oracle.py
+test_blocks_bad_utf8_invalid_split_empty_and_repeated_doc_id (__main__.LeakOracleTests.test_blocks_bad_utf8_invalid_split_empty_and_repeated_doc_id) ... ok
+test_distinct_docs_and_same_split_pairs (__main__.LeakOracleTests.test_distinct_docs_and_same_split_pairs) ... ok
+test_nfc_whitespace_and_controls_preserve_exact_identity (__main__.LeakOracleTests.test_nfc_whitespace_and_controls_preserve_exact_identity) ... ok
+test_threshold_includes_exactly_eighty_percent (__main__.LeakOracleTests.test_threshold_includes_exactly_eighty_percent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+validate_m3_leak_index.py
+PASS: 80 corpora sintéticos, 4.800 documentos e 1373 pares detectados com paridade integral.
+PASS: limiar inclusivo de 0,80 e duplicatas curtas sem 5-gramas.
+PASS: 4.800 pares no cenário denso, sem perda de cobertura.
+PASS: 800 documentos, 213333 pares potenciais, 363 ocorrências; referência 380.1 ms, índice 21.0 ms (uma medição local).
+
+validate_m3_bpe_reference.py
+test_lexicographic_tie_break (__main__.TokenizerTests.test_lexicographic_tie_break) ... ok
+test_roundtrip_and_no_unknown_on_fresh_samples (__main__.TokenizerTests.test_roundtrip_and_no_unknown_on_fresh_samples) ... ok
+test_train_only_and_manifest_binding (__main__.TokenizerTests.test_train_only_and_manifest_binding) ... ok
+test_whitespace_punctuation_and_digit_boundaries (__main__.TokenizerTests.test_whitespace_punctuation_and_digit_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+validate_m3_mmap.py
+test_artifact_tamper_and_invalid_cursor (__main__.ShardTests.test_artifact_tamper_and_invalid_cursor) ... ok
+test_document_bounds_and_padding_mask (__main__.ShardTests.test_document_bounds_and_padding_mask) ... ok
+test_resume_in_next_document (__main__.ShardTests.test_resume_in_next_document) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.051s
+
+OK
+
+validate_m3_offline_pipeline.py
+PASS: fit isolado, tokenizador congelado, BOS/EOS/padding excluídos dos targets de BPB.
+{
+  "byte": {
+    "train_tokens": 73,
+    "val_tokens": 48,
+    "val_bytes": 48,
+    "val_bpb": 6.131974900052849,
+    "val_manifest": "a00d9677cfa268499599d34b6c9231c5cc666fa6ab7e9a3a933565e39898bff2"
+  },
+  "bpe_reference": {
+    "train_tokens": 26,
+    "val_tokens": 31,
+    "val_bytes": 48,
+    "val_bpb": 4.596047206830392,
+    "val_manifest": "81053d71734c49052a8612df1b349af8fa417681084d5620e9c7c0380ed4e4fa"
+  }
+}
+PASS: 10 verificações executadas em ambiente offline.

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "gpu": "NVIDIA L4",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "vram_bytes": 23659151360,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "backend": "EFFICIENT_ATTENTION",
+  "dtype": "float16",
+  "forward_backward_ms": 904.78,
+  "scope": "Synthetic SDPA forward/backward; one cold run; finite outputs and gradients",
+  "source": "Colab notebook output readback",
+  "notebook": "https://colab.research.google.com/drive/1M_cjwzyuhpu3lKpmGtUhT8hOxqcQqHrp"
+}

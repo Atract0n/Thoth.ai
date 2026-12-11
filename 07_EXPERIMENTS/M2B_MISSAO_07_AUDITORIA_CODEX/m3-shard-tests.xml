@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="16" time="11.103" timestamp="2026-12-10T09:40:22.401853-03:00" hostname="llipper"><testcase classname="06_TRAINING.m3.tests.test_byte_bpe" name="test_deterministic_frozen_roundtrip_and_tie_break" time="0.003"><failure message="assert ((53, 54),) == ((101, 102),)&#10;  &#10;  At index 0 diff: (53, 54) != (101, 102)&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    (&#10;        (&#10;  -         101,&#10;  ?         ^^^&#10;  +         53,&#10;  ?         ^^&#10;  -         102,&#10;  ?         ^^^&#10;  +         54,&#10;  ?         ^^&#10;        ),&#10;    )">def test_deterministic_frozen_roundtrip_and_tie_break():
+        train = json.dumps(["ab", "ac", "Café!", "Ação 123456"], ensure_ascii=False).encode()
+        model = fit_train(train, vocabulary_size=261)
+&gt;       assert model.merges == ((ord("a") + 4, ord("b") + 4),)
+E       assert ((53, 54),) == ((101, 102),)
+E         
+E         At index 0 diff: (53, 54) != (101, 102)
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E               (
+E         -         101,
+E         ?         ^^^
+E         +         53,
+E         ?         ^^
+E         -         102,
+E         ?         ^^^
+E         +         54,
+E         ?         ^^
+E               ),
+E           )
+
+06_TRAINING\m3\tests\test_byte_bpe.py:16: AssertionError</failure></testcase><testcase classname="06_TRAINING.m3.tests.test_byte_bpe" name="test_tokenizer_shard_integration" time="0.078" /><testcase classname="06_TRAINING.m3.tests.test_byte_bpe" name="test_rejects_non_nfc_training_material" time="0.002" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_document_mode_and_persistent_resume" time="0.033" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_packed_mode_keeps_eos_boundary" time="0.027" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_fails_closed_on_tampering[tokens.bin]" time="0.024" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_fails_closed_on_tampering[offsets.npy]" time="0.028" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_fails_closed_on_tampering[manifest.json]" time="0.024" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents0]" time="0.008" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents1]" time="0.008" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents2]" time="0.008" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents3]" time="0.009" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents4]" time="0.011" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents5]" time="0.008" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_invalid_documents_publish_nothing[documents6]" time="0.009" /><testcase classname="06_TRAINING.m3.tests.test_token_shard" name="test_shard_feeds_real_thoth_model_and_masks_padding" time="9.397" /></testsuite></testsuites>

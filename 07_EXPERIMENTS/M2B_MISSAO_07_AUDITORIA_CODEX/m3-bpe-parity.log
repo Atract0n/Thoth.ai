@@ -1,0 +1,1 @@
+PASS: 40 fits BPE and 400 encoded documents match the independent implementation exactly.

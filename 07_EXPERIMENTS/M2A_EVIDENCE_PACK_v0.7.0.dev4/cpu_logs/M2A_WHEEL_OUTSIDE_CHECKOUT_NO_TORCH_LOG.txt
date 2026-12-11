@@ -1,0 +1,58 @@
+# THOTH.ai M2-A (0.7.0.dev4) Canonical Wheel Packaging & Outside-Checkout NO-PYTORCH Verification Log
+# Canonical Shipped Wheel: thoth_ai_m1-0.7.0.dev4-py3-none-any.whl (110108 bytes, SHA-256: 7636AD50BDFE8BEE1323336B223D470214E61CE0079664F6E9E78B6474711F6A)
+
+=== LINUX x86_64 PYTHON 3.12.13 CANONICAL WHEEL OUTSIDE-CHECKOUT (ZERO PYTORCH) ===
+Kernel: Linux llipper 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 Linux
+CWD: /tmp/thoth_m2a_outside_cwd
+Checkout /tmp/thoth_m2a_src deleted before execution: YES
+
+LINUX_M2A_WHEEL_OUTSIDE_CHECKOUT_NO_TORCH_SMOKE_OK
+torch_installed = False
+thoth_memory.__file__ = /tmp/thoth_m2a_notorch_venv/lib/python3.12/site-packages/thoth_memory/__init__.py
+thoth_runtime.__file__ = /tmp/thoth_m2a_notorch_venv/lib/python3.12/site-packages/thoth_runtime/__init__.py
+thoth_neural.__file__ = /tmp/thoth_m2a_notorch_venv/lib/python3.12/site-packages/thoth_neural/__init__.py
+thoth_neural.__version__ = 0.7.0.dev4
+loaded_schemas = ('common_defs.schema.json', 'entities.schema.json', 'query_decision.schema.json', 'slot_dependency_rule.schema.json', 'write_requests.schema.json')
+
+--- Full M1.2 pytest executed OUTSIDE deleted checkout against canonical 0.7.0.dev4 wheel (ZERO PyTorch) ---
+........................................................................ [ 69%]
+..s.............................                                         [100%]
+=============================== warnings summary ===============================
+../thoth_m2a_outside_tests/mem_tests/test_addendum_slot_dag.py:43
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_addendum_slot_dag.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.m1_addendum - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_addendum
+
+../thoth_m2a_outside_tests/mem_tests/test_attestation_security.py:18
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_attestation_security.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_m2a_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.m1_jcs - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_jcs
+
+../thoth_m2a_outside_tests/mem_tests/test_m1_1_regressions.py:44
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_m1_1_regressions.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.m1_1_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_1_regression
+
+../thoth_m2a_outside_tests/mem_tests/test_m1_2_regressions.py:37
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_m1_2_regressions.py:37: PytestUnknownMarkWarning: Unknown pytest.mark.m1_2_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_2_regression
+
+../thoth_m2a_outside_tests/mem_tests/test_owner_ed25519.py:18
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_owner_ed25519.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_m2a_outside_tests/mem_tests/test_write_policy_sqlite.py:30
+  /tmp/thoth_m2a_outside_tests/mem_tests/test_write_policy_sqlite.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.m1_sqlite - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_sqlite
+
+../thoth_m2a_outside_tests/rt_tests/test_contracts_v070.py:22
+  /tmp/thoth_m2a_outside_tests/rt_tests/test_contracts_v070.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.m1_contracts - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_contracts
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+103 passed, 1 skipped, 8 warnings in 19.47s
+
+=== WINDOWS PYTHON 3.15.1 CROSS-VERIFICATION OF EXACT CANONICAL SHIPPED WHEEL (ZERO PYTORCH) ===
+Canonical Wheel SHA-256: 7636AD50BDFE8BEE1323336B223D470214E61CE0079664F6E9E78B6474711F6A
+CROSS_VERIFY_SHIPPED_CANONICAL_0_7_0_DEV4_WHEEL_ON_WINDOWS_NO_TORCH_OK: C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\win_m2a_notorch_venv\Lib\site-packages\thoth_memory\__init__.py

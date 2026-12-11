@@ -1,0 +1,102 @@
+{
+  "batch_raw_seq_sha256": "8A6DAA04211CAB721445E97C5F9EBDE831169DCEEEFC43502E43A471F5D609B3",
+  "checks": {
+    "diff_seed_l2_gt_1": true,
+    "emb_std_in_range": true,
+    "l0_within_0_50_of_ln_v": true,
+    "logits_non_degenerate": true,
+    "param_counts_exact": true,
+    "resid_std_in_range": true,
+    "rmsnorm_exact_ones": true,
+    "same_seed_l2_zero": true,
+    "zero_nan_inf": true
+  },
+  "data_seed": 20260712,
+  "device": "cpu",
+  "experiment_id": "EXP-N1",
+  "metrics": {
+    "emb_std": 0.020118098706007004,
+    "l0_abs_diff_from_ln_v": 0.10688276107431616,
+    "l0_nats": 5.667564392089844,
+    "l2_diff_seed": 78.73193652356463,
+    "l2_same_seed": 0.0,
+    "ln_v_nats": 5.560681631015528,
+    "logits_max_abs": 3.1768367290496826,
+    "resid_std_max": 0.005796227138489485,
+    "resid_std_min": 0.005764892790466547,
+    "rmsnorm_max_abs_dev_from_one": 0.0
+  },
+  "parameter_audit": {
+    "bias_param_count": 0,
+    "n_emb": 99840,
+    "n_matmul_total": 10716672,
+    "n_non_emb": 10621824,
+    "n_non_emb_matmul": 10616832,
+    "n_other_non_matmul_trainable": 0,
+    "n_rmsnorm": 4992,
+    "n_total": 10721664,
+    "non_trainable_param_count": 0,
+    "p_bloco_ffn_matmul": 1179648,
+    "p_bloco_matmul": 1769472,
+    "p_bloco_mha_matmul": 589824,
+    "p_bloco_rmsnorm": 768,
+    "p_bloco_total": 1770240,
+    "per_block_counts": [
+      {
+        "block_index": 0,
+        "block_matmul": 1769472,
+        "block_rmsnorm": 768,
+        "block_total": 1770240,
+        "ffn_matmul": 1179648,
+        "mha_matmul": 589824
+      },
+      {
+        "block_index": 1,
+        "block_matmul": 1769472,
+        "block_rmsnorm": 768,
+        "block_total": 1770240,
+        "ffn_matmul": 1179648,
+        "mha_matmul": 589824
+      },
+      {
+        "block_index": 2,
+        "block_matmul": 1769472,
+        "block_rmsnorm": 768,
+        "block_total": 1770240,
+        "ffn_matmul": 1179648,
+        "mha_matmul": 589824
+      },
+      {
+        "block_index": 3,
+        "block_matmul": 1769472,
+        "block_rmsnorm": 768,
+        "block_total": 1770240,
+        "ffn_matmul": 1179648,
+        "mha_matmul": 589824
+      },
+      {
+        "block_index": 4,
+        "block_matmul": 1769472,
+        "block_rmsnorm": 768,
+        "block_total": 1770240,
+        "ffn_matmul": 1179648,
+        "mha_matmul": 589824
+      },
+      {
+        "block_index": 5,
+        "block_matmul": 1769472,
+        "block_rmsnorm": 768,
+        "block_total": 1770240,
+        "ffn_matmul": 1179648,
+        "mha_matmul": 589824
+      }
+    ],
+    "reconciled": true,
+    "tied_embeddings_verified": true,
+    "variant": "A-Nano-Byte"
+  },
+  "passed": true,
+  "seed_alt": 1337,
+  "seed_primary": 42,
+  "variant": "A-Nano-Byte"
+}

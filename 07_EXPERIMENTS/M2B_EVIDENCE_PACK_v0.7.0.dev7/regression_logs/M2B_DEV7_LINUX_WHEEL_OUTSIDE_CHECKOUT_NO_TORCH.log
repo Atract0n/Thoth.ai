@@ -1,0 +1,224 @@
+# THOTH.ai M2-B (0.7.0.dev7) Linux Canonical Wheel OUTSIDE-CHECKOUT Verification Log (ZERO PyTorch)
+# Canonical Shipped Wheel: thoth_ai_m1-0.7.0.dev7-py3-none-any.whl (164220 bytes, SHA-256: F93C01FBC7D705D408A630BE62B3DB640D302B295013526A798813488497E2E0)
+# Kernel: Linux llipper 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 Linux
+# Python: Python 3.12.13
+# CWD: /tmp/thoth_m2b_outside_cwd
+# Checkout /tmp/thoth_m2b_src deleted before execution: YES
+
+=== 1. Outside-Checkout Cognitive + M1.2 Wheel Smoke (site-packages isolation, ZERO PyTorch) ===
+LINUX_M2B_WHEEL_OUTSIDE_CHECKOUT_NO_TORCH_SMOKE_OK
+torch_installed = False
+thoth_cognitive.__file__ = /tmp/thoth_m2b_notorch_venv/lib/python3.12/site-packages/thoth_cognitive/__init__.py
+thoth_memory.__file__ = /tmp/thoth_m2b_notorch_venv/lib/python3.12/site-packages/thoth_memory/__init__.py
+thoth_runtime.__file__ = /tmp/thoth_m2b_notorch_venv/lib/python3.12/site-packages/thoth_runtime/__init__.py
+loaded_schemas = ('common_defs.schema.json', 'entities.schema.json', 'query_decision.schema.json', 'slot_dependency_rule.schema.json', 'write_requests.schema.json')
+
+=== 2. Full M1.2 + M2-B pytest Executed OUTSIDE Deleted Checkout Against Installed Wheel (ZERO PyTorch) ===
+........................................................................ [ 49%]
+..s..................................................................... [ 98%]
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../thoth_m2b_outside_tests/mem_tests/test_addendum_slot_dag.py:43
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_addendum_slot_dag.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.m1_addendum - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_addendum
+
+../thoth_m2b_outside_tests/mem_tests/test_attestation_security.py:18
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_attestation_security.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_m2b_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.m1_jcs - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_jcs
+
+../thoth_m2b_outside_tests/mem_tests/test_m1_1_regressions.py:44
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_m1_1_regressions.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.m1_1_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_1_regression
+
+../thoth_m2b_outside_tests/mem_tests/test_m1_2_regressions.py:37
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_m1_2_regressions.py:37: PytestUnknownMarkWarning: Unknown pytest.mark.m1_2_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_2_regression
+
+../thoth_m2b_outside_tests/mem_tests/test_owner_ed25519.py:18
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_owner_ed25519.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_m2b_outside_tests/mem_tests/test_write_policy_sqlite.py:30
+  /tmp/thoth_m2b_outside_tests/mem_tests/test_write_policy_sqlite.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.m1_sqlite - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_sqlite
+
+../thoth_m2b_outside_tests/rt_tests/test_contracts_v070.py:22
+  /tmp/thoth_m2b_outside_tests/rt_tests/test_contracts_v070.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.m1_contracts - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_contracts
+
+../thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:49
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:49: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+../thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:109
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:109: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+../thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:140
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:140: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+../thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:175
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:175: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+../thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:228
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b1_foundations_and_1d.py:228: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+../thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:40
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:40: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+../thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:52
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+../thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:88
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:88: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+../thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:141
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:141: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+../thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:162
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b2_fde_domains_and_decision_table.py:162: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+../thoth_m2b_outside_tests/cog_tests/test_b3_dag_undercuts_premises_and_temporal.py:97
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b3_dag_undercuts_premises_and_temporal.py:97: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b3
+
+../thoth_m2b_outside_tests/cog_tests/test_b3_dag_undercuts_premises_and_temporal.py:171
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b3_dag_undercuts_premises_and_temporal.py:171: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b3
+
+../thoth_m2b_outside_tests/cog_tests/test_b3_dag_undercuts_premises_and_temporal.py:224
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b3_dag_undercuts_premises_and_temporal.py:224: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b3
+
+../thoth_m2b_outside_tests/cog_tests/test_b4_identifiability_snapshot_and_engine.py:101
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b4_identifiability_snapshot_and_engine.py:101: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b4
+
+../thoth_m2b_outside_tests/cog_tests/test_b4_identifiability_snapshot_and_engine.py:179
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b4_identifiability_snapshot_and_engine.py:179: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b4
+
+../thoth_m2b_outside_tests/cog_tests/test_b4_identifiability_snapshot_and_engine.py:216
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b4_identifiability_snapshot_and_engine.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b4
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:322
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:322: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:381
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:381: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:482
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:482: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:563
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:563: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:601
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:601: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:715
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:715: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:778
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:778: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:827
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:827: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:875
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:875: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:938
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:938: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:978
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:978: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:1013
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:1013: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:1042
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c1_to_c8_protocols.py:1042: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c9_property_and_oracles.py:140
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c9_property_and_oracles.py:140: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c9_property_and_oracles.py:169
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c9_property_and_oracles.py:169: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_exp_c9_property_and_oracles.py:225
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_exp_c9_property_and_oracles.py:225: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:167
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:167: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:206
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:206: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:240
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:240: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:276
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:276: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:307
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:307: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:334
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:334: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:367
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:367: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:389
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:389: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:468
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:468: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+../thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:494
+  /tmp/thoth_m2b_outside_tests/cog_tests/test_b5_inf_t01_to_t10_protocols.py:494: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] ../thoth_m2b_outside_tests/mem_tests/test_m1_1_regressions.py:752: Lockfiles are repository-root artifacts outside installed wheel site-packages.
+145 passed, 1 skipped, 50 warnings in 92.79s (0:01:32)

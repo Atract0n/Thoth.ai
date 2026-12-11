@@ -1,0 +1,43 @@
+{
+  "contract_version": "0.7.0-draft",
+  "engine_version": "0.7.0.dev7",
+  "oracles": {
+    "oracle_brute_fixed_point_dag": {
+      "cardinality_range": "card(J) in 1..7 (multi-domain + AFFIRM/NEGATE + UNDERCUTS)",
+      "divergences": 0,
+      "elapsed_ms": 33142.27,
+      "non_unique_fixed_points": 0,
+      "seed": 20260909,
+      "status": "PASS",
+      "trials": 500
+    },
+    "oracle_brute_neg_cover_1d": {
+      "cardinality_range": "m in 0..6",
+      "divergences": 0,
+      "elapsed_ms": 808.12,
+      "seed": 20260708,
+      "status": "PASS",
+      "trials": 3000
+    },
+    "oracle_brute_subsets_1d": {
+      "cardinality_range": "n in 0..7",
+      "divergences": 0,
+      "elapsed_ms": 4735.97,
+      "seed": 20260707,
+      "status": "PASS",
+      "trials": 5000
+    },
+    "oracle_brute_temporal_ref": {
+      "divergences": 0,
+      "elapsed_ms": 3756.22,
+      "interval_range": "1..10 temporal evidences/undercuts per DAG query",
+      "seed": 20261010,
+      "status": "PASS",
+      "trials": 200
+    }
+  },
+  "overall_status": "PASS",
+  "torch_imported": false,
+  "total_divergences": 0,
+  "total_oracle_trials": 8700
+}

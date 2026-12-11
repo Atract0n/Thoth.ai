@@ -1,0 +1,29 @@
+# 16 corrective tests after setuptools complement (same venv, cwd=/work/dev9_audit)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /work/.venv-dev9-audit/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /work/dev9_audit
+configfile: pyproject.toml
+plugins: hypothesis-6.170.35
+collecting ... collected 16 items
+
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_01_claim_omission_rejected PASSED [  6%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_02_claim_duplication_rejected PASSED [ 12%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_03_evidence_omission_rejected PASSED [ 18%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_04_evidence_duplication_rejected PASSED [ 25%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_05_evidence_undercutter_omission_rejected PASSED [ 31%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_06_evidence_undercutter_duplication_rejected PASSED [ 37%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_07_justification_undercutter_omission_rejected PASSED [ 43%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_08_justification_undercutter_duplication_rejected PASSED [ 50%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_09_justification_omission_rejected PASSED [ 56%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_10_justification_duplication_rejected PASSED [ 62%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_11_incompatible_key_entity_or_noncanonical_order_rejected PASSED [ 68%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_12_direct_constructor_and_replace_cannot_bypass_invariant PASSED [ 75%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_13_input_permutation_canonical_equality PASSED [ 81%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_14_legitimate_contradictory_query_preserves_conflict_and_provenance PASSED [ 87%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_15_jcs_sha256_parity_across_valid_construction_paths PASSED [ 93%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_e2e_cannot_hide_evidence_via_secondary_index_manipulation PASSED [100%]
+
+============================== 16 passed in 1.77s ==============================
+EXIT_16=0

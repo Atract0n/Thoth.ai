@@ -1,0 +1,916 @@
+{
+  "contract_version": "0.7.0-draft",
+  "engine_version": "0.7.0.dev8",
+  "environment": {
+    "cpu_count": 8,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "process_peak_rss_mib": 71.867,
+    "process_rss_delta_mib": 11.664,
+    "process_rss_end_mib": 71.578,
+    "process_rss_start_mib": 59.914,
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "python_version": "3.15.1",
+    "rss_measurement_method": "win32.psapi.GetProcessMemoryInfo",
+    "rss_unavailable_reason": null,
+    "torch_loaded": false
+  },
+  "metric_1_and_2_inference_latency_and_ram": {
+    "depth5_chain_dag": {
+      "iterations": 100,
+      "max_ms": 16.1159,
+      "mean_ms": 9.3707,
+      "p50_ms": 9.1016,
+      "p95_ms": 12.3222,
+      "peak_tracemalloc_kib": 44.64
+    },
+    "finite_identifiability_81_hyps": {
+      "iterations": 100,
+      "max_ms": 13.7082,
+      "mean_ms": 5.9728,
+      "p50_ms": 5.33,
+      "p95_ms": 10.2605,
+      "peak_tracemalloc_kib": 5.16
+    },
+    "single_boolean_slot": {
+      "iterations": 100,
+      "max_ms": 5.2417,
+      "mean_ms": 2.3157,
+      "p50_ms": 2.1819,
+      "p95_ms": 3.773,
+      "peak_tracemalloc_kib": 34.0
+    },
+    "temporal_20_slices_undercuts": {
+      "iterations": 100,
+      "max_ms": 259.0281,
+      "mean_ms": 132.7462,
+      "p50_ms": 128.3304,
+      "p95_ms": 157.5843,
+      "peak_tracemalloc_kib": 502.17
+    }
+  },
+  "metric_3_and_4_scaling_by_intervals_n_m_historical_fast_and_full_wplus": {
+    "wneg_greedy_cover": [
+      {
+        "cover_witness_count": 2,
+        "covered": true,
+        "greedy_cover_steps": 8,
+        "m": 10,
+        "observed_effective_bit_length": 21,
+        "ops_per_mlog2m": 2.2577,
+        "peak_tracemalloc_kib": 1.27,
+        "rational_comparisons": 67,
+        "target_bit_length_B": 16,
+        "wall_time_ms": 0.4284
+      },
+      {
+        "cover_witness_count": 2,
+        "covered": true,
+        "greedy_cover_steps": 75,
+        "m": 100,
+        "observed_effective_bit_length": 21,
+        "ops_per_mlog2m": 1.3456,
+        "peak_tracemalloc_kib": 18.69,
+        "rational_comparisons": 819,
+        "target_bit_length_B": 16,
+        "wall_time_ms": 4.4645
+      },
+      {
+        "cover_witness_count": 2,
+        "covered": true,
+        "greedy_cover_steps": 750,
+        "m": 1000,
+        "observed_effective_bit_length": 21,
+        "ops_per_mlog2m": 1.0867,
+        "peak_tracemalloc_kib": 240.9,
+        "rational_comparisons": 10080,
+        "target_bit_length_B": 16,
+        "wall_time_ms": 57.927
+      },
+      {
+        "cover_witness_count": 2,
+        "covered": true,
+        "greedy_cover_steps": 3750,
+        "m": 5000,
+        "observed_effective_bit_length": 21,
+        "ops_per_mlog2m": 0.9768,
+        "peak_tracemalloc_kib": 1130.07,
+        "rational_comparisons": 56263,
+        "target_bit_length_B": 16,
+        "wall_time_ms": 332.0795
+      },
+      {
+        "cover_witness_count": 2,
+        "covered": true,
+        "greedy_cover_steps": 7500,
+        "m": 10000,
+        "observed_effective_bit_length": 22,
+        "ops_per_mlog2m": 0.9399,
+        "peak_tracemalloc_kib": 2300.52,
+        "rational_comparisons": 117391,
+        "target_bit_length_B": 16,
+        "wall_time_ms": 638.544
+      }
+    ],
+    "wplus_boundary_full_path": [
+      {
+        "cell_evaluations": 27,
+        "distinct_coordinates": 13,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 10,
+        "n": 10,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.7695,
+        "peak_tracemalloc_kib": 7.04,
+        "rational_comparisons": 55,
+        "s_l_count": 5,
+        "s_r_count": 5,
+        "suite": "WPLUS-BOUNDARY",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 0.9233,
+        "witness_claim_ids": [
+          "BL000000",
+          "BR000000"
+        ]
+      },
+      {
+        "cell_evaluations": 291,
+        "distinct_coordinates": 145,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 100,
+        "n": 100,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.1764,
+        "peak_tracemalloc_kib": 43.08,
+        "rational_comparisons": 1055,
+        "s_l_count": 50,
+        "s_r_count": 50,
+        "suite": "WPLUS-BOUNDARY",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 9.9982,
+        "witness_claim_ids": [
+          "BL000000",
+          "BR000000"
+        ]
+      },
+      {
+        "cell_evaluations": 2967,
+        "distinct_coordinates": 1483,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 1000,
+        "n": 1000,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 1.9774,
+        "peak_tracemalloc_kib": 491.03,
+        "rational_comparisons": 15739,
+        "s_l_count": 500,
+        "s_r_count": 500,
+        "suite": "WPLUS-BOUNDARY",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 115.3204,
+        "witness_claim_ids": [
+          "BL000000",
+          "BR000000"
+        ]
+      },
+      {
+        "cell_evaluations": 14851,
+        "distinct_coordinates": 7425,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 5000,
+        "n": 5000,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 1.882,
+        "peak_tracemalloc_kib": 3515.33,
+        "rational_comparisons": 95778,
+        "s_l_count": 2500,
+        "s_r_count": 2500,
+        "suite": "WPLUS-BOUNDARY",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 579.6932,
+        "witness_claim_ids": [
+          "BL000000",
+          "BR000000"
+        ]
+      },
+      {
+        "cell_evaluations": 29711,
+        "distinct_coordinates": 14855,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 10000,
+        "n": 10000,
+        "observed_effective_bit_length": 33,
+        "ops_per_nlog2n": 1.8528,
+        "peak_tracemalloc_kib": 4113.85,
+        "rational_comparisons": 206489,
+        "s_l_count": 5000,
+        "s_r_count": 5000,
+        "suite": "WPLUS-BOUNDARY",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 1136.6153,
+        "witness_claim_ids": [
+          "BL000000",
+          "BR000000"
+        ]
+      }
+    ],
+    "wplus_fast_historical": [
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 10,
+        "observed_effective_bit_length": 21,
+        "ops_per_nlog2n": 0.6021,
+        "peak_tracemalloc_kib": 0.43,
+        "rational_comparisons": 20,
+        "s_l_count": 5,
+        "s_r_count": 2,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 0.1217,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 100,
+        "observed_effective_bit_length": 21,
+        "ops_per_nlog2n": 0.301,
+        "peak_tracemalloc_kib": 1.24,
+        "rational_comparisons": 200,
+        "s_l_count": 50,
+        "s_r_count": 25,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 0.7249,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 1000,
+        "observed_effective_bit_length": 21,
+        "ops_per_nlog2n": 0.2007,
+        "peak_tracemalloc_kib": 8.59,
+        "rational_comparisons": 2000,
+        "s_l_count": 500,
+        "s_r_count": 250,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 10.0513,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 5000,
+        "observed_effective_bit_length": 21,
+        "ops_per_nlog2n": 0.1628,
+        "peak_tracemalloc_kib": 42.27,
+        "rational_comparisons": 10000,
+        "s_l_count": 2500,
+        "s_r_count": 1250,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 38.4879,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 10000,
+        "observed_effective_bit_length": 22,
+        "ops_per_nlog2n": 0.1505,
+        "peak_tracemalloc_kib": 81.18,
+        "rational_comparisons": 20000,
+        "s_l_count": 5000,
+        "s_r_count": 2500,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 65.5465,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      }
+    ],
+    "wplus_none_full_path": [
+      {
+        "cell_evaluations": 41,
+        "distinct_coordinates": 20,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 10,
+        "n": 10,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 4.0639,
+        "peak_tracemalloc_kib": 8.67,
+        "rational_comparisons": 84,
+        "s_l_count": 5,
+        "s_r_count": 5,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 1.4863,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 401,
+        "distinct_coordinates": 200,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 100,
+        "n": 100,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.9817,
+        "peak_tracemalloc_kib": 55.54,
+        "rational_comparisons": 1480,
+        "s_l_count": 50,
+        "s_r_count": 50,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 11.6401,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 4001,
+        "distinct_coordinates": 2000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 1000,
+        "n": 1000,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.6406,
+        "peak_tracemalloc_kib": 587.47,
+        "rational_comparisons": 21315,
+        "s_l_count": 500,
+        "s_r_count": 500,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 152.708,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 20001,
+        "distinct_coordinates": 10000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 5000,
+        "n": 5000,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.5244,
+        "peak_tracemalloc_kib": 2719.76,
+        "rational_comparisons": 130097,
+        "s_l_count": 2500,
+        "s_r_count": 2500,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 830.192,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 40001,
+        "distinct_coordinates": 20000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 10000,
+        "n": 10000,
+        "observed_effective_bit_length": 33,
+        "ops_per_nlog2n": 2.4846,
+        "peak_tracemalloc_kib": 7616.74,
+        "rational_comparisons": 280145,
+        "s_l_count": 5000,
+        "s_r_count": 5000,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 1930.5397,
+        "witness_claim_ids": []
+      }
+    ],
+    "wplus_pair_full_path": [
+      {
+        "cell_evaluations": 41,
+        "distinct_coordinates": 20,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 12,
+        "n": 10,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 4.1542,
+        "peak_tracemalloc_kib": 9.91,
+        "rational_comparisons": 85,
+        "s_l_count": 5,
+        "s_r_count": 5,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 0.9547,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 401,
+        "distinct_coordinates": 200,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 125,
+        "n": 100,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 3.0329,
+        "peak_tracemalloc_kib": 87.24,
+        "rational_comparisons": 1489,
+        "s_l_count": 50,
+        "s_r_count": 50,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 10.9384,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 4001,
+        "distinct_coordinates": 2000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 1095,
+        "n": 1000,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.6485,
+        "peak_tracemalloc_kib": 887.81,
+        "rational_comparisons": 21298,
+        "s_l_count": 500,
+        "s_r_count": 500,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 139.4368,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 20001,
+        "distinct_coordinates": 10000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 5713,
+        "n": 5000,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.5357,
+        "peak_tracemalloc_kib": 4408.97,
+        "rational_comparisons": 130078,
+        "s_l_count": 2500,
+        "s_r_count": 2500,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 900.5248,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 40001,
+        "distinct_coordinates": 20000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 11647,
+        "n": 10000,
+        "observed_effective_bit_length": 33,
+        "ops_per_nlog2n": 2.4971,
+        "peak_tracemalloc_kib": 8162.83,
+        "rational_comparisons": 280156,
+        "s_l_count": 5000,
+        "s_r_count": 5000,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 2346.9763,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      }
+    ]
+  },
+  "metric_5_scaling_by_rational_bit_length_B": {
+    "wneg_greedy_cover": [
+      {
+        "greedy_cover_steps": 375,
+        "m": 500,
+        "observed_effective_bit_length": 21,
+        "rational_comparisons": 4769,
+        "target_bit_length_B": 16,
+        "wall_time_ms": 10.8705
+      },
+      {
+        "greedy_cover_steps": 375,
+        "m": 500,
+        "observed_effective_bit_length": 69,
+        "rational_comparisons": 4768,
+        "target_bit_length_B": 64,
+        "wall_time_ms": 11.0693
+      },
+      {
+        "greedy_cover_steps": 375,
+        "m": 500,
+        "observed_effective_bit_length": 261,
+        "rational_comparisons": 4775,
+        "target_bit_length_B": 256,
+        "wall_time_ms": 12.8908
+      },
+      {
+        "greedy_cover_steps": 375,
+        "m": 500,
+        "observed_effective_bit_length": 1029,
+        "rational_comparisons": 4787,
+        "target_bit_length_B": 1024,
+        "wall_time_ms": 37.0093
+      }
+    ],
+    "wplus_fast_historical": [
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 500,
+        "observed_effective_bit_length": 21,
+        "ops_per_nlog2n": 0.2231,
+        "peak_tracemalloc_kib": 4.43,
+        "rational_comparisons": 1000,
+        "s_l_count": 250,
+        "s_r_count": 125,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 3.6434,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 500,
+        "observed_effective_bit_length": 69,
+        "ops_per_nlog2n": 0.2231,
+        "peak_tracemalloc_kib": 4.46,
+        "rational_comparisons": 1000,
+        "s_l_count": 250,
+        "s_r_count": 125,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 64,
+        "wall_time_ms": 4.9408,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 500,
+        "observed_effective_bit_length": 261,
+        "ops_per_nlog2n": 0.2231,
+        "peak_tracemalloc_kib": 4.55,
+        "rational_comparisons": 1000,
+        "s_l_count": 250,
+        "s_r_count": 125,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 256,
+        "wall_time_ms": 4.1862,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      },
+      {
+        "cell_evaluations": 0,
+        "distinct_coordinates": 0,
+        "e_pos": true,
+        "has_unitary_witness": true,
+        "heap_operations": 0,
+        "n": 500,
+        "observed_effective_bit_length": 1029,
+        "ops_per_nlog2n": 0.2231,
+        "peak_tracemalloc_kib": 4.96,
+        "rational_comparisons": 1000,
+        "s_l_count": 250,
+        "s_r_count": 125,
+        "suite": "WPLUS-FAST",
+        "target_bit_length_B": 1024,
+        "wall_time_ms": 9.1434,
+        "witness_claim_ids": [
+          "c000000"
+        ]
+      }
+    ],
+    "wplus_none_full_path": [
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 500,
+        "n": 500,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.7105,
+        "peak_tracemalloc_kib": 263.7,
+        "rational_comparisons": 9650,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 83.9896,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 500,
+        "n": 500,
+        "observed_effective_bit_length": 80,
+        "ops_per_nlog2n": 2.7114,
+        "peak_tracemalloc_kib": 263.8,
+        "rational_comparisons": 9654,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 64,
+        "wall_time_ms": 71.5026,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 500,
+        "n": 500,
+        "observed_effective_bit_length": 272,
+        "ops_per_nlog2n": 2.7125,
+        "peak_tracemalloc_kib": 263.95,
+        "rational_comparisons": 9659,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 256,
+        "wall_time_ms": 78.5879,
+        "witness_claim_ids": []
+      },
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": false,
+        "has_unitary_witness": false,
+        "heap_operations": 500,
+        "n": 500,
+        "observed_effective_bit_length": 1040,
+        "ops_per_nlog2n": 2.7161,
+        "peak_tracemalloc_kib": 266.48,
+        "rational_comparisons": 9675,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-NONE",
+        "target_bit_length_B": 1024,
+        "wall_time_ms": 157.6187,
+        "witness_claim_ids": []
+      }
+    ],
+    "wplus_pair_full_path": [
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 639,
+        "n": 500,
+        "observed_effective_bit_length": 32,
+        "ops_per_nlog2n": 2.7426,
+        "peak_tracemalloc_kib": 263.66,
+        "rational_comparisons": 9655,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 16,
+        "wall_time_ms": 64.1529,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 602,
+        "n": 500,
+        "observed_effective_bit_length": 80,
+        "ops_per_nlog2n": 2.7411,
+        "peak_tracemalloc_kib": 263.96,
+        "rational_comparisons": 9685,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 64,
+        "wall_time_ms": 62.8609,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 620,
+        "n": 500,
+        "observed_effective_bit_length": 272,
+        "ops_per_nlog2n": 2.7371,
+        "peak_tracemalloc_kib": 263.99,
+        "rational_comparisons": 9649,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 256,
+        "wall_time_ms": 73.4725,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      },
+      {
+        "cell_evaluations": 2001,
+        "distinct_coordinates": 1000,
+        "e_pos": true,
+        "has_unitary_witness": false,
+        "heap_operations": 527,
+        "n": 500,
+        "observed_effective_bit_length": 1040,
+        "ops_per_nlog2n": 2.7128,
+        "peak_tracemalloc_kib": 264.29,
+        "rational_comparisons": 9633,
+        "s_l_count": 250,
+        "s_r_count": 250,
+        "suite": "WPLUS-PAIR",
+        "target_bit_length_B": 1024,
+        "wall_time_ms": 147.3377,
+        "witness_claim_ids": [
+          "L000000",
+          "R000000"
+        ]
+      }
+    ]
+  },
+  "metric_6_sqlite_retrieval_vs_in_memory_and_selective_subgraph": {
+    "measurements": [
+      {
+        "in_memory_query_eval_mean_ms": 1.0702,
+        "in_memory_query_eval_p95_ms": 1.7327,
+        "relevant_ancestor_slots_visited_per_query": 3,
+        "sqlite_file_size_kib": 204.0,
+        "sqlite_snapshot_load_mean_ms": 7.592,
+        "sqlite_snapshot_load_p95_ms": 9.006,
+        "total_kb_propositions": 25
+      },
+      {
+        "in_memory_query_eval_mean_ms": 1.2104,
+        "in_memory_query_eval_p95_ms": 2.2117,
+        "relevant_ancestor_slots_visited_per_query": 3,
+        "sqlite_file_size_kib": 508.0,
+        "sqlite_snapshot_load_mean_ms": 22.428,
+        "sqlite_snapshot_load_p95_ms": 28.206,
+        "total_kb_propositions": 100
+      },
+      {
+        "in_memory_query_eval_mean_ms": 0.8621,
+        "in_memory_query_eval_p95_ms": 0.9904,
+        "relevant_ancestor_slots_visited_per_query": 3,
+        "sqlite_file_size_kib": 1128.0,
+        "sqlite_snapshot_load_mean_ms": 34.107,
+        "sqlite_snapshot_load_p95_ms": 37.513,
+        "total_kb_propositions": 250
+      }
+    ],
+    "qualification_note": "Measures ancestor-subgraph selectivity on a fixed 3-node causal chain embedded inside KBs of 25, 100, and 250 propositions (unrelated background slots excluded by backward BFS). Visiting 3 fixed ancestor slots demonstrates selective pruning on this topology and does NOT prove global O(1) complexity for arbitrary DAGs (whose worst-case ancestor traversal is O(|V| + |E|))."
+  },
+  "metric_7_diamond_memoization_on_vs_off": [
+    {
+      "jcs_sha256": "285c2d39540d26c7172353fea0404b908e7836ee350d7d2fb1a5ffa441d9b08b",
+      "jcs_sha256_bit_exact_parity": true,
+      "root_numeric_claims": 40,
+      "shared_root_fanout": 4,
+      "speedup_ratio_off_over_on": 2.33,
+      "with_memo_hits_per_query": 3,
+      "with_memo_mean_ms": 5.2931,
+      "with_memo_misses_per_query": 6,
+      "without_memo_mean_ms": 12.335,
+      "without_memo_misses_per_query": 9
+    },
+    {
+      "jcs_sha256": "581c2de2a283ee71ed0ed213e2b5f1b15f714b7ea24bac18152368551e069db8",
+      "jcs_sha256_bit_exact_parity": true,
+      "root_numeric_claims": 40,
+      "shared_root_fanout": 12,
+      "speedup_ratio_off_over_on": 4.615,
+      "with_memo_hits_per_query": 11,
+      "with_memo_mean_ms": 7.4173,
+      "with_memo_misses_per_query": 14,
+      "without_memo_mean_ms": 34.2318,
+      "without_memo_misses_per_query": 25
+    },
+    {
+      "jcs_sha256": "75ce00ad734ea6cdd9756ec11abadc3ef4e319fbfb54f42641bc39e9d2db13a3",
+      "jcs_sha256_bit_exact_parity": true,
+      "root_numeric_claims": 40,
+      "shared_root_fanout": 24,
+      "speedup_ratio_off_over_on": 5.926,
+      "with_memo_hits_per_query": 23,
+      "with_memo_mean_ms": 11.332,
+      "with_memo_misses_per_query": 26,
+      "without_memo_mean_ms": 67.1541,
+      "without_memo_misses_per_query": 49
+    }
+  ],
+  "metric_8_brute_force_oracle_concordance": {
+    "new_independent_oracles_trials": 2500,
+    "per_oracle": {
+      "independent_interval_ref_neg_cover": {
+        "divergences": 0,
+        "elapsed_ms": 248.62,
+        "independence_level": "full_implementation_zero_shared_primitives",
+        "trials": 1000
+      },
+      "independent_interval_ref_pos_and_neg_aff": {
+        "divergences": 0,
+        "elapsed_ms": 864.12,
+        "independence_level": "full_implementation_zero_shared_primitives",
+        "trials": 1500
+      },
+      "oracle_brute_fixed_point_dag": {
+        "divergences": 0,
+        "elapsed_ms": 36383.25,
+        "independence_level": "algorithmic",
+        "trials": 500
+      },
+      "oracle_brute_neg_cover_1d": {
+        "divergences": 0,
+        "elapsed_ms": 729.56,
+        "independence_level": "algorithmic",
+        "trials": 3000
+      },
+      "oracle_brute_subsets_1d": {
+        "divergences": 0,
+        "elapsed_ms": 3356.93,
+        "independence_level": "algorithmic",
+        "trials": 5000
+      },
+      "oracle_brute_temporal_ref": {
+        "divergences": 0,
+        "elapsed_ms": 3971.86,
+        "independence_level": "algorithmic",
+        "trials": 200
+      }
+    },
+    "prior_oracles_trials": 8700,
+    "total_divergences": 0,
+    "total_trials": 11200
+  },
+  "scope_note": "Pure symbolic M2-B CPU profiling only (zero PyTorch, zero GPU, zero Colab credits). Strictly separated from future M5 neural-cognitive evaluation. Finite benchmarks verify empirical timing and real telemetry; they do not replace mathematical asymptotic proofs."
+}

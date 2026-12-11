@@ -1,0 +1,52 @@
+{
+  "engine_version": "0.7.0.dev9",
+  "contract_version": "0.7.0-draft",
+  "scope": "DEV8-B03-R snapshot construction & SQLite read-only retrieval benchmark (CPU only)",
+  "in_memory_snapshot_build": [
+    {
+      "kb_propositions": 25,
+      "claims": 25,
+      "evidences": 25,
+      "mean_build_ms": 4.3035,
+      "tracemalloc_peak_kib": 30.25
+    },
+    {
+      "kb_propositions": 100,
+      "claims": 100,
+      "evidences": 100,
+      "mean_build_ms": 11.6695,
+      "tracemalloc_peak_kib": 116.55
+    },
+    {
+      "kb_propositions": 250,
+      "claims": 250,
+      "evidences": 250,
+      "mean_build_ms": 33.8608,
+      "tracemalloc_peak_kib": 237.35
+    }
+  ],
+  "sqlite_readonly_snapshot_load": [
+    {
+      "kb_propositions": 25,
+      "claims": 25,
+      "evidences": 25,
+      "mean_sqlite_load_ms": 26.6824,
+      "tracemalloc_peak_kib": 172.43
+    },
+    {
+      "kb_propositions": 100,
+      "claims": 100,
+      "evidences": 100,
+      "mean_sqlite_load_ms": 150.3814,
+      "tracemalloc_peak_kib": 596.85
+    },
+    {
+      "kb_propositions": 250,
+      "claims": 250,
+      "evidences": 250,
+      "mean_sqlite_load_ms": 190.8737,
+      "tracemalloc_peak_kib": 1392.2
+    }
+  ],
+  "preserved_dev8_wplus_and_cpu_profiling_origin": "0.7.0.dev8"
+}

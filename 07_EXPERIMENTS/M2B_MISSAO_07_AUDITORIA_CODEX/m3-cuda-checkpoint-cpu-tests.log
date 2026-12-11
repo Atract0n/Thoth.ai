@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\llipper.ink\AppData\Local\Temp\thoth-m07-33c0abe822984cc590d2f062a34b0649\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\_M3_WORKSPACE
+configfile: pyproject.toml
+plugins: hypothesis-6.170.34, anyio-4.16.0
+collecting ... collected 6 items
+
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_resume_and_interrupted_publication PASSED [ 16%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_rejects_tampering[manifest.json] PASSED [ 33%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_rejects_tampering[state.json] PASSED [ 50%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_rejects_tampering[state.safetensors] PASSED [ 66%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_restore_api_restores_rng_and_optimizer_trajectory PASSED [ 83%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_cuda_checkpoint_refuses_cpu_restore_before_mutation PASSED [100%]
+
+- generated xml file: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\07_EXPERIMENTS\M2B_MISSAO_07_AUDITORIA_CODEX\m3-cuda-checkpoint-cpu-tests.xml -
+============================= 6 passed in 14.65s ==============================

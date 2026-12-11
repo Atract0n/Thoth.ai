@@ -1,0 +1,50 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\llipper.ink\AppData\Local\Temp\thoth-m07-33c0abe822984cc590d2f062a34b0649\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\_M3_WORKSPACE
+configfile: pyproject.toml
+plugins: hypothesis-6.170.34, anyio-4.16.0
+collecting ... collected 38 items
+
+06_TRAINING/m3/tests/test_byte_bpe.py::test_deterministic_frozen_roundtrip_and_tie_break PASSED [  2%]
+06_TRAINING/m3/tests/test_byte_bpe.py::test_tokenizer_shard_integration PASSED [  5%]
+06_TRAINING/m3/tests/test_byte_bpe.py::test_rejects_non_nfc_training_material PASSED [  7%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_manifest_is_deterministic_and_covers_all_splits PASSED [ 10%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unapproved_or_invalid_item[license_evidence_field-different-per-item approval] PASSED [ 13%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unapproved_or_invalid_item[declared_license_spdx--per-item approval] PASSED [ 15%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unapproved_or_invalid_item[pii_audit_status-PENDING-PII clearance] PASSED [ 18%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unapproved_or_invalid_item[raw_sha256-0000000000000000000000000000000000000000000000000000000000000000-SHA-256 mismatch] PASSED [ 21%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unapproved_or_invalid_item[acquired_at_utc-2026-12-10T12:00:00-must be UTC] PASSED [ 23%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unapproved_or_invalid_item[split-unknown-invalid split] PASSED [ 26%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_cross_split_duplicate_cleaned_bytes PASSED [ 28%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_unlisted_bytes PASSED [ 31%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_cross_split_jaccard_cutoff[ nove-True] PASSED [ 34%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_cross_split_jaccard_cutoff[ nove dez-False] PASSED [ 36%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_rejects_whitespace_normalized_duplicate_across_splits PASSED [ 39%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_prepare_shards_seals_test_without_tokenizing_it PASSED [ 42%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_prepare_shards_rejects_invalid_input_before_publishing PASSED [ 44%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_prepared_reader_rejects_tampering[prepared.json-prepared manifest hash mismatch] PASSED [ 47%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_prepared_reader_rejects_tampering[corpus.json-corpus manifest hash mismatch] PASSED [ 50%]
+06_TRAINING/m3/tests/test_corpus_manifest.py::test_prepared_reader_rejects_tampering[tokenizer.json-tokenizer hash mismatch] PASSED [ 52%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_resume_and_interrupted_publication PASSED [ 55%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_rejects_tampering[manifest.json] PASSED [ 57%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_rejects_tampering[state.json] PASSED [ 60%]
+06_TRAINING/m3/tests/test_cpu_checkpoint.py::test_rejects_tampering[state.safetensors] PASSED [ 63%]
+06_TRAINING/m3/tests/test_token_shard.py::test_document_mode_and_persistent_resume PASSED [ 65%]
+06_TRAINING/m3/tests/test_token_shard.py::test_packed_mode_keeps_eos_boundary PASSED [ 68%]
+06_TRAINING/m3/tests/test_token_shard.py::test_fails_closed_on_tampering[tokens.bin] PASSED [ 71%]
+06_TRAINING/m3/tests/test_token_shard.py::test_fails_closed_on_tampering[offsets.npy] PASSED [ 73%]
+06_TRAINING/m3/tests/test_token_shard.py::test_fails_closed_on_tampering[manifest.json] PASSED [ 76%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents0] PASSED [ 78%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents1] PASSED [ 81%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents2] PASSED [ 84%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents3] PASSED [ 86%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents4] PASSED [ 89%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents5] PASSED [ 92%]
+06_TRAINING/m3/tests/test_token_shard.py::test_invalid_documents_publish_nothing[documents6] PASSED [ 94%]
+06_TRAINING/m3/tests/test_token_shard.py::test_shard_feeds_real_thoth_model_and_masks_padding PASSED [ 97%]
+06_TRAINING/m3/tests/test_token_shard.py::test_batched_resume_and_tail_policy PASSED [100%]
+
+- generated xml file: C:\Users\llipper.ink\Desktop\Thoth.ai\Thoth.ai\07_EXPERIMENTS\M2B_MISSAO_07_AUDITORIA_CODEX\m3-cpu-tests.xml -
+============================= 38 passed in 7.31s ==============================

@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\llipper.ink\AppData\Local\Temp\thoth-m07-33c0abe822984cc590d2f062a34b0649\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\llipper.ink\AppData\Local\Temp\thoth-m07-33c0abe822984cc590d2f062a34b0649\src
+configfile: pyproject.toml
+plugins: hypothesis-6.170.34, anyio-4.16.0
+collecting ... collected 17 items
+
+02_NEURAL_MODEL/tests/test_synthetic_overfit.py::test_atomic_generation_checkpoint_roundtrip_crash_preservation_and_1byte_tamper PASSED [  5%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_01_claim_omission_rejected PASSED [ 11%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_02_claim_duplication_rejected PASSED [ 17%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_03_evidence_omission_rejected PASSED [ 23%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_04_evidence_duplication_rejected PASSED [ 29%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_05_evidence_undercutter_omission_rejected PASSED [ 35%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_06_evidence_undercutter_duplication_rejected PASSED [ 41%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_07_justification_undercutter_omission_rejected PASSED [ 47%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_08_justification_undercutter_duplication_rejected PASSED [ 52%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_09_justification_omission_rejected PASSED [ 58%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_10_justification_duplication_rejected PASSED [ 64%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_11_incompatible_key_entity_or_noncanonical_order_rejected PASSED [ 70%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_12_direct_constructor_and_replace_cannot_bypass_invariant PASSED [ 76%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_13_input_permutation_canonical_equality PASSED [ 82%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_14_legitimate_contradictory_query_preserves_conflict_and_provenance PASSED [ 88%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_idx_15_jcs_sha256_parity_across_valid_construction_paths PASSED [ 94%]
+03_COGNITIVE_ARCHITECTURE/tests/test_dev9_b03r_snapshot_indices.py::test_e2e_cannot_hide_evidence_via_secondary_index_manipulation PASSED [100%]
+
+============================= 17 passed in 9.54s ==============================

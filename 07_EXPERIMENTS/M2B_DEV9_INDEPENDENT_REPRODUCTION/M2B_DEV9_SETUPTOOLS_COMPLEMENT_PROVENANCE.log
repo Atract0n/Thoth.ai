@@ -1,0 +1,17 @@
+# setuptools complement (external reproduction complement; historical lockfile NOT modified)
+torch Requires-Dist setuptools spec: setuptools>=77.0.3
+Collecting setuptools>=77.0.3
+Saved /work/ext_setuptools/setuptools-84.2.1-py3-none-any.whl
+Successfully downloaded setuptools
+--- artifact(s) ---
+total 856
+-rw-r--r-- 1 root root 876263 Dec  9 20:08 setuptools-84.2.1-py3-none-any.whl
+ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2  /work/ext_setuptools/setuptools-84.2.1-py3-none-any.whl
+Looking in links: /work/ext_setuptools
+Processing /work/ext_setuptools/setuptools-84.2.1-py3-none-any.whl
+Installing collected packages: setuptools
+Successfully installed setuptools-84.2.1
+setuptools version: 84.2.1
+License-Expression: MIT
+License: 
+Home-page/Project-URL: None ['Source, https://github.com/pypa/setuptools', 'Documentation, https://setuptools.pypa.io/', 'Changelog, https://setuptools.pypa.io/en/stable/history.html']

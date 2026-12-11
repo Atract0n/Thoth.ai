@@ -1,0 +1,73 @@
+# THOTH.ai M1 Clean-Unzip Verification Log
+# Command: python.exe -m pytest -vv --tb=short
+# Working directory (extracted from ZIP): thoth_ai_m1_v0.7.0-draft/
+# Exit code: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\m1_venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\llipper.ink\.gemini\antigravity\brain\60fb6755-f720-4960-9ab9-65818ffdbcba\scratch\clean_unzip_test\thoth_ai_m1_v0.7.0-draft
+configfile: pyproject.toml
+testpaths: 04_MEMORY/tests, 09_INTEGRATION_RUNTIME/tests
+collecting ... collected 58 items
+
+04_MEMORY/tests/test_addendum_slot_dag.py::test_inf_t01_exclusive_enum_reflexive_counterexample_rejected_without_ledger_mutation PASSED [  1%]
+04_MEMORY/tests/test_addendum_slot_dag.py::test_inf_t02_reflexive_rejection_across_boolean_freetext_and_numeric_domains PASSED [  3%]
+04_MEMORY/tests/test_addendum_slot_dag.py::test_inf_t03_and_inf_t04_direct_indirect_and_mutual_defeat_cycles_rejected_atomically PASSED [  5%]
+04_MEMORY/tests/test_addendum_slot_dag.py::test_inf_t05_t06_t07_t08_diamond_dag_ranks_permutation_invariance_and_conflict_ids PASSED [  6%]
+04_MEMORY/tests/test_addendum_slot_dag.py::test_inf_t09_ancestor_temporal_boundary_propagation_and_orthogonal_isolation PASSED [  8%]
+04_MEMORY/tests/test_addendum_slot_dag.py::test_inf_t10_static_rule_bundle_validation_and_out_premises_rejection PASSED [ 10%]
+04_MEMORY/tests/test_addendum_slot_dag.py::test_rollback_and_reactivation_acyclicity_revalidation PASSED [ 12%]
+04_MEMORY/tests/test_attestation_security.py::test_hmac_sign_verify_and_key_rotation PASSED [ 13%]
+04_MEMORY/tests/test_attestation_security.py::test_hmac_rejects_revoked_tampered_wrong_context_and_policy_blocks PASSED [ 15%]
+04_MEMORY/tests/test_attestation_security.py::test_hmac_ttl_clock_skew_expiration_and_naive_utc_boundaries PASSED [ 17%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[0.0-0] PASSED [ 18%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[-0.0-0] PASSED [ 20%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[5e-324-5e-324] PASSED [ 22%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[2.225073858507201e-308-2.225073858507201e-308] PASSED [ 24%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[2.2250738585072014e-308-2.2250738585072014e-308] PASSED [ 25%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[9.999999999999997e-07-9.999999999999997e-7] PASSED [ 27%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e-06-0.000001_0] PASSED [ 29%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e-07-1e-7] PASSED [ 31%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e-06-0.000001_1] PASSED [ 32%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e-06-0.000001_2] PASSED [ 34%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e+20-100000000000000000000] PASSED [ 36%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e+21-1e+21] PASSED [ 37%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e+23-1e+23] PASSED [ 39%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[333333333.3333333-333333333.3333333] PASSED [ 41%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e+30-1e+30] PASSED [ 43%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[4.5-4.5] PASSED [ 44%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[0.002-0.002] PASSED [ 46%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1e-27-1e-27] PASSED [ 48%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[1.7976931348623157e+308-1.7976931348623157e+308] PASSED [ 50%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[-1.7976931348623157e+308--1.7976931348623157e+308] PASSED [ 51%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[9007199254740991-9007199254740991] PASSED [ 53%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_appendix_b_number_vectors[-9007199254740991--9007199254740991] PASSED [ 55%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_section_323_utf16_key_ordering_differs_from_json_dumps PASSED [ 56%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_rfc8785_section_3222_string_escaping PASSED [ 58%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_strict_json_rejects_duplicate_keys_nan_infinity_and_bad_unicode PASSED [ 60%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_thoth_norm_v1_nfc_qualifiers_collision_and_propkey_v1 PASSED [ 62%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_canonical_rationals_and_strict_utc PASSED [ 63%]
+04_MEMORY/tests/test_jcs_rfc8785_vectors.py::test_canonical_conflict_id_permutation_and_timezone_invariance PASSED [ 65%]
+04_MEMORY/tests/test_owner_ed25519.py::test_shipped_owner_public_keys_json_has_zero_real_keys_and_fails_closed PASSED [ 67%]
+04_MEMORY/tests/test_owner_ed25519.py::test_ed25519_sign_verify_mirrored_tampering_and_revocation PASSED [ 68%]
+04_MEMORY/tests/test_owner_ed25519.py::test_ed25519_ttl_skew_naive_utc_empty_reason_and_noop_boundaries PASSED [ 70%]
+04_MEMORY/tests/test_write_policy_sqlite.py::test_genesis_zero_procedural_policy_hash_and_layer_guards PASSED [ 72%]
+04_MEMORY/tests/test_write_policy_sqlite.py::test_exp_i1_security_idempotency_replay_before_head_and_nonce_cleanup PASSED [ 74%]
+04_MEMORY/tests/test_write_policy_sqlite.py::test_p_mem_01_per_operation_append_claim_evidence_undercut_and_zero_partial_effects PASSED [ 75%]
+04_MEMORY/tests/test_write_policy_sqlite.py::test_owner_rollback_cross_branch_policy_append_only_chain_and_owner_nonce_replay PASSED [ 77%]
+04_MEMORY/tests/test_write_policy_sqlite.py::test_sqlite_begin_immediate_multithreaded_concurrency_and_toctou_protection PASSED [ 79%]
+04_MEMORY/tests/test_write_policy_sqlite.py::test_sqlite_wal_online_backup_and_clean_session_restore PASSED [ 81%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_all_five_json_schemas_load_and_remain_draft PASSED [ 82%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_rev71_example_41_validation_decision_valid PASSED [ 84%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_rev71_example_41b_sustained_with_provenance_segmented PASSED [ 86%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_rev71_example_41c_undercutter_provenance_and_boolean_domain PASSED [ 87%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_rev71_example_42_identifiability_and_incomplete_totals_guard PASSED [ 89%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_rev71_example_43_rollback_request_and_mirrored_mismatch PASSED [ 91%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_evidence_undercuts_claim_id_null_and_xor_targets PASSED [ 93%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_rational_interval_semantic_checks_and_degenerate_point PASSED [ 94%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_decision_table_44_semantic_enforcement_for_domain_exhaustion PASSED [ 96%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_reflexive_justification_rejected_in_pydantic_contract PASSED [ 98%]
+09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py::test_producer_071_to_consumer_070_compatibility_and_incompatible_rejection PASSED [100%]
+
+============================= 58 passed in 2.64s ==============================

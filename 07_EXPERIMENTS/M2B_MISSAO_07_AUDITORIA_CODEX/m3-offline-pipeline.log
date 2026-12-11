@@ -1,0 +1,18 @@
+PASS: fit isolado, tokenizador congelado, BOS/EOS/padding excluídos dos targets de BPB.
+{
+  "byte": {
+    "train_tokens": 73,
+    "val_tokens": 48,
+    "val_bytes": 48,
+    "val_bpb": 6.131974900052849,
+    "val_manifest": "a00d9677cfa268499599d34b6c9231c5cc666fa6ab7e9a3a933565e39898bff2"
+  },
+  "bpe_reference": {
+    "train_tokens": 26,
+    "val_tokens": 31,
+    "val_bytes": 48,
+    "val_bpb": 4.596047206830392,
+    "val_manifest": "81053d71734c49052a8612df1b349af8fa417681084d5620e9c7c0380ed4e4fa"
+  }
+}
+Repetição independente do processo: métricas e hashes dos shards idênticos.

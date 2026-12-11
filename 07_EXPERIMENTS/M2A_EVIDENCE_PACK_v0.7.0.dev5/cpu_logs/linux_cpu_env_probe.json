@@ -1,0 +1,27 @@
+{
+  "contract_version": "0.7.0-draft",
+  "cpu_count_logical": 8,
+  "gpu": {
+    "bf16_native_supported": false,
+    "cuda_available": false,
+    "cudnn_version": null,
+    "device_capability": null,
+    "device_count": 0,
+    "device_name": null,
+    "flash_attention_forced_available": false,
+    "is_sm75": false,
+    "is_t4_name": false,
+    "torch_cuda_version": null,
+    "vram_total_gb": null
+  },
+  "memory_unit": "GiB (1024^3 bytes)",
+  "nvidia_smi": null,
+  "package_version": "0.7.0.dev5",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "psutil_version": "7.2.2",
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "ram_available_gb": 3.159130096435547,
+  "ram_total_gb": 3.7008399963378906,
+  "safetensors_version": "0.8.0",
+  "torch_version": "2.15.0+cpu"
+}

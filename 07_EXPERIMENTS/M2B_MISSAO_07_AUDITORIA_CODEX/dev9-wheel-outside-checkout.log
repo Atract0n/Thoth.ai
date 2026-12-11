@@ -1,0 +1,253 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d
+plugins: hypothesis-6.170.34
+collected 172 items
+
+..\control\04_MEMORY\tests\test_addendum_slot_dag.py .......             [  4%]
+..\control\04_MEMORY\tests\test_attestation_security.py ...              [  5%]
+..\control\04_MEMORY\tests\test_jcs_rfc8785_vectors.py ................. [ 15%]
+.......................................                                  [ 38%]
+..\control\04_MEMORY\tests\test_m1_1_regressions.py ........s...         [ 45%]
+..\control\04_MEMORY\tests\test_m1_2_regressions.py ......               [ 48%]
+..\control\04_MEMORY\tests\test_owner_ed25519.py ...                     [ 50%]
+..\control\04_MEMORY\tests\test_write_policy_sqlite.py ......            [ 54%]
+..\control\09_INTEGRATION_RUNTIME\tests\test_contracts_v070.py ......... [ 59%]
+..                                                                       [ 60%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py . [ 61%]
+....                                                                     [ 63%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py . [ 63%]
+....                                                                     [ 66%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py . [ 66%]
+..                                                                       [ 68%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py . [ 68%]
+..                                                                       [ 69%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py . [ 70%]
+............                                                             [ 77%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py . [ 77%]
+...                                                                      [ 79%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py . [ 80%]
+.........                                                                [ 85%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev8_corrective_regressions.py . [ 86%]
+.......s                                                                 [ 90%]
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py . [ 91%]
+...............                                                          [100%]
+
+============================== warnings summary ===============================
+..\control\04_MEMORY\tests\test_addendum_slot_dag.py:43
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_addendum_slot_dag.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.m1_addendum - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_addendum
+
+..\control\04_MEMORY\tests\test_attestation_security.py:18
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_attestation_security.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+..\control\04_MEMORY\tests\test_jcs_rfc8785_vectors.py:31
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_jcs_rfc8785_vectors.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.m1_jcs - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_jcs
+
+..\control\04_MEMORY\tests\test_m1_1_regressions.py:44
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_m1_1_regressions.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.m1_1_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_1_regression
+
+..\control\04_MEMORY\tests\test_m1_2_regressions.py:37
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_m1_2_regressions.py:37: PytestUnknownMarkWarning: Unknown pytest.mark.m1_2_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_2_regression
+
+..\control\04_MEMORY\tests\test_owner_ed25519.py:18
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_owner_ed25519.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+..\control\04_MEMORY\tests\test_write_policy_sqlite.py:30
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\04_MEMORY\tests\test_write_policy_sqlite.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.m1_sqlite - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_sqlite
+
+..\control\09_INTEGRATION_RUNTIME\tests\test_contracts_v070.py:22
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\09_INTEGRATION_RUNTIME\tests\test_contracts_v070.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.m1_contracts - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_contracts
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:49
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:49: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:109
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:109: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:140
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:140: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:175
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:175: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:228
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b1_foundations_and_1d.py:228: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b1
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:40
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:40: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:52
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:88
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:88: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:141
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:141: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:162
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b2_fde_domains_and_decision_table.py:162: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b2
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py:97
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py:97: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b3
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py:171
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py:171: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b3
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py:224
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b3_dag_undercuts_premises_and_temporal.py:224: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b3
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py:101
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py:101: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b4
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py:179
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py:179: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b4
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py:216
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b4_identifiability_snapshot_and_engine.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b4
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:322
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:322: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:381
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:381: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:482
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:482: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:563
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:563: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:601
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:601: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:715
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:715: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:778
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:778: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:827
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:827: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:875
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:875: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:939
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:939: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:979
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:979: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:1014
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:1014: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:1043
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c1_to_c8_protocols.py:1043: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:140
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:140: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:169
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:169: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:225
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:225: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:286
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_exp_c9_property_and_oracles.py:286: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:213
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:213: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:252
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:252: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:286
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:286: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:322
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:322: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:353
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:353: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:380
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:380: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:413
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:413: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:435
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:435: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:556
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:556: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:582
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_b5_inf_t01_to_t10_protocols.py:582: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_b5 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.m2b_b5
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev8_corrective_regressions.py:105
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev8_corrective_regressions.py:105: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_dev8 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m2b_dev8
+
+..\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:82
+  C:\Users\llipper.ink\AppData\Local\Temp\thoth-wheel-0f5f40f046d748aa896e95d80251b44d\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev9_b03r_snapshot_indices.py:82: PytestUnknownMarkWarning: Unknown pytest.mark.m2b_dev9 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m2b_dev9
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] ..\control\04_MEMORY\tests\test_m1_1_regressions.py:752: Lockfiles are repository-root artifacts outside installed wheel site-packages.
+SKIPPED [1] ..\control\03_COGNITIVE_ARCHITECTURE\tests\test_dev8_corrective_regressions.py:854: scripts directory outside installed wheel site-packages.
+=========== 170 passed, 2 skipped, 53 warnings in 72.24s (0:01:12) ============

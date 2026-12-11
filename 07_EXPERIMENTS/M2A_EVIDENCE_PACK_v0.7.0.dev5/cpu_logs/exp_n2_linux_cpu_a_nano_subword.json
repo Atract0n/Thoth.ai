@@ -1,0 +1,93 @@
+{
+  "causal": {
+    "batch_raw_seq_sha256": "05F93B1DB1958AC0A231260881013822B910C2C113219E1C95AA17297E9F87EF",
+    "cuts": [
+      {
+        "bwd_future_emb_act_max_abs_grad": 0.0,
+        "bwd_present_emb_act_max_abs_grad": 1.9464443922042847,
+        "cut_t": 0,
+        "fwd_future_max_abs_diff": 3.038947343826294,
+        "fwd_prefix_max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "bwd_future_emb_act_max_abs_grad": 0.0,
+        "bwd_present_emb_act_max_abs_grad": 0.7928245663642883,
+        "cut_t": 1,
+        "fwd_future_max_abs_diff": 3.0324504375457764,
+        "fwd_prefix_max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "bwd_future_emb_act_max_abs_grad": 0.0,
+        "bwd_present_emb_act_max_abs_grad": 0.8747545480728149,
+        "cut_t": 32,
+        "fwd_future_max_abs_diff": 3.065311908721924,
+        "fwd_prefix_max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "bwd_future_emb_act_max_abs_grad": 0.0,
+        "bwd_present_emb_act_max_abs_grad": 1.147112488746643,
+        "cut_t": 62,
+        "fwd_future_max_abs_diff": 2.5268120765686035,
+        "fwd_prefix_max_abs_diff": 0.0,
+        "passed": true
+      }
+    ],
+    "data_seed": 20260712,
+    "device": "cpu",
+    "experiment_id": "EXP-N2-CAUSAL",
+    "passed": true,
+    "sdpa_backend": "math",
+    "seed": 42,
+    "variant": "A-Nano-Subword"
+  },
+  "execution_layer": "CPU_AUTOMATED",
+  "experiment_id": "EXP-N2-LINUX-CPU",
+  "overfit_fp32_cpu": {
+    "batch_raw_seq_sha256": "B92111EAA54A38FED057ED4477B2E161C61234DED1AF3BDE58175A72FCC33B9A",
+    "checks": {
+      "final_loss_le_0_10": true,
+      "grad_health_step0_nonzero_finite": true,
+      "grad_health_step10_nonzero_finite": true,
+      "loss_reduction_ge_95pct": true,
+      "next_token_accuracy_ge_99pct": true,
+      "prefix_conflict_count_zero": true,
+      "within_max_steps": true,
+      "zero_nan_inf": true
+    },
+    "data_seed": 20260712,
+    "device": "cpu",
+    "experiment_id": "EXP-N2-OVERFIT",
+    "metrics": {
+      "final_correct_tokens": 1021,
+      "final_loss": 0.030801258981227875,
+      "final_next_token_accuracy": 0.9970703125,
+      "initial_loss_l0": 9.086132049560547,
+      "loss_reduction_ratio": 0.9966100801954868,
+      "steps_executed": 92,
+      "total_tokens_in_microbatch": 1024
+    },
+    "passed": true,
+    "prefix_conflict_count": 0,
+    "sdpa_backend": "math",
+    "seed": 42,
+    "throughput_counters": {
+      "attempted_steps": 92,
+      "compute_tokens_per_sec": 873.5553835634947,
+      "effective_optimizer_steps": 92,
+      "effective_tokens_per_sec": 873.5553835634947,
+      "effective_update_ratio": 1.0,
+      "max_consecutive_skipped_steps": 0,
+      "skipped_steps": 0,
+      "tokens_processed_attempted": 94208,
+      "tokens_processed_effective": 94208,
+      "wall_time_seconds": 107.84433565699896
+    },
+    "use_fp16_amp": false,
+    "variant": "A-Nano-Subword"
+  },
+  "passed": true,
+  "variant": "A-Nano-Subword"
+}

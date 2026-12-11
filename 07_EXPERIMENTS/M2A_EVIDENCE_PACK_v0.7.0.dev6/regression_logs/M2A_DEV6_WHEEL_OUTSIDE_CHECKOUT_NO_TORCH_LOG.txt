@@ -1,0 +1,42 @@
+# THOTH.ai M2-A (0.7.0.dev6) Canonical Wheel Outside-Checkout NO-PYTORCH Verification Log
+# Canonical Wheel: thoth_ai_m1-0.7.0.dev6-py3-none-any.whl (117261 bytes, SHA-256: 3C4965FC0407C619B517CF94CCFB62307FF525F5B7660C0ABF9FD2427F1E7CE7)
+
+LINUX_M2A_DEV6_WHEEL_OUTSIDE_CHECKOUT_NO_TORCH_SMOKE_OK
+
+........................................................................ [ 69%]
+..s.............................                                         [100%]
+=============================== warnings summary ===============================
+../thoth_dev6_outside_tests/mem_tests/test_addendum_slot_dag.py:43
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_addendum_slot_dag.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.m1_addendum - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_addendum
+
+../thoth_dev6_outside_tests/mem_tests/test_attestation_security.py:18
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_attestation_security.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_dev6_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_jcs_rfc8785_vectors.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.m1_jcs - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_jcs
+
+../thoth_dev6_outside_tests/mem_tests/test_m1_1_regressions.py:44
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_m1_1_regressions.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.m1_1_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_1_regression
+
+../thoth_dev6_outside_tests/mem_tests/test_m1_2_regressions.py:37
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_m1_2_regressions.py:37: PytestUnknownMarkWarning: Unknown pytest.mark.m1_2_regression - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_2_regression
+
+../thoth_dev6_outside_tests/mem_tests/test_owner_ed25519.py:18
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_owner_ed25519.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.m1_security - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_security
+
+../thoth_dev6_outside_tests/mem_tests/test_write_policy_sqlite.py:30
+  /tmp/thoth_dev6_outside_tests/mem_tests/test_write_policy_sqlite.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.m1_sqlite - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_sqlite
+
+../thoth_dev6_outside_tests/rt_tests/test_contracts_v070.py:22
+  /tmp/thoth_dev6_outside_tests/rt_tests/test_contracts_v070.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.m1_contracts - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.m1_contracts
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+103 passed, 1 skipped, 8 warnings in 24.40s
