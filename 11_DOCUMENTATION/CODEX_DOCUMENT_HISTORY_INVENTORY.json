@@ -1,0 +1,1726 @@
+[
+  {
+    "path": "00_FOUNDATION/THOTH.ai — Carta de Fundação e Plano de Construção v0.1.docx",
+    "sha256": "efb8d1087f7a3b43bd2c0f549896d7b9863f1fef99cd96d68b6a8458f90012c9",
+    "characters": 9907,
+    "sections": [],
+    "language_mentions": []
+  },
+  {
+    "path": "00_FOUNDATION/THOTH.ai — Especificação Técnica Inicial v0.1.docx",
+    "sha256": "aaa9b6aee80ad690169ba772b6c18c9407d338aab34c51fc6d334be0350ba109",
+    "characters": 10583,
+    "sections": [],
+    "language_mentions": [
+      "O corpus inicial recomendado é português brasileiro, sujeito à confirmação do escopo linguístico. A coleta deverá priorizar fontes com licença clara e documentos de domínio público ou permissões explícitas.",
+      "• Escopo linguístico inicial e prioridade do português brasileiro."
+    ]
+  },
+  {
+    "path": "00_FOUNDATION/THOTH.ai — Prompt Mestre para Gemini _ Missão 01.docx",
+    "sha256": "c66c6e8871f75ef0bd87046253cac9164c3fa85230dc461ae7899ffba9b2794b",
+    "characters": 17755,
+    "sections": [],
+    "language_mentions": [
+      "Não escolha nem baixe datasets automaticamente. Apresente candidatos com licença, origem, idioma, tamanho, restrições e riscos; deixe a seleção para aprovação humana.",
+      "Produza arquivos separados, em português brasileiro, com linguagem técnica clara e referências verificáveis:"
+    ]
+  },
+  {
+    "path": "01_RESEARCH/THOTH_INDEPENDENT_AUDIT_REV6.md",
+    "sha256": "9171659be2fe9ca84b60878fe545ef72608644481015f9138ba7139720539386",
+    "characters": 58004,
+    "sections": [
+      "# THOTH_INDEPENDENT_AUDIT_REV6 — Auditoria Técnica Independente da Revisão REV6",
+      "## 1. Resumo Executivo",
+      "## 2. Inventário dos Arquivos Efetivamente Auditados",
+      "### 2.1 Confirmação da Versão Sincronizada no Google Drive `(FATO DA PASTA)`",
+      "### 2.2 Validação Estrutural Independente dos Nove Markdown",
+      "## 3. Matriz de Verificação das 11 Correções (`B1-R5` a `M2-R5`)",
+      "### 3.1 Tabela Síntese",
+      "### 3.2 Auditoria Detalhada por Correção",
+      "#### `B1-R5` — FDE numérico agregado, `Aff_Inter`, `N_union` e verdade vacuosa",
+      "#### `B2-R5` — Elegibilidade dos undercutters e proteção contra contaminação por propostas em quarentena",
+      "#### `B3-R5` — Serialização canônica de frações, infinitos, hashes e RFC 8785",
+      "#### `B4-R5` — Separação entre `DecisionMaterialTuple` e `ProvenanceTuple`",
+      "#### `B5-R5` — Identificabilidade finita, enumeração incompleta e testemunhas divergentes",
+      "#### `B6-R5` — OR lógico entre justificativas sem pressupor independência epistêmica",
+      "#### `S1-R5` — Idempotência, nonce, ledger, concorrência e ordem de verificação do head",
+      "#### `S2-R5` — Validade temporal da autorização Ed25519",
+      "#### `S3-R5` — Proteção criptográfica de `allow_cross_branch_restore`",
+      "#### `M1-R5` — Contagem de parâmetros e fórmula MFU sem RMSNorm",
+      "#### `M2-R5` — Consistência das dependências entre `M0`, `M1`, `M2-A`, `M2-B`, `M3`, `M4`, `M5` e `M6`",
+      "## 4. Novos Achados Classificados por Gravidade",
+      "## 5. Demonstrações e Contraexemplos",
+      "### 5.1 Demonstração Formal de `ACH-01` (Colapso de `B -> N`, `F -> N` e `B -> F` em `B1-R5`)",
+      "### 5.2 Demonstração de `ACH-02` (Dilema Referencial em `eligible_undercutter`)",
+      "### 5.3 Demonstração de `ACH-03` (Bypass de `semantic_write_permitted == false` em Replay de `S1-R5`)",
+      "### 5.4 Demonstração de `ACH-08` (Não-Determinismo de `propkey-v1` sob Colisão de `qualifiers`)",
+      "### 5.5 Reprodução Matemática Independente dos Parâmetros Neurais e `MFU_approx` (`M1-R5`)",
+      "## 6. Recomendações Corretivas Específicas (Cirúrgicas — Sem Ampliar v0.1)",
+      "## 7. Matriz de Consistência Documental",
+      "## 8. Avaliação de Prontidão para `M0`",
+      "## 9. Limitações da Auditoria",
+      "## 10. Parecer Técnico Conclusivo"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "01_RESEARCH/THOTH_REV7.1_FORMAL_INFERENCE_ADDENDUM.md",
+    "sha256": "1bc0317d952cc6ff2778096a0f6d537136d0ea2c6fbfcad848a5c586e55bf8bd",
+    "characters": 34015,
+    "sections": [
+      "# THOTH_REV7.1_FORMAL_INFERENCE_ADDENDUM — Adendo Técnico Final da REV7.1: Correção Formal da Semântica de Inferência (Seção 3.4 de `THOTH_COGNITIVE_DESIGN_v0.7.md`)",
+      "## 1. Diagnóstico Formal da Inconsistência na Seção 3.4 (`REV7.1`)",
+      "### 1.1 Trecho Auditado (`THOTH_COGNITIVE_DESIGN_v0.7.md`, §3.4, linhas 120–126)",
+      "### 1.2 Por que o Operador de Consequência Imediata `T_S` NÃO é Monotônico `(INFERÊNCIA)`",
+      "## 2. Verificação Formal do Contraexemplo e Generalizações",
+      "### 2.1 Verificação Formal do Contraexemplo Proposto (`EXCLUSIVE_ENUM`: `vermelho -> azul`)",
+      "### 2.2 Generalização da Falha (Todos os Domínios e Ciclos Indiretos)",
+      "## 3. Solução Normativa Preferencial para v0.1 (`PROPOSTA`): DAG Finito de Slots com Consolidação Topológica",
+      "### 3.1 Grafo Finito e Acíclico de Dependências entre Slots Cognitivos (`G_slot`)",
+      "### 3.2 Proibição de Dependências Reflexivas e Ciclos Diretos ou Indiretos",
+      "### 3.3 Avaliação Determinística em Ordem Topológica e Consolidação Integral por Slot",
+      "### 3.4 Demonstrações Formais (Terminação, Unicidade do Ponto Fixo, Determinismo e Invariância)",
+      "### 3.5 Preservação da Abstenção sob Conflito e da Semântica FDE Paraconsistente",
+      "### 3.6 Rejeição Explícita de Regras Incompatíveis com o Fragmento v0.1",
+      "## 4. Separação Rigorosa de Complexidade Computacional",
+      "## 5. Casos de Teste Normativos Propostos (`INF-T01` a `INF-T10`, Planejados para `M2-B` / `M5`) `(PROPOSTA)`",
+      "## 6. Impacto Documental Futuro (Caso Aprovado em `M0` — Não Aplicado Agora)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M1_TECHNICAL_CLOSURE_RECORD_v1.0.md",
+    "sha256": "e331a5ee5af0b0f693d82f6fd0080ad920b93f88ab207131e21aa5f59cb80562",
+    "characters": 17270,
+    "sections": [
+      "# THOTH.ai — Registro Formal de Encerramento Técnico de M1",
+      "## 1. Finalidade e Base Decisória",
+      "## 2. Síntese da Decisão da Auditoria Independente",
+      "## 3. Conferência Integral dos Artefatos Oficiais de M1.2 e Manifesto SHA-256",
+      "### 3.1 Inventário dos 9 Artefatos do Pacote `M1_2_EVIDENCE_PACK_v0.7.0-draft`",
+      "### 3.2 Conferência Interna de ZIP, Wheel e Paridade Código/Recursos",
+      "## 4. Correspondência Entre Resultados Documentados e Logs Disponíveis",
+      "### Nota 4.1 — Conciliação Formal da Observação `O-01` (Distinção entre Wheel Canônico e Build Local Secundário)",
+      "## 5. Preservação dos Baselines Históricos (Verificação Byte a Byte)",
+      "## 6. Limitações Conhecidas e Registradas de M1",
+      "## 7. Estado Formal de Governança e Portões Pendentes",
+      "## 8. Registro Formal de Encerramento"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2A_PLANNING_CHANGELOG_v0.2.md",
+    "sha256": "bf4def868d1b00c7046d3d1fbee6dd9a0d471d0dce7e3dbc54bc5765f2bb0137",
+    "characters": 14160,
+    "sections": [
+      "# THOTH.ai — Relatório de Alterações do Planejamento M2-A (`v0.1-draft` -> `v0.2-draft`)",
+      "## 1. Resumo Executivo da Revisão `M2-A.1`",
+      "## 2. Matriz de Resolução dos Achados da Auditoria (`B01`–`B05`)",
+      "## 3. Matriz dos 10 Requisitos Complementares (`RC-01`–`RC-10`)",
+      "## 4. Registro Explícito das Novas Propostas Experimentais Introduzidas em `M2-A.1`",
+      "## 5. Limitações Remanescentes e Confirmação de Preservação dos Baselines",
+      "### 5.1 Limitações Remanescentes",
+      "### 5.2 Confirmação de Preservação Integral dos Baselines e Restrições"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2A_PLANNING_SPEC_v0.1-draft.md",
+    "sha256": "545064127fbc95edb5e26d489124eb410d29fe7ccbc578f68432e24fc74da180",
+    "characters": 31342,
+    "sections": [
+      "# THOTH.ai — Especificação de Planejamento do Marco M2-A (Núcleo Neural Puro Sintético)",
+      "## 1. Objetivo Oficial de M2-A (conforme documentação arquitetural aprovada)",
+      "## 2. Escopo Funcional e Técnico",
+      "### 2.1 Arquitetura Neural Aprovada (`Thoth-GPT-Modern`)",
+      "### 2.2 Especificações Analíticas da Família `A-Nano` (a confirmar por `test_param_counts()`)",
+      "### 2.3 Mapa Planejado de Módulos de `M2-A`",
+      "### 2.4 Exclusões Explícitas de Escopo (Fora de `M2-A`)",
+      "## 3. Requisitos e Dependências",
+      "### 3.1 Requisitos de Ambiente e Hardware",
+      "### 3.2 Política de Dependências, Licenciamento (`D-019`) e Isolamento de `M1`",
+      "### 3.3 Dependências e Práticas Estritamente Proibidas em `M2-A`",
+      "## 4. Fronteiras de Segurança e Integridade",
+      "## 5. Contratos e Interfaces Afetados",
+      "### 5.1 Contratos `M1` (`0.7.0-draft`) — Preservação Integral Sem Quebra",
+      "### 5.2 Interface Interna do Núcleo Neural (`thoth_neural`)",
+      "### 5.3 Fronteira Futura `NeuralRequest` / `NeuralProposal` (Planejada — Sem Alteração Prematura de `0.7.0-draft`)",
+      "## 6. Estratégia de Testes e Regressões",
+      "### Camada A — Regressão Integral Obrigatória do Baseline `M1.2`",
+      "### Camada B — Suítes Automatizadas Unitárias e de Contrato de `M2-A` (`02_NEURAL_MODEL/tests/`)",
+      "### Camada C — Protocolos Experimentais Obrigatórios (`EXP-N1`, `EXP-N2`, `EXP-N6a`, `EXP-N7`)",
+      "## 7. Critérios Objetivos de Aceite de M2-A (Matriz Go / No-Go)",
+      "## 8. Plano de Versionamento e Preservação dos Baselines",
+      "### 8.1 Regras Imutáveis de Preservação",
+      "### 8.2 Estratégia de Versionamento (Sem Congelamento Automático de `0.7.0-draft`)",
+      "## 9. Riscos e Critérios de Interrupção (Kill Switches / Stop-Go)",
+      "## 10. Resumo de Prontidão e Próximo Portão"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2A_PLANNING_SPEC_v0.2-draft.md",
+    "sha256": "c151e025e7f42cfe4611304c648a1ad923daa321962b4c8e632486762eaef3fb",
+    "characters": 64458,
+    "sections": [
+      "# THOTH.ai — Especificação de Planejamento do Marco M2-A (Núcleo Neural Puro Sintético) — Revisão v0.2-draft",
+      "## 1. Objetivo Oficial e Escopo Normativo de M2-A",
+      "### 1.1 Exclusões Estritas de Escopo (Proibidas em M2-A)",
+      "## 2. Arquitetura Neural e Configuração Completa (Resolução `B01`)",
+      "### 2.1 Variantes Aprovadas e Decomposição Paramétrica Exata",
+      "### 2.2 Tabela Completa de Hiperparâmetros, Inicialização e Determinismo",
+      "### 2.3 Matriz de Precisão por Operação (FP32 vs FP16 AMP na T4 `sm_75`)",
+      "## 3. Tokenizadores de M2-A e Gerador Determinístico de Lotes Sintéticos (Requisitos Complementares 1–4)",
+      "### 3.1 Variante `A-Nano-Byte` (`V = 260`): Tokens Especiais e Política UTF-8",
+      "### 3.2 Variante `A-Nano-Subword` (`V = 8192`): Vocabulário Sintético Sem Tokenizer Pré-Treinado",
+      "### 3.3 Gerador Determinístico de Lotes Sintéticos (`SyntheticBatchGenerator`)",
+      "## 4. Formalização da Causalidade Forward, Backward e Alinhamento de Alvos (Resolução `B03`)",
+      "### 4.1 Alinhamento Obrigatório `input_ids` vs `targets` (Prevenção de Vazamento do Alvo)",
+      "### 4.2 Teste Causal Direto — Forward",
+      "### 4.3 Teste Causal Direto — Backward sobre Ativações Individuais de Embedding",
+      "### 4.4 Controles Negativos Obrigatórios (Auto-Validação do Detector Causal)",
+      "## 5. Protocolos Experimentais e Critérios Quantitativos Pré-Registrados (Resolução `B02`)",
+      "### 5.1 Matriz Quantitativa de Aprovação (`EXP-N1`, `EXP-N2`, `EXP-N6a`, `EXP-N7`)",
+      "## 6. Instrumentação de Hardware: CPU e Google Colab GPU NVIDIA T4 `sm_75` (Resolução `B04`)",
+      "### 6.1 Procedimento de Verificação e Fixação de Dependências (Exclusivamente Documental Agora)",
+      "### 6.2 Instrumentação de Tempo, RAM Global vs RAM de Processo, VRAM e `MFU_approx`",
+      "#### Unidades Consistentes",
+      "#### Distinção Obrigatória: Memória Global do Ambiente vs Memória do Processo",
+      "#### Cronometragem, Throughput e Fórmula Oficial de `MFU_approx`",
+      "### 6.3 Procedimento de Teste Forçado de `SDPA` (Ausência Absoluta de Fallback Silencioso)",
+      "## 7. Segurança, Licenças, Serialização `safetensors` e Preservação de `M1.2` (Requisitos Complementares 5–9)",
+      "### 7.1 Auditoria de Licenças Diretas e Transitivas (Requisito Complementar 5)",
+      "### 7.2 Serialização Segura em `safetensors`, Embeddings Compartilhados e Salvamento Atômico (Requisitos Complementares 6–7)",
+      "### 7.3 Fronteiras de Segurança e Preservação Integral de `M1.2` (Requisito Complementar 9)",
+      "## 8. Separação Formal: Aceite Técnico de M2-A vs Viabilidade de M3 (Resolução `B05`)",
+      "## 9. Estratégia Única de Versionamento, Preservação de Baselines e Classificação de Execução (Requisitos Complementares 8 e 10)",
+      "### 9.1 Estratégia Única de Versionamento Técnico para M2-A",
+      "### 9.2 Preservação Integral de Baselines",
+      "### 9.3 Classificação Explícita: Testes em CPU vs GPU Real vs Verificações Documentais (Requisito Complementar 10)",
+      "## 10. Planejamento da Futura Implementação em Quatro Etapas e Matriz de Rastreabilidade",
+      "### 10.1 Plano Estruturado em Quatro Etapas (`Etapas A–D`)",
+      "### 10.2 Matriz Completa de Rastreabilidade (Requisitos x Experimentos x Testes x Camada)",
+      "## 11. Riscos, Critérios de Interrupção (Kill Switches) e Limitações Remanescentes",
+      "### 11.1 Critérios Objetivos de Interrupção (Stop-Go)",
+      "### 11.2 Limitações Remanescentes Explicitamente Declaradas"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2A_TECHNICAL_CLOSURE_RECORD_v1.0.md",
+    "sha256": "7f9b1e361a85dcd56537781dfd007ab5b887d430aea344c1f3d8971e4e920508",
+    "characters": 21280,
+    "sections": [
+      "# THOTH_M2A_TECHNICAL_CLOSURE_RECORD_v1.0 — Registro Formal de Encerramento Técnico do Marco M2-A",
+      "## 1. Deliberação Formal do Responsável e Decisão de Encerramento",
+      "### 1.1 Determinações Vinculantes do Encerramento",
+      "## 2. Linha de Evolução, Auditoria Independente e Correções `F-01`–`F-09`",
+      "### 2.1 Resumo Consolidado da Verificação Automatizada (`0.7.0.dev6`)",
+      "## 3. Evidências Reais da Etapa C em GPU NVIDIA Tesla T4 (`sm_75`)",
+      "### 3.1 Ambiente Real Verificado (`colab_env_probe.json` e `colab_nvidia_smi.txt`)",
+      "### 3.2 Resultados Consolidados dos Protocolos (`8/8` Gate Agregado = `True`)",
+      "## 4. Declaração Epistêmica Obrigatória sobre Checkpoints `step=0`",
+      "## 5. Inventário de Integridade Criptográfica SHA-256 e Preservação de Baselines",
+      "### 5.1 Pacote Oficial `07_EXPERIMENTS/M2A_EVIDENCE_PACK_v0.7.0.dev6/` (13 Arquivos)",
+      "### 5.2 Evidências da Execução Real na Tesla T4 (`m2a_t4_run_v0.7.0.dev6` — 25 Arquivos)",
+      "### 5.3 Baselines Históricos e Documento de Aceite Independente Preservados",
+      "## 6. Limitações Técnicas Conhecidas e Fronteiras de Escopo",
+      "## 7. Transição Formal para a Preparação de M2-B"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_CORRECTION_CLOSURE_REPORT_v0.1.1.md",
+    "sha256": "b915e9c0e23d008c70637baab125e41101a7ff00ce9396dc89cb11a586a387ac",
+    "characters": 14400,
+    "sections": [
+      "# THOTH_M2B_CORRECTION_CLOSURE_REPORT_v0.1.1 — Relatório de Fechamento dos Achados `M2B-B01` a `M2B-B05` e Requisitos Complementares",
+      "## 1. Resumo Executivo",
+      "## 2. Fechamento Individual dos Cinco Achados (`M2B-B01` a `M2B-B05`)",
+      "## 3. Fechamento dos Seis Requisitos Complementares",
+      "## 4. Registro de Diferenças (`v0.1` -> `v0.1.1`) e Preservação Integral",
+      "## 5. Conformidade de Governança e Prontidão para Reauditoria"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_EXPERIMENT_MATRIX_v0.1.1.md",
+    "sha256": "432a922b90c359be66aa3398b83e75b82e1f7f90afefc51b9466f64cab8745d3",
+    "characters": 33459,
+    "sections": [
+      "# THOTH_M2B_EXPERIMENT_MATRIX_v0.1.1 — Matriz Completa de Rastreabilidade Experimental de M2-B (Revisão Corretiva Focalizada)",
+      "## 1. Escopo Simbólico (M2-B vs. M5), Baselines Formais e Oráculos Independentes",
+      "### 1.1 Fronteira Experimental Estrita",
+      "### 1.2 Baselines Comparativos Formais (`THOTH_EXPERIMENT_PLAN_v0.7.md` §3)",
+      "### 1.3 Oráculos Independentes de Força Bruta (Isolados em `tests/oracles/`)",
+      "## 2. Controles Obrigatórios Fechando `M2B-B03` e `M2B-B04`",
+      "### 2.1 Cobertura Completa de Dimensões da Tabela Total de Decisão §4.4 (`M2B-B03`)",
+      "### 2.2 Matriz de Controles de Premissas Explícitas Afirmativas e Negativas (`M2B-B04`)",
+      "## 3. Matriz Completa de Rastreabilidade — Protocolos `EXP-C1a` a `EXP-C9`",
+      "## 4. Matriz Completa de Rastreabilidade — Protocolos `INF-T01` a `INF-T10` (Adendo Formal)",
+      "## 5. Resumo Quantitativo de Cobertura Esperada em M2-B"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_EXPERIMENT_MATRIX_v0.1.md",
+    "sha256": "c7766f742e88783949ad52ae94fb3c015af4bbf60f15963e63f280edd52f111b",
+    "characters": 33298,
+    "sections": [
+      "# THOTH_M2B_EXPERIMENT_MATRIX_v0.1 — Matriz Completa de Rastreabilidade Experimental de M2-B",
+      "## 1. Política Experimental, Baselines Formais e Oráculos de Referência",
+      "### 1.1 Prioridade Estrita em CPU Pura (§6)",
+      "### 1.2 Baselines Comparativos Formais (`THOTH_EXPERIMENT_PLAN_v0.7.md` §3)",
+      "### 1.3 Oráculos Independentes de Força Bruta (Isolados em `tests/oracles/`)",
+      "## 2. Matriz Completa de Rastreabilidade — Protocolos `EXP-C1a` a `EXP-C9`",
+      "## 3. Matriz Completa de Rastreabilidade — Protocolos `INF-T01` a `INF-T10` (Adendo Formal)",
+      "## 4. Resumo Quantitativo de Cobertura Esperada em M2-B"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_IMPLEMENTATION_ROADMAP_v0.1.1.md",
+    "sha256": "8ea94458c5ab6cee1b202426da469da4b4fd5efd011763dcbea3b7fe4484950c",
+    "characters": 10338,
+    "sections": [
+      "# THOTH_M2B_IMPLEMENTATION_ROADMAP_v0.1.1 — Roteiro Faseado de Implementação de M2-B (Revisão Corretiva Focalizada)",
+      "## 1. Pré-Condições Obrigatórias Antes da Fase B0 (`Gate G-M2B`)",
+      "## 2. Fases Executivas de Implementação de M2-B (`Fase B0` a `Fase B6`)",
+      "### 2.1 Detalhamento Atualizado das Fases (`v0.1.1`)",
+      "## 3. Separação entre Baseline M2-B, Pesquisa de Eficiência e Integração M5",
+      "## 4. Registro Atualizado de Riscos de M2-B e Mitigações (`v0.1.1`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_IMPLEMENTATION_ROADMAP_v0.1.md",
+    "sha256": "b6889a8455e5180fd08c2b21aadc1475df15f65c7b81b6137a8ee19f4933973c",
+    "characters": 10916,
+    "sections": [
+      "# THOTH_M2B_IMPLEMENTATION_ROADMAP_v0.1 — Roteiro Faseado de Implementação de M2-B",
+      "## 1. Pré-Condições Obrigatórias Antes do Início da Implementação (`Gate G-M2B`)",
+      "## 2. Fases Executivas de Implementação de M2-B (`Fase B0` a `Fase B6`)",
+      "### 2.1 Detalhamento das Fases, Entregáveis e Portões de Saída",
+      "## 3. Separação entre Linha Baseline M2-B e Trilha de Pesquisa de Eficiência",
+      "## 4. Registro de Riscos Técnicos de M2-B e Mitigações Planejadas",
+      "## 5. Sequência de Governança Pós-Missão 04"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_MATHEMATICAL_FOUNDATIONS_v0.1.1.md",
+    "sha256": "1dc617db734a4b4a3b46362925e2273f86d977a494bea4db12279abdcf4c294d",
+    "characters": 31252,
+    "sections": [
+      "# THOTH_M2B_MATHEMATICAL_FOUNDATIONS_v0.1.1 — Fundamentos Matemáticos e Formais do Motor Cognitivo M2-B (Revisão Corretiva Focalizada)",
+      "## 1. Hierarquia Normativa e Princípio de Preservação Arquitetural",
+      "## 2. Componente 1 — Lógica Paraconsistente Belnap–Dunn FDE (*First-Degree Entailment*)",
+      "### 2.1 Espaço de Valores e Reticulados",
+      "### 2.2 Paraconsistência e Ausência de Explosão Lógica (Sem EFQ)",
+      "## 3. Componente 2 — Proposições (`propkey-v1`), Normalização (`thoth-norm-v1`), JCS e Proveniência (`M2B-B01`)",
+      "### 3.1 Identidade Canônica Versionada `propkey-v1` (REV7.1 §2.3 e M1.2)",
+      "### 3.2 Modelo de Entidades e Tuplas Ortogonais de Proveniência (W3C PROV-DM)",
+      "## 4. Componente 3 — Ponte `stance x polarity`, Estados por Domínio e Tabela Total de Decisão (`M2B-B02`, `M2B-B03`)",
+      "### 4.1 Pré-Filtro de Elegibilidade e Tabela `Evidence.stance x Claim.polarity` (REV7.1 §4.1)",
+      "### 4.2 Tabela Normativa Exata dos 4 Domínios e 9 Estados de `slot_consistency_status` (REV7.1 §4.2.1 — `M2B-B02`)",
+      "### 4.3 Tabela Normativa Total de `decision_status` e Separação de Validação Estrutural (REV7.1 §4.4 — `M2B-B03`)",
+      "## 5. Componente 4 — Inferência por DAG de Dependências entre Slots (`G_slot`) e Premissas Explícitas (`M2B-B04`)",
+      "### 5.1 Grafo Estrutural `G_slot` e Aciclicidade Estrita (`INV-INF-01`)",
+      "### 5.2 Algoritmo em 3 Fases e Definição Normativa de `premises_satisfied(j, S)` (`M2B-B04`)",
+      "### 5.3 Teoremas 1 e 2 e Separação de Complexidade em Operações vs. Bits (Adendo §3.4 e §4)",
+      "## 6. Componente 5 — Avaliação Temporal por Fatias (`Scope` e Coalescência Ortogonal)",
+      "## 7. Componente 6 — Aritmética Racional Exata (`Fraction` e Bijeção Wire)",
+      "## 8. Componente 7 — Álgebra Exata 1D (`NUMERIC_INTERVAL`) e Seleção Canônica de Testemunhas (REV7.1 §4.2.2)",
+      "## 9. Componente 8 — `UNDERCUTS` 1-Nível e Revisão de Justificativas",
+      "## 10. Componente 9 — Identificabilidade Finita Canônica e Abstenção Fundamentada",
+      "## 11. Componente 10 — Integração Formal com a Persistência e Autenticação de M1.2 (`M2B-B05`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_MATHEMATICAL_FOUNDATIONS_v0.1.md",
+    "sha256": "b7b446566a6c8e47b90d9080f249e112ab851d2b0663fcf4df8c005834721bb9",
+    "characters": 33959,
+    "sections": [
+      "# THOTH_M2B_MATHEMATICAL_FOUNDATIONS_v0.1 — Fundamentos Matemáticos e Formais do Motor Cognitivo M2-B",
+      "## 1. Hierarquia Normativa e Princípio de Preservação Arquitetural",
+      "## 2. Componente 1 — Lógica Paraconsistente Belnap–Dunn FDE",
+      "### 2.1 Espaço de Valores e Reticulados",
+      "### 2.2 Paraconsistência e Ausência de Explosão Lógica (Sem EFQ)",
+      "## 3. Componente 2 — Proposições (`propkey-v1`), Canonicalização e Proveniência",
+      "### 3.1 Identidade Canônica de Proposição (`propkey-v1`)",
+      "### 3.2 Modelo de Entidades e Tuplas Ortogonais de Proveniência (W3C PROV-DM)",
+      "## 4. Componente 3 — Preservação de Contradições, Domínios e Tabela Total de Decisão",
+      "### 4.1 Os Quatro Domínios e os Nove Estados de `slot_consistency_status`",
+      "### 4.2 Tabela Total de Decisão (`decision_status` em `PropositionSlice`)",
+      "## 5. Componente 4 — Inferência por DAG de Dependências entre Slots (`G_slot`)",
+      "### 5.1 Grafo Estrutural de Dependências e Invariante `INV-INF-01`",
+      "### 5.2 Ordenação Topológica Canônica e Algoritmo de 3 Fases na Fatia `S`",
+      "### 5.3 Teoremas 1 e 2 e Separação Honesta de Complexidades (Adendo §3–§4)",
+      "## 6. Componente 5 — Avaliação Temporal por Fatias (`Scope` e Coalescência)",
+      "### 6.1 Semântica de Intervalos Temporais Semi-Abertos",
+      "### 6.2 Particionamento Elementar com Propagação de Ancestrais (Ata M0 §5)",
+      "### 6.3 Coalescência Ortogonal e Status Globais",
+      "## 7. Componente 6 — Aritmética Racional Exata (`Fraction` e Bijeção Wire)",
+      "## 8. Componente 7 — Álgebra Exata sobre Intervalos 1D (`NUMERIC_INTERVAL`)",
+      "### 8.1 Representação Topológica Exata sem `epsilon`",
+      "### 8.2 Ponte `Evidence -> FDE` por Testemunhas Consistentes (`ACH-01`)",
+      "### 8.3 Teorema da Redução 1D e Algoritmo Canônico `O(n log n)` sem `epsilon` para `W+`",
+      "### 8.4 Algoritmo Guloso Canônico `O(m log m)` sem `epsilon` para `K ⊆ N_union` e `W-`",
+      "### 8.5 Região Factível Exata (`feasible_region_exact`) e Conflitos Numéricos",
+      "## 9. Componente 8 — `UNDERCUTS` 1-Nível e Revisão Não-Monotônica de Justificativas",
+      "### 9.1 Elegibilidade de `UNDERCUTS` (1-Nível, `claim_id = null`, `ACH-02` Fechado)",
+      "### 9.2 Revisão de Justificativas (`AND` Interno, `OR` Alternativo e Retroatividade Global)",
+      "## 10. Componente 9 — Identificabilidade Finita Canônica e Abstenção Fundamentada",
+      "## 11. Componente 10 — Integração Formal com a Memória Persistente de M1.2"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_PLANNING_SPEC_v0.1-draft.md",
+    "sha256": "9cf74f6435e4bc8282ba46a23cdc8208a935398c7468b1dca7491daa15af0b33",
+    "characters": 20991,
+    "sections": [
+      "# THOTH_M2B_PLANNING_SPEC_v0.1-draft — Especificação de Planejamento do Motor Cognitivo Próprio (M2-B)",
+      "## 1. Propósito, Princípio de Não-Redesenho e Escopo de Governança",
+      "### 1.1 Regras Vinculantes de Governança",
+      "### 1.2 Matriz de Escopo (In-Scope vs. Out-of-Scope)",
+      "## 2. Arquitetura Modular de `03_COGNITIVE_ARCHITECTURE/src/thoth_cognitive/`",
+      "### 2.1 Fluxo Arquitetural e Fronteiras de Isolamento",
+      "### 2.2 Catálogo Detalhado dos Módulos de `thoth_cognitive`",
+      "## 3. Contratos de Interface, Integração com M1.2 e Fronteira *Deep-Freeze*",
+      "### 3.1 Preservação Integral do Núcleo M1.2 (`40/40` Arquivos Imutáveis)",
+      "### 3.2 Taxonomia de Erros Fail-Closed de M2-B",
+      "## 4. Requisitos Não-Funcionais: Determinismo, Replay e Política de Dependências",
+      "### 4.1 Determinismo Absoluto e Replay Bit-a-Bit (`INV-07` / `EXP-I5a`)",
+      "### 4.2 Política de Dependências e Licenças (`D-019`)",
+      "## 5. Critérios de Prontidão (*Exit Gate*) para Futura Aprovação de M2-B"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_PLANNING_SPEC_v0.1.1-draft.md",
+    "sha256": "8ad497cf06145ae1bb8f30507caf0d9e7eba36685f722889df13681936de9ece",
+    "characters": 21535,
+    "sections": [
+      "# THOTH_M2B_PLANNING_SPEC_v0.1.1-draft — Especificação de Planejamento do Motor Cognitivo Próprio (M2-B — Revisão Corretiva Focalizada)",
+      "## 1. Propósito, Governança e Separação M2-B vs. M5",
+      "### 1.1 Regras Vinculantes",
+      "### 1.2 Escopo (In-Scope vs. Out-of-Scope)",
+      "## 2. Arquitetura Modular de `03_COGNITIVE_ARCHITECTURE/src/thoth_cognitive/`",
+      "### 2.1 Fluxo Arquitetural e Fronteira Transacional",
+      "### 2.2 Catálogo Revisado dos Módulos de `thoth_cognitive`",
+      "## 3. Auditoria Verificada das APIs Reais de M1.2 / DEV6 (`M2B-B05`)",
+      "### 3.1 Contrato Correto de Atestação e Política Específica por Operação (`M2B-B05`)",
+      "## 4. Política de Dependências Reais Verificada contra DEV6 (`pyproject.toml`)",
+      "## 5. Critérios de Prontidão (*Exit Gate* de M2-B)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_PREP_SHA256_MANIFEST_v0.1.1.md",
+    "sha256": "dbcee7b6ad0db81ed5f5450e5b001191bd74684d9d3b6415a5023b55f001b07d",
+    "characters": 6898,
+    "sections": [
+      "# THOTH_M2B_PREP_SHA256_MANIFEST_v0.1.1 — Manifesto Criptográfico SHA-256 da Missão 04.1",
+      "## 1. Novos Documentos Corretivos `v0.1.1` Produzidos na Missão 04.1 (`6` Artefatos)",
+      "## 2. Preservação Verificada dos 7 Documentos Originais da Missão 04 (`7 / 7` Intactos)",
+      "## 3. Preservação Verificada dos Baselines Históricos (`14 / 14` Chaves Conferidas)",
+      "### 3.1 Verificações de Isolamento e Governança",
+      "## 4. Comando de Reprodução Independente dos Hashes (Python Multiplataforma)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_PREP_SHA256_MANIFEST_v0.1.md",
+    "sha256": "a17812dd7f51eb8212bf02dfa3c1d92f8907fbbb23667854e6c51fab86b5a522",
+    "characters": 9183,
+    "sections": [
+      "# THOTH_M2B_PREP_SHA256_MANIFEST_v0.1 — Manifesto Criptográfico SHA-256 da Missão 04",
+      "## 1. Novos Documentos Produzidos na Missão 04 (`11_DOCUMENTATION/` — 6 Artefatos)",
+      "## 2. Verificação de Integridade dos Baselines Históricos Preservados (`29 / 29` Intactos)",
+      "### 2.1 Verificações Adicionais de Isolamento",
+      "## 3. Comando de Reprodução Independente dos Hashes (Python Multiplataforma)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M2B_TECHNICAL_CLOSURE_RECORD_v1.0.md",
+    "sha256": "14735c4379a37958b2ea1b3f3a7f4a3775f10a8d2c0b056969901d41b90f59b7",
+    "characters": 11575,
+    "sections": [
+      "# THOTH_M2B_TECHNICAL_CLOSURE_RECORD_v1.0 — Registro Formal de Encerramento Técnico do Marco M2-B",
+      "## 1. Deliberação Formal do Responsável e Decisão de Encerramento",
+      "### 1.1 Determinações Vinculantes do Encerramento",
+      "## 2. Linha de Evolução Auditada de M2-B (`0.7.0.dev7` → `0.7.0.dev8` → `0.7.0.dev9`)",
+      "## 3. Resultados Consolidados de Verificação (`0.7.0.dev9` e Missão 05.3)",
+      "### 3.1 Suítes Automatizadas Multiplataforma (CPU Pura — Zero GPU)",
+      "### 3.2 Validação Matemática, Oráculos e Benchmarks (CPU)",
+      "## 4. Raízes Criptográficas SHA-256 Oficiais (`0.7.0.dev9` e Evidências Complementares)",
+      "### 4.1 Pacote Canônico `07_EXPERIMENTS/M2B_EVIDENCE_PACK_v0.7.0.dev9/` (15 Arquivos — Drive `1lHuvxe91J5kEo0w98dyl6FdaybXFCLQt`)",
+      "### 4.2 Evidências Complementares `07_EXPERIMENTS/M2B_DEV9_INDEPENDENT_REPRODUCTION/` (14 Arquivos — Drive `1hfclT5pn9fDlHMwzi4JeNblU4iKQJ6pz`)",
+      "## 5. Limitações Conhecidas e Fronteira M2-B vs. M3–M5",
+      "## 6. Estado Global do Roadmap THOTH.ai Após Encerramento de M2-B"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_DATA_GOVERNANCE_v0.1.md",
+    "sha256": "61acb53adc079bd1d8b2ea6ef97c1b5a34c29fe098ad9df30c66756f008a5f31",
+    "characters": 9361,
+    "sections": [
+      "# THOTH_M3_DATA_GOVERNANCE_v0.1 — Governança Jurídica de Corpora, Licenças, LGPD e Gate `D-008 + D-019 + D-020`",
+      "## 1. Gate Conjunto Obrigatório: `D-008 + D-019 + D-020`",
+      "## 2. Matriz de Auditoria Jurídica dos Candidatos a Corpus PT-BR (Piloto `1M`–`5M` Tokens)",
+      "## 3. Pipeline de Higienização, Deduplicação e Auditoria Anti-Contaminação",
+      "## 4. Política de Armazenamento e Imutabilidade dos Dados (`05_DATASETS/`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_EXPERIMENT_MATRIX_v0.1.md",
+    "sha256": "46114573bfd48a005ce3a419a5303a32bbd7a4411a4567aa7a924e0029f4d617",
+    "characters": 7030,
+    "sections": [
+      "# THOTH_M3_EXPERIMENT_MATRIX_v0.1 — Matriz Completa de Experimentos, Generalização, Contaminação e Critérios de Aceite/Interrupção de M3",
+      "## 1. Matriz de Rastreabilidade dos Protocolos Obrigatórios de M3",
+      "## 2. Regras Duras de Interrupção Automática (*Kill-Switches*) em M3",
+      "## 3. O Que Permanece Explicitamente Adiado para M4 e M5"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_IMPLEMENTATION_ROADMAP_v0.1.md",
+    "sha256": "08b6cd17dd1998103006d2ef2e8a3af85de9416fda61f0157ed2e946f09ff430",
+    "characters": 5059,
+    "sections": [
+      "# THOTH_M3_IMPLEMENTATION_ROADMAP_v0.1 — Roteiro Faseado de Implementação do Marco M3 (`M3-F0` a `M3-F6`)",
+      "## 1. Fases Sequenciais e Portões de Aprovação",
+      "## 2. Proteção Contínua dos Baselines e Restrições de Governança"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_MATHEMATICAL_EFFICIENCY_RESEARCH_v0.1.md",
+    "sha256": "33e55f5b483aee5433d1ca35d8e462c459a23cd1793c151ed6d59dac53ec4ed7",
+    "characters": 8305,
+    "sections": [
+      "# THOTH_M3_MATHEMATICAL_EFFICIENCY_RESEARCH_v0.1 — Pesquisa Matemática para Eficiência Linguística e Computacional em M3",
+      "## 1. Ponte Científica Entre M2-A (`DEV6`), M2-B (`DEV9`) e M3",
+      "## 2. Taxonomia Epistêmica das Formulações Matemáticas Relevantes para M3",
+      "## 3. Disciplina Contra Alegações Prematuras"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_PLANNING_SPEC_v0.1-draft.md",
+    "sha256": "926b4d41a06182d3e41b5addf95e10ee18d619e58ec6d6a03c4e1ec55e3b5dd9",
+    "characters": 7229,
+    "sections": [
+      "# THOTH_M3_PLANNING_SPEC_v0.1-draft — Especificação de Planejamento Científico e Técnico do Marco M3",
+      "## 1. Objetivo Científico e Fronteira Estrita de M3",
+      "### 1.1 O Que M3 Faz (Escopo Autorizado Após Aprovação Futura)",
+      "### 1.2 O Que M3 Explicitamente NÃO Faz (Limites Inegociáveis)",
+      "## 2. Pré-Requisitos e Portões Obrigatórios Antes de Qualquer Execução",
+      "## 3. Arquitetura de Referência Preservada de M2-A (`0.7.0.dev6`)",
+      "## 4. Mapa Documental Consolidado da Preparação de M3"
+    ],
+    "language_mentions": [
+      "O Marco **M3** tem como objetivo ensinar **português brasileiro (PT-BR)** ao núcleo neural próprio do THOTH.ai (`Thoth-GPT-Modern`, `A-Nano-Subword` e `A-Nano-Byte`) **estritamente a partir de pesos inicializados aleatoriamente** (`D-003`), sob governança jurídica e LGPD auditável por item (`D-008 + D-019 + D-020`), em escala piloto controlada de **1 milhão a 5 milhões de tokens**."
+    ]
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_PREP_SHA256_MANIFEST_v0.1.md",
+    "sha256": "a26a9a1a5520c1f4c5b1e1e4a3f6be2956caa533c3794d481a278348379f6fd8",
+    "characters": 2945,
+    "sections": [
+      "# THOTH_M3_PREP_SHA256_MANIFEST_v0.1 — Manifesto Criptográfico SHA-256 (Missão 06)",
+      "## 1. Documentos Produzidos na Missão 06 (`11_DOCUMENTATION/`)",
+      "## 2. Raízes Preservadas (`0.7.0.dev9` e Missão 05.3 — Inalteradas)",
+      "## 3. Slots Reservados para Arquivamento dos Originais do ChatGPT (Não Sintetizados)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_TOKENIZER_RESEARCH_v0.1.md",
+    "sha256": "1ade0935505b41bebd6e86bb506a199f250045b6d0fbc1015a064cfd6c31d00e",
+    "characters": 7205,
+    "sections": [
+      "# THOTH_M3_TOKENIZER_RESEARCH_v0.1 — Pesquisa de Tokenizador Próprio em PT-BR e Comparação Controlada `A-Nano-Subword` vs. `A-Nano-Byte`",
+      "## 1. Motivação Científica para Tokenizador Próprio em PT-BR",
+      "## 2. Desenho do Tokenizador Subword Próprio (Sem Dependência de Modelos Externos)",
+      "### 2.1 Candidatos de Algoritmo de Tokenização Subword (Avaliados em CPU Pura sobre `train`)",
+      "### 2.2 Invariantes Obrigatórios do Tokenizador Próprio",
+      "## 3. Protocolo de Comparação Controlada: `A-Nano-Subword` vs. `A-Nano-Byte`",
+      "### 3.1 Pareamento Justo de Contexto e Orçamento Computacional",
+      "### 3.2 Métricas de Compressão e Eficiência de Representação (Avaliadas Antes do Treino)",
+      "## 4. Critério de Decisão Entre Variantes ao Final de M3"
+    ],
+    "language_mentions": [
+      "Tokenizadores de LLMs comerciais (treinados majoritariamente em inglês) fragmentam excessivamente a morfologia flexional do português brasileiro (sufixos verbais `-aram`, `-emos`, `-ando`, `-mente`, `-ção`, `-ções`, artigos contraídos `pelo`, `naquela`, e acentuação UTF-8 multibyte `ã, ç, é, ô`), inflando a taxa de tokens por palavra e desperdiçando contexto efetivo."
+    ]
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_M3_TRAINING_AND_COMPUTE_PLAN_v0.1.md",
+    "sha256": "c5ef29d09cca86999093be79994acfdae82689a3f3389db13022af3fc8420f91",
+    "characters": 7862,
+    "sections": [
+      "# THOTH_M3_TRAINING_AND_COMPUTE_PLAN_v0.1 — Pipeline de Dados, Plano de Treinamento Piloto (`1M`–`5M` Tokens), Orçamento T4 e Checkpoints",
+      "## 1. Diagnóstico e Eliminação do Gargalo de Alimentação de Dados Observado na T4 (`DEV6`)",
+      "### 1.1 Arquitetura do Pipeline de Dados Otimizado para M3",
+      "## 2. Desenho do Treinamento Piloto (`1M` a `5M` Tokens)",
+      "### 2.1 Configuração Base de Treinamento (`EXP-N3` e `EXP-N6b`)",
+      "### 2.2 Escalonamento Seguro em 2 Degraus",
+      "## 3. Orçamento Realista de Recursos (RAM, VRAM, Armazenamento e Créditos Colab Pro)",
+      "## 4. Estratégia de Checkpoints, Retomada e Integridade (`D-021` / `EXP-N4`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_RESEARCH_INVENTORY_v0.1.1.md",
+    "sha256": "1b3669baf873359307c5da225d7bde3621eaa1413f59f6d6ddde991dcd19a89d",
+    "characters": 16587,
+    "sections": [
+      "# THOTH_RESEARCH_INVENTORY_v0.1.1 — Inventário Científico e Frente de Eficiência do Projeto THOTH.ai (Revisão Corretiva Focalizada)",
+      "## 1. Escopo, Isolamento de Corpus e Critério Epistêmico",
+      "### 1.1 Fronteira Estrita do Levantamento (`D-019`)",
+      "### 1.2 Taxonomia Epistêmica Obrigatória e Disciplina Contra Alegações Prematuras",
+      "## 2. Inventário das Fontes Científicas e Matemáticas Internas de `Thoth.ai`",
+      "## 3. Inventário Científico Preservado (`E-01` a `E-20`) por Dimensão de Eficiência",
+      "## 4. Lacunas Científicas Abertas e Fronteira M2-B vs. M5"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "11_DOCUMENTATION/THOTH_RESEARCH_INVENTORY_v0.1.md",
+    "sha256": "91369a68441c30da1c1571c06c2e5708ebf994363e2baa0f8d4bf77e9cfbec5f",
+    "characters": 19548,
+    "sections": [
+      "# THOTH_RESEARCH_INVENTORY_v0.1 — Inventário Científico e Frente de Eficiência do Projeto THOTH.ai",
+      "## 1. Escopo, Isolamento de Corpus e Critério Epistêmico",
+      "### 1.1 Fronteira Estrita do Levantamento (`D-019` / Restrição §8)",
+      "### 1.2 Taxonomia Epistêmica Obrigatória (Quatro Classes Fechadas)",
+      "## 2. Inventário das Fontes Científicas e Matemáticas Internas de `Thoth.ai`",
+      "## 3. Análise Estruturada da Frente Científica de Eficiência (§5)",
+      "### 3.1 Matriz Síntese por Dimensão de Eficiência",
+      "## 4. Lacunas Científicas Abertas e Fronteira de Experimentação Comparativa",
+      "## 5. Política Vinculante de Incorporação de Hipóteses ao Baseline"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/GEMINI_REVIEW_THOTH_v0.1.md",
+    "sha256": "f08b44975de0bf5afd729dcabd9eb7c03cffea8073222d753c7d87da9d80d1d3",
+    "characters": 36148,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.1 — Auditoria Documental Independente, Pesquisa de Base e Matriz de Riscos",
+      "## 1. Sumário Executivo da Auditoria",
+      "## 2. Inventário Real da Pasta `Thoth.ai`",
+      "### 2.1 Diretórios Existentes",
+      "### 2.2 Arquivos Encontrados e Status de Leitura",
+      "## 3. Auditoria Comparativa: Carta de Fundação v0.1 vs. Especificação Técnica v0.1",
+      "### 3.1 Objetivos Claros `(FATO DA PASTA)`",
+      "### 3.2 Decisões Já Registradas `(FATO DA PASTA)`",
+      "### 3.3 Decisões Ainda Abertas `(FATO DA PASTA)`",
+      "### 3.4 Conflitos, Inconsistências e Propostas de Resolução",
+      "### 3.5 Conceitos Ambíguos ou Sem Definição Operacional `(FATO DA PASTA)` `(INFERÊNCIA)`",
+      "### 3.6 Afirmações na Pasta que Precisam de Evidência ou Verificação Adicional `(FATO DA PASTA)` `(PENDENTE DE VALIDAÇÃO)`",
+      "## 4. Síntese da Pesquisa Técnica e Científica (Fontes Verificadas)",
+      "### 4.1 Modelos de Linguagem Pequenos Treinados do Zero `(FONTE EXTERNA)`",
+      "### 4.2 Lógica, Contradição, Revisão de Crenças e Manutenção de Justificativas `(FONTE EXTERNA)`",
+      "### 4.3 Memória, Proveniência e Versionamento `(FONTE EXTERNA)`",
+      "### 4.4 Integração Neuro-Simbólica, Calibração e Abstenção `(FONTE EXTERNA)`",
+      "## 5. Matriz Consolidada de Riscos do Projeto",
+      "## 6. Conclusão da Auditoria"
+    ],
+    "language_mentions": [
+      "1. Escopo linguístico inicial e prioridade do português brasileiro (Spec §11)."
+    ]
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_COGNITIVE_DESIGN_v0.1.md",
+    "sha256": "6fd822655870688d24c745f0bb06e5f75f39aa6e256706569d032abad5ef65b8",
+    "characters": 28224,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.1 — Arquitetura Formal do Núcleo Cognitivo e Memória",
+      "## 1. Comparação Formal de Abordagens (Papéis Não Intercambiáveis)",
+      "## 2. Modelo Canônico de Entidades e Relações (7 Entidades)",
+      "### 2.1 Definição Formal das 7 Entidades `(PROPOSTA)`",
+      "## 3. Representação Formal, Semântica 4-Valores e Regras de Inferência",
+      "### 3.1 Representação de Afirmações Positivas, Negativas e Incompatibilidade `(PROPOSTA)`",
+      "### 3.2 Semântica Belnap–Dunn Estendida com Quarentena (`FDE + Q`) `(PROPOSTA)`",
+      "### 3.3 Por que Contradições NÃO Causam Explosão Lógica `(INFERÊNCIA)`",
+      "### 3.4 Regras de Inferência, Condições de Aplicação e Tratamento de Ciclos `(PROPOSTA)`",
+      "## 4. Exemplos Passo a Passo de Execução",
+      "### Exemplo 1 — Conflito Preservado Sem Explosão (`EXP-C1` e `EXP-C2`)",
+      "### Exemplo 2 — Evidência Discriminante, Revisão Mínima e Preservação de Conclusões Ortogonais (`EXP-C4` e `EXP-C5`)",
+      "### Exemplo 3 — Caso Não Identificável e Abstenção Obrigatória (`EXP-C6`)",
+      "### Exemplo 4 — Bloqueio de Ciclo de Justificativa (`EXP-C7`)",
+      "### Exemplo 5 — Auditoria Temporal e Rollback Determinístico (`EXP-C8`)",
+      "## 5. Arquitetura de Memória (4 Camadas) e Persistência SQLite",
+      "### 5.1 Esquema Físico Inicial (`04_MEMORY` — SQLite WAL) `(PROPOSTA)`",
+      "## 6. Referências Verificadas `(FONTE EXTERNA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_DECISION_REGISTER_v0.1.md",
+    "sha256": "09b3ad16278c5b9982680eb630aec2caceff2d5779633761fcef29838140a44c",
+    "characters": 22475,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.1 — Registro de Decisões Fundadoras e Propostas Pendentes de Aprovação",
+      "## 1. Decisões Já Registradas na Fundação (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 2. Top 5 Decisões Mais Críticas (Bloqueantes Antes de Implementar) `(PROPOSTA)`",
+      "## 3. Catálogo Completo de Decisões Propostas (`D-007` a `D-022`) `(PROPOSTA)` `(PENDENTE DE VALIDAÇÃO)`",
+      "### `D-007` — Escopo Linguístico e Tarefa Inicial do `THOTH NEURAL v0.1`",
+      "### `D-008` — Seleção de Fontes Candidatas do Corpus v0.1 e Filtro LGPD/PII",
+      "### `D-009` — Arquitetura e Escala do Primeiro Modelo Neural (`Thoth-GPT-Modern`)",
+      "### `D-010` — Estratégia de Tokenização (Subword Primário + Ablação Byte-Level em BPB)",
+      "### `D-011` — Precisão Numérica e Backend de Atenção na T4 (`sm_75`)",
+      "### `D-012` — Formalismo Híbrido do `THOTH COGNITIVE v0.1` (`FDE-JTMS-BR`)",
+      "### `D-013` — Unificação da Memória em 4 Camadas e Persistência SQLite *Append-Only*",
+      "### `D-014` — Modelo de 7 Entidades Cognitivas Canônicas",
+      "### `D-015` — Política Explícita de Revisão Evidencial e Abstenção (`P-REV-01`)",
+      "### `D-016` — Contratos Versionados (`0.1.0`) e Quarentena de Saídas Neurais",
+      "### `D-017` — Ponte Neural → Cognitivo em v0.1 via Adaptador Controlado",
+      "### `D-018` — Execução Paralela das Trilhas Cognitive (CPU) e Neural (T4)",
+      "### `D-019` — Licença Própria do Projeto THOTH.ai e Matriz de Dependências",
+      "### `D-020` — Segurança, LGPD e Defesa Contra Envenenamento Cognitivo",
+      "### `D-021` — Governança de Checkpoints, Quota Real do Drive e Integridade",
+      "### `D-022` — Protocolo de Split Congelado e Honestidade de Calibração"
+    ],
+    "language_mentions": [
+      "- **Proposta:** Fixar **português brasileiro (PT-BR)** como idioma primário e **modelagem de linguagem causal (previsão do próximo token)** como tarefa única do núcleo neural v0.1, avaliada intrinsecamente por Loss, PPL e BPB.",
+      "- **Benefício:** Foco claro e mensurável alinhado à Spec §8; evita dispersão multilíngue em orçamento de 14M–32M parâmetros."
+    ]
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_EXPERIMENT_PLAN_v0.1.md",
+    "sha256": "eda9fde8911247e0f2f18640c9332232b2b67316317142885fe1db1ddb4274bf",
+    "characters": 25922,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.1 — Protocolos Experimentais, Baselines e Critérios de Aceitação",
+      "## 1. Estrutura da Suíte Experimental (21 Protocolos)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "### `EXP-N1` — Auditoria de Inicialização Aleatória e Ausência de Pesos Externos",
+      "### `EXP-N2` — Overfit Controlado em Micro-Lote (Sanity Check de Gradientes)",
+      "### `EXP-N3` — Redução Controlada de Loss em Subconjunto Piloto",
+      "### `EXP-N4` — Integridade, Persistência no Drive e Restauração de Checkpoint",
+      "### `EXP-N5` — Avaliação em Split Não Visto e Auditoria de Vazamento",
+      "### `EXP-N6` — Estabilidade Numérica em FP16 AMP + `GradScaler` na T4",
+      "### `EXP-N7` — Profiling Real de VRAM, CPU RAM e Throughput na T4",
+      "### `EXP-N8` — Comparação de Seeds e Ablação Controlada Subword vs. Byte-Level",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` (`EXP-C1` a `EXP-C8`) `(PROPOSTA)`",
+      "### Baselines Formais de Comparação (Corrigindo `CONF-05`)",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_IMPLEMENTATION_ROADMAP_v0.1.md",
+    "sha256": "bef7abe2ae98abcb3f454f1c2a7c5dad20998f00caf9342b9784d9981caa90f0",
+    "characters": 19577,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.1 — Arquitetura de Diretórios, Módulos e Plano de Marcos",
+      "## 1. Árvore de Diretórios Proposta (Compatível com as 13 Pastas Oficiais) `(PROPOSTA)`",
+      "### 1.1 Solução de Engenharia para Imports Python em Pastas Numeradas `(INFERÊNCIA)`",
+      "### 1.2 Mapa Completo de Diretórios e Separação Código / Dados / Logs / Checkpoints",
+      "## 2. Matriz de Responsabilidades por Módulo `(PROPOSTA)`",
+      "## 3. Marcos Sequenciais e Trilhas Paralelas (`M0` a `M6`) `(PROPOSTA)`",
+      "### 3.1 Detalhamento de Cada Marco",
+      "## 4. Nota Sobre Esqueleto de Código (Conformidade com Prompt §13)",
+      "# PSEUDOCÓDIGO PROPOSTO (NÃO IMPLEMENTADO — TODO: criar em 09_INTEGRATION_RUNTIME/src/thoth_runtime/orchestrator.py após aprovação)",
+      "## 5. Riscos de Execução do Roadmap e Pontos de Controle `(INFERÊNCIA)` `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_INTERFACE_CONTRACTS_v0.1.md",
+    "sha256": "953ef8c2ae4f51cf713ce5de9658e1afcc4899c2c3d0cc6c9c16f00875a7bcd6",
+    "characters": 18301,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.1 — Contratos Versionados entre Neural, Cognitive, Memory e Orchestrator",
+      "## 1. Fluxo de Interação e Fronteiras de Responsabilidade `(PROPOSTA)`",
+      "### 1.1 Matriz de Limites de Responsabilidade",
+      "## 2. Envelope Comum e Regras de Versionamento `(PROPOSTA)`",
+      "### 2.1 Política de Versionamento e Compatibilidade Futura (SemVer)",
+      "## 3. Contratos Concretos (Exemplos JSON Normativos) `(PROPOSTA)`",
+      "### 3.1 Contrato 1 — `Orchestrator → THOTH NEURAL` (`NeuralRequest` & `NeuralProposal`)",
+      "#### Entrada (`NeuralRequest`)",
+      "#### Saída (`NeuralProposal`)",
+      "### 3.2 Contrato 2 — `Orchestrator → THOTH COGNITIVE` (`CognitiveEvalRequest` & `ValidationDecision`)",
+      "#### Entrada (`CognitiveEvalRequest`)",
+      "#### Saída (`ValidationDecision` — caso 1: proposta neural sem evidência externa, bloqueada para escrita semântica)",
+      "### 3.3 Contrato 3 — `Orchestrator → MEMORY` (`MemoryWriteRequest`, `MemoryWriteReceipt` e `Rollback`)",
+      "#### Requisição de Escrita (`MemoryWriteRequest`)",
+      "#### Recibo de Escrita (`MemoryWriteReceipt`)",
+      "#### Contrato de Rollback (`MemoryRollbackRequest` → `MemoryRollbackReceipt`)",
+      "### 3.4 Contrato 4 — Resposta Externa do Orquestrador (`OrchestratorResponse`)",
+      "### 3.5 Contrato 5 — Estrutura Padronizada de Erro (`ThothError`)",
+      "## 4. Idempotência, Timeouts e Logging Estruturado `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_NEURAL_DESIGN_v0.1.md",
+    "sha256": "3d4eae53b7846ec0d34a5343a6baf656522edd676bc9938529b2d559153c2fd7",
+    "characters": 29452,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.1 — Arquitetura, Orçamento de Memória T4 e Pipeline do THOTH NEURAL",
+      "## 1. Objetivo, Escopo Realista e Limites na GPU Tesla T4",
+      "### 1.1 O que o Experimento v0.1 PODE e NÃO PODE Demonstrar `(INFERÊNCIA)`",
+      "## 2. Comparação de Arquiteturas Candidatas",
+      "### 2.1 Diagramas Estruturais Comparados `(PROPOSTA)`",
+      "### 2.2 Especificações Técnicas Comparativas (Escala Pequena para T4)",
+      "### 2.3 Justificativa Técnica da Escolha Recomendada (`D-009`) `(PROPOSTA)`",
+      "### 2.4 Análise Subword vs. Byte-Level em Português Brasileiro (`D-010`)",
+      "## 3. Orçamento Detalhado de VRAM, RAM e Tempo na Tesla T4",
+      "### 3.1 Regras Críticas de Precisão e Atenção na Turing (`sm_75`) `(FONTE EXTERNA)`",
+      "### 3.2 Estimativa Analítica de VRAM vs. Medição Obrigatória",
+      "### 3.3 Estimativa de Tokens Chinchilla, Tempo na T4 e Memória de CPU (`12,67 GB RAM`)",
+      "## 4. Pipeline Completo de Dados e Treinamento",
+      "### 4.1 Regras Obrigatórias por Etapa `(PROPOSTA)`",
+      "## 5. Catálogo de Datasets Candidatos (SOMENTE ANÁLISE — SEM DOWNLOAD)",
+      "## 6. Referências Verificadas `(FONTE EXTERNA)`"
+    ],
+    "language_mentions": [
+      "| Aprendizado de padrões morfossintáticos, coligações e fluência local em português brasileiro. | Raciocínio lógico multi-passo, planejamento autônomo ou resolução geral de problemas. |",
+      "### 2.4 Análise Subword vs. Byte-Level em Português Brasileiro (`D-010`)",
+      "    S3 --> S4[\"4. Filtro PII/LGPD (CPF, CNPJ, Email, Tel.) + Filtro Qualidade/Idioma\"]",
+      "2. **Normalização e Filtros (`05_DATASETS/scripts/`):** normalização Unicode `NFC`, remoção de marcações HTML/wiki corrompidas, filtro determinístico de idioma (`pt`), comprimento mínimo/máximo de documento e **sanitização de PII (LGPD — Lei nº 13.709/2018)** mascarando/removendo padrões de CPF, CNPJ, e-mails, telefones e documentos pessoais `(PROPOSTA)`.",
+      "| Candidato | Origem / Mantenedor | Idioma | Licença Verificada `(FONTE EXTERNA)` | Tamanho Aproximado | Restrições e Riscos | Adequação v0.1 `(PROPOSTA)` |"
+    ]
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01/THOTH_TECHNICAL_SPEC_v0.2.md",
+    "sha256": "a5ae5613ae186cb543cf9685884e2d716e4ecb753c037f1bf638ce93f0286a31",
+    "characters": 17594,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.2 — Especificação Técnica Consolidada",
+      "## 1. Histórico de Versões e Rastreamento de Mudanças (v0.1 → v0.2)",
+      "## 2. Identidade, Escopo e Invariantes do Sistema",
+      "## 3. Arquitetura de Referência de Alto Nível",
+      "### 3.1 Responsabilidades e Fronteiras dos Componentes `(PROPOSTA)`",
+      "## 4. Resumo Especificado dos Pilares (Síntese Vinculada)",
+      "### 4.1 Pilar A — THOTH NEURAL v0.1 `(PROPOSTA)`",
+      "### 4.2 Pilar B — THOTH COGNITIVE v0.1 `(PROPOSTA)`",
+      "### 4.3 Contratos e Integração v0.1 `(PROPOSTA)`",
+      "## 5. Requisitos Mensuráveis de Aceitação (Critérios v0.1)",
+      "## 6. Infraestrutura, Armazenamento e Restrições Operacionais",
+      "## 7. Mapeamento dos Documentos Complementares desta Especificação"
+    ],
+    "language_mentions": [
+      "- **Escopo inicial:** modelo de linguagem causal autorregressivo pequeno em **português brasileiro (PT-BR)**, treinado do zero, avaliado em perplexidade (PPL) e bits-por-byte (BPB) em split congelado sem vazamento `(D-007)`."
+    ]
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/CHANGELOG_MISSAO_01_REV2.md",
+    "sha256": "53db036d5064e5bd381fb2f198ed583726316086abb608db4d1cc35f4ddba40a",
+    "characters": 9656,
+    "sections": [
+      "# CHANGELOG_MISSAO_01_REV2 — Matriz de Rastreabilidade Completa (Parecer Independente v0.1 → Revisão v0.2)",
+      "## 1. Mapa de Arquivos (`_WORKCOPY_MISSAO_01/` → `_WORKCOPY_MISSAO_01_REV2/`)",
+      "## 2. Rastreabilidade 1-para-1 Contra as Seções 4 a 13 do Parecer Independente",
+      "## 3. Pendências Explicitamente Mantidas (Sem Aprovação Automática)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/GEMINI_REVIEW_THOTH_v0.2.md",
+    "sha256": "018e14c352d1ef9b60b98fa71a6324a0b0507b844f10a454bf82628a2b3e04a8",
+    "characters": 16726,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.2 — Auditoria Documental, Revisão Pós-Parecer Independente e Matriz de Riscos",
+      "## 1. Registro de Alterações em Relação à v0.1 (`GEMINI_REVIEW_THOTH_v0.1.md` → `v0.2`)",
+      "## 2. Sumário Executivo da Auditoria",
+      "## 3. Inventário Real Verificado da Pasta `Thoth.ai`",
+      "### 3.1 Pastas Oficiais (Preservadas Intactas) `(FATO DA PASTA)`",
+      "### 3.2 Documentos Fundadores Originais (Lidos Integralmente; 0 Ilegíveis) `(FATO DA PASTA)`",
+      "### 3.3 Pastas de Cópia de Trabalho (Não Oficiais) `(FATO DA PASTA)`",
+      "## 4. Auditoria Comparativa: Carta v0.1 vs. Especificação Técnica v0.1 (Consolidada)",
+      "### 4.1 Conflitos e Lacunas Identificados nos Documentos Originais `(FATO DA PASTA)` `(INFERÊNCIA)`",
+      "### 4.2 Decisões Já Registradas vs. Pendentes `(FATO DA PASTA)`",
+      "## 5. Síntese Científica Revisada (Alinhada ao Parecer v0.1)",
+      "### 5.1 Modelos Pequenos Treinados do Zero e T4 (`sm_75`) `(FONTE EXTERNA)`",
+      "### 5.2 Formalismo Cognitivo: Disciplina de Camadas e Escopo v0.1 `(FONTE EXTERNA)` `(PROPOSTA)`",
+      "### 5.3 Dados, Licenças e LGPD — Revisão Crítica de Bloqueio `(FONTE EXTERNA)`",
+      "## 6. Matriz Consolidada de Riscos (Atualizada em `v0.2`)",
+      "## 7. Próximo Passo Obrigatório"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_COGNITIVE_DESIGN_v0.2.md",
+    "sha256": "090c45f3ba0cf3989d4c3aa08e82f240e7ff9a1a2ee65b01e37b1b1ef644e79b",
+    "characters": 25334,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.2 — Especificação Formal Revisada do Núcleo Cognitivo e Memória",
+      "## 1. Registro de Alterações (`v0.1` → `v0.2`)",
+      "## 2. Escopo Escalonado: Núcleo Mínimo v0.1 (`M2-B`) vs. Extensões Futuras (`v0.2+`)",
+      "## 3. Comparação Formal dos Formalismos de Referência (Papéis Ortogonais)",
+      "## 4. Modelo Canônico de Entidades (7 Entidades — Esquema Corrigido)",
+      "### 4.1 Definição Normativa das 7 Entidades `(PROPOSTA)`",
+      "## 5. Semântica FDE Pura, Algoritmo Positivo v0.1 e Propriedade Condicional de Estabilidade",
+      "### 5.1 Função de Valoração Pura Belnap–Dunn (`raw_fde_value`) vs. Estados Derivados `(PROPOSTA)`",
+      "### 5.2 Regras Positivas Explícitas e Algoritmo de Ponto Fixo Mínimo (Escopo v0.1) `(PROPOSTA)`",
+      "### 5.3 Estabilidade de Nós Ortogonais — Propriedade Condicional Testável (§4.6) `(PROPOSTA)`",
+      "## 6. Exemplos Passo a Passo Atualizados (Esquema `v0.2`)",
+      "## 7. Memória (4 Camadas), SQLite WAL Seguro, Integridade e Privacidade (§7)",
+      "### 7.1 Localização do Banco e Backup Seguro sob Modo WAL `(PROPOSTA)`",
+      "### 7.2 Modelo de Ameaça Honesto da Cadeia SHA-256 `(INFERÊNCIA)` `(PROPOSTA)`",
+      "### 7.3 Semântica Formal de Rollback e Comportamento de Eventos Futuros `(PROPOSTA)`",
+      "### 7.4 Política de Privacidade da Memória Episódica (LGPD) `(PROPOSTA)` `(PENDENTE DE VALIDAÇÃO)`",
+      "## 8. Referências Verificadas `(FONTE EXTERNA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_DECISION_REGISTER_v0.2.md",
+    "sha256": "95e4ea1cb8216f8b73a6c756d80af3da0e0f212f2c13181a026a3ecc5934cbda",
+    "characters": 9739,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.2 — Registro de Decisões Fundadoras e Propostas Pendentes (Pós-Parecer)",
+      "## 1. Registro de Alterações (`v0.1` → `v0.2`)",
+      "## 2. Decisões Fundadoras Já Registradas (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 3. Quadro-Resumo das Propostas `D-007` a `D-022` (TODAS PENDENTES) `(PROPOSTA)` `(PENDENTE DE VALIDAÇÃO)`",
+      "## 4. Detalhamento das 5 Decisões Bloqueantes Mais Urgentes para `M0` `(PENDENTE DE VALIDAÇÃO)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_EXPERIMENT_PLAN_v0.2.md",
+    "sha256": "ed503f239b3a90be9fdae29461700cfa68797ec95d4a5e49b9eb920c5d7839fd",
+    "characters": 18786,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.2 — Protocolos Experimentais Revisados, Baselines e Critérios Calibrados",
+      "## 1. Registro de Alterações (`v0.1` → `v0.2`)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` e `MEMORY` (`EXP-C1` a `EXP-C9`) `(PROPOSTA)`",
+      "### 3.1 Baselines Não-Espantalho (§9 do Parecer)",
+      "### 3.2 Protocolos Cognitivos e de Memória (`EXP-C1` a `EXP-C9`)",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5b` — Marco `M5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_IMPLEMENTATION_ROADMAP_v0.2.md",
+    "sha256": "504e13a71dbdabc6b082f4dfb9cf2e4fc9f9cd91d5d7d241a0703643f7bf5660",
+    "characters": 10546,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.2 — Plano de Implementação Revisado (Alinhado às Seções 11 e 13 do Parecer)",
+      "## 1. Registro de Alterações (`v0.1` → `v0.2`)",
+      "## 2. Sequência de Marcos Revisada (`M0` a `M6` — Seção 11 do Parecer) `(PROPOSTA)`",
+      "### 2.1 Detalhamento dos Marcos e Portões de Aprovação",
+      "## 3. Árvore de Diretórios Planejada (Compatível com as 13 Pastas Oficiais — NÃO CRIADA AINDA) `(PROPOSTA)`",
+      "## 4. Próxima Ação Imediata (Pós-Entrega desta Revisão)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_INTERFACE_CONTRACTS_v0.2.md",
+    "sha256": "5385b02b9a71d1b12af3c650f01a00c693c9bb85cc81c21e12bd82ce5b919f38",
+    "characters": 19688,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.2 — Contratos Versionados Revisados (0.2.0-draft)",
+      "## 1. Registro de Alterações (`v0.1` → `v0.2`)",
+      "## 2. Fluxo de Interação Atualizado (Com Adaptador Separado e Autenticação de Escrita) `(PROPOSTA)`",
+      "## 3. Envelope Comum, Versionamento e Compatibilidade (`§8.3`) `(PROPOSTA)`",
+      "### 3.1 Regras de Compatibilidade SemVer Sem Contradição",
+      "## 4. Contratos Concretos Revisados (Placeholders Explícitos — Zero Hashes Falsos) `(PROPOSTA)`",
+      "### 4.1 Contrato 1 — `Orchestrator → THOTH NEURAL` (Geração Estatística Pura — Sem Adaptador!)",
+      "#### Entrada (`NeuralRequest`)",
+      "#### Saída (`NeuralProposal`)",
+      "### 4.2 Contrato 2 — `Orchestrator → THOTH ADAPTER` (Componente Independente — §8.5)",
+      "#### Entrada (`AdapterRequest`)",
+      "#### Saída (`AdapterExtractionResult`)",
+      "### 4.3 Contrato 3 — `Evidence` com Alvo de `UNDERCUTS` (§4.2 & §8.2) e `ValidationDecision` (§4.1, §4.3, §8.4)",
+      "#### Exemplo Normativo de `Evidence` (`stance = \"UNDERCUTS\"`, atacando `ev-E2`)",
+      "#### Saída `ValidationDecision` (Caso A: Proposta neural em quarentena — `raw_fde_value` separado de `quarantine_state` e `decision_status`)",
+      "#### Saída `ValidationDecision` (Caso B: Conflito Aberto Não Identificável — `Conflict.status = OPEN` separado de `QueryDecision = ABSTAINED_UNIDENTIFIABLE`)",
+      "### 4.4 Contrato 4 — `Orchestrator → MEMORY` (Escrita Autenticada §8.4 e Rollback Formal §7)",
+      "#### Regras de Autenticação e Autorização na `MemoryWritePolicy` (§8.4)",
+      "#### Requisição e Recibo de Escrita (`MemoryWriteRequest` / `MemoryWriteReceipt`)",
+      "#### Contrato de Rollback Formal com Época e Intervalo Anulado (§7)",
+      "### 4.5 Taxonomia Atualizada de Erros (`ThothError`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_NEURAL_DESIGN_v0.2.md",
+    "sha256": "345cbe4e4c4ed3a9336579b07c40886cbc98e3c81da29ba510308b2f1307d97d",
+    "characters": 18891,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.2 — Desenho Neural Revisado, Hipóteses T4 e Governança de Dados",
+      "## 1. Registro de Alterações (`v0.1` → `v0.2`)",
+      "## 2. Escopo Realista e Limites Declarados",
+      "## 3. Comparação de Arquiteturas Candidatas (Com Ablação de Mesmo Backbone)",
+      "### 3.1 Diagrama Estrutural das Candidatas `(PROPOSTA)`",
+      "### 3.2 Tabela Comparativa de Configurações (Cálculos Analíticos Pendentes de Teste de Código)",
+      "## 4. Restrições Reais da Tesla T4 (`sm_75`) e Protocolo de Profiling Empírico",
+      "### 4.1 Fatos Verificados de Hardware e Framework `(FONTE EXTERNA)`",
+      "### 4.2 Hipóteses Analíticas de VRAM (NÃO Medições) e Remoção de Projeções de Prazo",
+      "## 5. Pipeline de Dados, Licenças e Bloqueio LGPD (ZERO DOWNLOAD ANTES DE `D-008` + `D-019`)",
+      "### 5.1 Análise Crítica de Candidatos e Restrições Jurídicas `(FONTE EXTERNA)`",
+      "### 5.2 Pipeline Técnico Pós-Aprovação (`M3`) `(PROPOSTA)`",
+      "## 6. Referências Verificadas `(FONTE EXTERNA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV2/THOTH_TECHNICAL_SPEC_v0.3.md",
+    "sha256": "f85f48f83ee690644b4a10b74d2d31978efba6d2348936f29e6599d6ad5345ef",
+    "characters": 13160,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.3 — Especificação Técnica Consolidada (Revisão Pós-Parecer Independente)",
+      "## 1. Histórico de Evolução Documental (`v0.1` → `v0.2` → `v0.3`)",
+      "## 2. Identidade, Escopo e Invariantes Inegociáveis",
+      "## 3. Arquitetura de Referência Atualizada (5 Componentes Desacoplados) `(PROPOSTA)`",
+      "## 4. Resumo Normativo Revisado dos Pilares `(PROPOSTA)`",
+      "### 4.1 Pilar A — `THOTH NEURAL` (`THOTH_NEURAL_DESIGN_v0.2.md`)",
+      "### 4.2 Pilar B — `THOTH COGNITIVE` (`THOTH_COGNITIVE_DESIGN_v0.2.md`)",
+      "### 4.3 Camada de Memória (`04_MEMORY`)",
+      "### 4.4 Contratos de Interface (`THOTH_INTERFACE_CONTRACTS_v0.2.md`)",
+      "## 5. Critérios de Aceitação e Portões de Qualidade (Calibrados)",
+      "## 6. Documentos Irmãos desta Revisão (`_WORKCOPY_MISSAO_01_REV2/`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/CHANGELOG_MISSAO_01_REV3.md",
+    "sha256": "39a3b7e68df302484fcd09a9bbd0bac74206525b3acfdf913ea75426fec94d4d",
+    "characters": 7688,
+    "sections": [
+      "# CHANGELOG_MISSAO_01_REV3 — Rastreabilidade Integral (Auditoria Independente da REV2 → Revisão REV3)",
+      "## 1. Mapa de Versões e Integridade Preservada",
+      "## 2. Matriz Completa de Resolução (`B1`–`B5`, `M1`–`M8`, Inventário e Governança)",
+      "## 3. Pendências Mantidas (Sem Aprovação Automática)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/GEMINI_REVIEW_THOTH_v0.3.md",
+    "sha256": "9846cac22995f5cf0149d0e270095f7d61e7c391c60191d9941d79daffe875df",
+    "characters": 9286,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.3 — Auditoria Documental, Inventário Multi-Snapshot e Revisão Pós-Auditoria REV2",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3)",
+      "## 2. Inventário Real Verificado por Snapshot (Local S0 vs. Google Drive S1)",
+      "### 2.1 Snapshot S0 — Export Local Baixado (`C:\\Users\\llipper.ink\\Desktop\\Thoth.ai\\Thoth.ai`, capturado em `07/12/2026 11:40`) `(FATO DA PASTA)`",
+      "### 2.2 Snapshot S1 — Google Drive Vivo (`1BPPeQhXAj94EkJKLAEACYxXHb1GMU9_a`, conferido via `gdrive readonly tree` em `07/12/2026 18:05`) `(FATO DA PASTA)`",
+      "## 3. Síntese dos Bloqueadores Formais e Metodológicos Resolvidos em REV3 `(PROPOSTA)`",
+      "## 4. Governança e Próximo Passo"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_COGNITIVE_DESIGN_v0.3.md",
+    "sha256": "5240d893aa86b0aa7d3790d78532ed3737bfbaa3ef6c74e7ddcda38a9f8d37b2",
+    "characters": 21446,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.3 — Especificação Formal Revisada do Núcleo Cognitivo e Memória (Resolução de B1–B5)",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3 — Resolução Integral de B1–B5, M3, M4 e M7)",
+      "## 2. Escopo Escalonado: M2-B (v0.1 Positivo Mínimo) vs. Iteração Futura v0.2+",
+      "## 3. Modelo Canônico de Dados: `Proposition` + 7 Entidades Operacionais (`B1`, `B3`, `B4`)",
+      "### 3.1 Entidade Canônica `Proposition` (Detentora Única de `raw_fde_value` — `B1`) `(PROPOSTA)`",
+      "### 3.2 As 7 Entidades Operacionais (Esquema Corrigido) `(PROPOSTA)`",
+      "## 4. Semântica Completa de Conflito por Tipo de Dado e Escopo Temporal (`B4`) `(PROPOSTA)`",
+      "### 4.1 Regras de Igualdade de `proposition_key` e Sobreposição de Escopo",
+      "### 4.2 Tabela de Igualdade e Incompatibilidade por `value_domain_type`",
+      "## 5. Valoração FDE Pura, 3 Códigos de Abstenção (`B2`) e Algoritmo Positivo v0.1",
+      "### 5.1 Tabela de Valoração em `Proposition` e Saída em `QueryDecision` (`B1` e `B2`)",
+      "### 5.2 Regras Positivas Explícitas e Algoritmo de Ponto Fixo (`B1` e `M3`)",
+      "## 6. Rollback Formal Multi-Época por DAG Imutável (`B5`) e SQLite WAL Seguro",
+      "### 6.1 Modelo de Linhagem `parent_event_seq < event_seq` (Zero Bugs de União de Intervalos) `(PROPOSTA)`",
+      "### 6.2 Backup SQLite WAL, Limites SHA-256 e Privacidade Episódica"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_DECISION_REGISTER_v0.3.md",
+    "sha256": "53154dbd6e6d2f489f92d4d361182255a80c84808bf095cc31e61a9adf6e3315",
+    "characters": 9353,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.3 — Registro de Decisões Fundadoras e Propostas Pendentes (Revisão REV3)",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3)",
+      "## 2. Decisões Fundadoras Já Registradas (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 3. Catálogo Consolidado das Propostas `D-007` a `D-022` (TODAS PENDENTES) `(PROPOSTA)` `(PENDENTE DE VALIDAÇÃO)`",
+      "## 4. As 5 Decisões Bloqueantes para Aprovação Explícita do Responsável em `M0`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_EXPERIMENT_PLAN_v0.3.md",
+    "sha256": "3154854a67c4d97f0152bf9e420aa7f6d13f3dc7967d040f379aeb39359c3eef",
+    "characters": 18350,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.3 — Protocolos Experimentais Revisados (Resolução de B1–B5 e M1–M8)",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` e `MEMORY` (`EXP-C1` a `EXP-C9`, Marco `M2-B`) `(PROPOSTA)`",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5b`, Marco `M5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_IMPLEMENTATION_ROADMAP_v0.3.md",
+    "sha256": "7938b73daa25dc7285103fc94958f97bf0aa0a1abcee1e9591eaf35863faab9b",
+    "characters": 9632,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.3 — Plano de Implementação Revisado (REV3)",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3)",
+      "## 2. Sequência de Marcos (`M0` a `M6`) `(PROPOSTA)`",
+      "### 2.1 Critérios de Conclusão e Portões por Marco",
+      "## 3. Mapa de Módulos Planejado (Compatível com as 13 Pastas Oficiais — ZERO Código Criado Nesta Etapa)",
+      "## 4. Próxima Ação Obrigatória"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_INTERFACE_CONTRACTS_v0.3.md",
+    "sha256": "5f8a7e5c45a7d7140d4f051df3e8fa9f65de2ff7eb141547624f02712ad7a4cf",
+    "characters": 13930,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.3 — Especificação Textual Revisada de Contratos (`0.3.0-draft`)",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3)",
+      "## 2. Fluxo de Interação (5 Componentes Independentes) `(PROPOSTA)`",
+      "## 3. Contratos Textuais Concretos (`0.3.0-draft` — Placeholders Explícitos) `(PROPOSTA)`",
+      "### 3.1 Contrato 1 — `THOTH NEURAL` (Puro — Sem Adaptador)",
+      "### 3.2 Contrato 2 — `THOTH ADAPTER` (Componente Separado)",
+      "### 3.3 Contrato 3 — `Evidence` com `UNDERCUTS` Reativável (`B3`)",
+      "### 3.4 Contrato 4 — `ValidationDecision` Separando `Proposition` vs. `Claim` (`B1`) e os 3 Códigos de Abstenção (`B2`)",
+      "#### Exemplo Adicional (`B2` — `ABSTAINED_UNIDENTIFIABLE` estrito com modelo de observação `M: H -> O`)",
+      "### 3.5 Contrato 5 — `MEMORY` Autenticada e Rollback por DAG `parent_event_seq` (`B5`)",
+      "## 4. Taxonomia de Erros (`ThothError`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_NEURAL_DESIGN_v0.3.md",
+    "sha256": "8a0199e66cda41409e365308400bf79824998765c070954b6c49b5421881217a",
+    "characters": 15770,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.3 — Desenho Neural Revisado, Definição Explícita de MFU e Comparação Controlada de Tokenização",
+      "## 1. Registro de Alterações (`v0.2` → `v0.3` / REV3)",
+      "## 2. Escopo Realista e Etapas Condicionadas a Medição `(PROPOSTA)`",
+      "## 3. Configurações Candidatas e Comparação Controlada de Tokenização",
+      "### 3.1 Métrica Comum e Honesta de Comparação (`M1` e `M7`)",
+      "## 4. Restrições Reais da T4 (`sm_75`), Hipóteses de VRAM e Definição de MFU (`M8`)",
+      "### 4.1 Fatos de Hardware e Framework `(FONTE EXTERNA)`",
+      "### 4.2 Hipóteses Analíticas de VRAM (NÃO Medições) `(INFERÊNCIA)` `(PENDENTE DE VALIDAÇÃO)`",
+      "### 4.3 Definição Explícita de Métricas e `MFU_approx` no `EXP-N7` (`M8`) `(PROPOSTA)`",
+      "## 5. Bloqueio Jurídico de Dados, Licenças e LGPD (ZERO DOWNLOAD ANTES DE `D-008` + `D-019`)",
+      "## 6. Referências Verificadas `(FONTE EXTERNA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV3/THOTH_TECHNICAL_SPEC_v0.4.md",
+    "sha256": "27ace110e09e0e269ed490ea87df8965f19ceeec7148b425415c413eeab47bda",
+    "characters": 8663,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.4 — Especificação Técnica Consolidada (Revisão REV3 Pós-Auditoria da REV2)",
+      "## 1. Histórico Documental (`v0.1` → `v0.2` → `v0.3` → `v0.4`)",
+      "## 2. Invariantes Estruturais Consolidados `(FATO DA PASTA + REFINAMENTOS REV2/REV3)`",
+      "## 3. Arquitetura de Referência (5 Componentes Desacoplados) `(PROPOSTA)`",
+      "## 4. Resumo Consolidado dos Pilares Revisados `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/CHANGELOG_MISSAO_01_REV4.md",
+    "sha256": "ed368724fd34bd89b19a2d87e0dd844467244be72cbc8cbd08719ce8825c87db",
+    "characters": 7573,
+    "sections": [
+      "# CHANGELOG_MISSAO_01_REV4 — Rastreabilidade Integral (Auditoria Independente da REV3 → Revisão REV4)",
+      "## 1. Mapa de Versões e Integridade Preservada `(FATO DA PASTA)`",
+      "## 2. Matriz Completa de Resolução (`B1-R3`–`B5-R3`, `S1`–`S5`, Governança M0 e Snapshot S2)",
+      "## 3. Pendências Mantidas"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/GEMINI_REVIEW_THOTH_v0.4.md",
+    "sha256": "c23bac7032bf25f547394183c7ee0c24c7b92103e6edbea03f6926db0f8f94f5",
+    "characters": 8126,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.4 — Auditoria Documental, Inventário Multi-Snapshot e Fechamento Formal REV4",
+      "## 1. Registro de Alterações (`v0.3` → `v0.4` / REV4)",
+      "## 2. Inventário Verificado por Snapshot (S0 Local vs. S2 Google Drive) `(FATO DA PASTA)`",
+      "### 2.1 Snapshot S0 — Export Local Baixado (`07/12/2026 11:40`)",
+      "### 2.2 Snapshot S2 — Google Drive Vivo (`1BPPeQhXAj94EkJKLAEACYxXHb1GMU9_a`, conferido via `gdrive readonly tree` em `07/12/2026 18:25`)",
+      "## 3. Próximo Passo"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_COGNITIVE_DESIGN_v0.4.md",
+    "sha256": "e859bbf7e11d1b200903255d8e61bd665f86c54022c0468d71c68ab14b4f0a3d",
+    "characters": 22612,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.4 — Especificação Formal Fechada do Núcleo Cognitivo e Memória (Resolução de B1-R3 a B5-R3 e S5)",
+      "## 1. Registro de Alterações (`v0.3` → `v0.4` / REV4 — Fechamento Integral dos 6 Bloqueadores da REV3)",
+      "## 2. Esquema Canônico Unificado (`Scope`, `Proposition`, `PropositionSlice` e 7 Entidades) (`B1-R3`, `B4-R3a`)",
+      "### 2.1 Tipo Reutilizável Único `Scope` (Idêntico em Todos os Documentos e Contratos)",
+      "### 2.2 Entidades Persistentes vs. Projeções Temporais",
+      "## 3. Particionamento Temporal e `UNDERCUTS` Segmentado por Tempo (`B1-R3`, `B3/B4-R3`, `S5`)",
+      "### 3.1 Construção das Fatias Temporais Elementares `S_1, ..., S_m`",
+      "### 3.2 Projeção Temporal `effective_status(e, S)` para `Evidence` e `Justification` (`B3/B4-R3`)",
+      "## 4. Ponte Formal Completa entre Tipos de Domínio e FDE `{T, F, B, N}` (`B4-R3`)",
+      "### 4.1 Regras Exatas de Preenchimento de `E+` e `E-` por `value_domain_type`",
+      "### 4.2 Resumo de Consulta Multi-Fatia e Regras Positivas",
+      "## 5. Definição Formal de `ABSTAINED_UNIDENTIFIABLE` Vinculada à Resposta Consultada (`B2-R3`)",
+      "## 6. Linhagem de Estado vs. Cadeia Global, Canonicalização RFC 8785 e Concorrência SQLite (`B5-R3`)",
+      "### 6.1 Separação Formal dos Dois Vínculos no `event_log`",
+      "### 6.2 Serialização Canônica Determinística Antes do SHA-256 (RFC 8785 / JCS)",
+      "### 6.3 Transação Atômica e Serialização Concorrente no SQLite Local"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_DECISION_REGISTER_v0.4.md",
+    "sha256": "b0896a05e8a3aadf69a89c929e2e05bf98814f1f2a960931a4777c5b2383d22e",
+    "characters": 9383,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.4 — Registro de Decisões Fundadoras e Matriz Completa M0 (`D-007` a `D-022`)",
+      "## 1. Decisões Fundadoras Já Registradas (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 2. Matriz Completa de Decisões M0 — Cobertura 100% Explícita (`D-007` a `D-022`, TODAS PENDENTES) `(PROPOSTA)`",
+      "## 3. Ficha Individual de Decisão do Responsável (`D-007` a `D-022` — TODAS PENDENTES) `(PENDENTE DE VALIDAÇÃO)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_EXPERIMENT_PLAN_v0.4.md",
+    "sha256": "7f427ad95651078fad9e8962b7080587099413b25177eb9b0ab74160060e919a",
+    "characters": 16722,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.4 — Protocolos Experimentais Revisados (Fechamento de B1-R3 a B5-R3 e S1–S5)",
+      "## 1. Registro de Alterações (`v0.3` → `v0.4` / REV4)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` e `MEMORY` (`EXP-C1a` a `EXP-C9`, Marco `M2-B`) `(PROPOSTA)`",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5b`, Marco `M5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_IMPLEMENTATION_ROADMAP_v0.4.md",
+    "sha256": "d9bef30ed3389a8d98c2c7b2477582c1a0c7b2a7189c84268a3e9558c4f05b07",
+    "characters": 10295,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.4 — Plano de Implementação Revisado (REV4)",
+      "## 1. Registro de Alterações (`v0.3` → `v0.4` / REV4)",
+      "## 2. Sequência de Marcos (`M0` a `M6`) `(PROPOSTA)`",
+      "### 2.1 Critérios de Conclusão e Portões por Marco",
+      "## 3. Mapa de Módulos Planejado (Compatível com as 13 Pastas Oficiais — ZERO Código Criado Nesta Etapa)",
+      "## 4. Próxima Ação Obrigatória"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_INTERFACE_CONTRACTS_v0.4.md",
+    "sha256": "8fb0dbbda6a4671e7f4479ddf97901475c1a72c2c42c4b9ad71460d1227c8f4d",
+    "characters": 15829,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.4 — Contratos (`0.4.0-draft`), Protocolo `decision_attestation` e Política `P-MEM-01`",
+      "## 1. Registro de Alterações (`v0.3` → `v0.4` / REV4)",
+      "## 2. Protocolo Operacional `decision_attestation` (`S1`) `(PROPOSTA)`",
+      "## 3. Especificação Operacional Completa da Política `P-MEM-01` (`S1`) `(PROPOSTA)`",
+      "## 4. Contratos Textuais Concretos (`0.4.0-draft` — Placeholders Explícitos) `(PROPOSTA)`",
+      "### 4.1 `Evidence` (`Scope` Canônico, `intrinsic_status` sem `effective_status` Escalar — `B3/B4-R3`, `B4-R3a`)",
+      "### 4.2 `ValidationDecision` Temporal Segmentada (`PropositionSlice` + `decision_attestation` — `B1-R3`, `B4-R3`, `S1`)",
+      "### 4.3 `ABSTAINED_UNIDENTIFIABLE` Vinculado a `query_target` e `g_query` (`B2-R3`)",
+      "### 4.4 `MemoryWrite` / `Rollback` com Separação de Cadeia Global vs. Linhagem de Estado (`B5-R3`)",
+      "### 4.5 Taxonomia Atualizada de Erros (`ThothError`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_NEURAL_DESIGN_v0.4.md",
+    "sha256": "d762b02fda198532ce63e5597cfb33f828aeeca22e4a038ccc65f08abc63eb73",
+    "characters": 11435,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.4 — Desenho Neural Revisado (Fechamento de S2, S3 e S4)",
+      "## 1. Registro de Alterações (`v0.3` → `v0.4` / REV4)",
+      "## 2. Escopo Escalonado e Limites Declarados `(PROPOSTA)`",
+      "## 3. Configurações Candidatas e Comparação de Sistemas de Tokenização",
+      "### 3.1 Métrica Comum, Controle de Distribuição (`S2`) e Teste Causal Direto (`S3`)",
+      "## 4. Restrições T4 (`sm_75`), RAM Dinâmica (`S4`) e Definição de `MFU_approx` (`M8`)",
+      "## 5. Bloqueio Jurídico de Dados, Licenças e LGPD (ZERO DOWNLOAD ANTES DE `D-008` + `D-019`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV4/THOTH_TECHNICAL_SPEC_v0.5.md",
+    "sha256": "0cc2c3aa6ab5ef6800587b7a2fdc732078f7c1cefa8bcbb91aa5c553de68f470",
+    "characters": 8587,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.5 — Especificação Técnica Consolidada (Revisão REV4)",
+      "## 1. Histórico Documental (`v0.1` → `v0.5`)",
+      "## 2. Invariantes Consolidados do Sistema (REV4)",
+      "## 3. Arquitetura de Referência (5 Componentes Desacoplados — REV4) `(PROPOSTA)`",
+      "## 4. Documentos Irmãos da Revisão REV4 (`_WORKCOPY_MISSAO_01_REV4/`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/CHANGELOG_MISSAO_01_REV5.md",
+    "sha256": "a63e9bf4e13dc31c98f0f274b2ac935f82abd210c83d97bc21ca4a82fca9f248",
+    "characters": 7894,
+    "sections": [
+      "# CHANGELOG_MISSAO_01_REV5 — Rastreabilidade Integral (Auditoria Independente da REV4 → Revisão REV5)",
+      "## 1. Mapa de Versões e Integridade Preservada `(FATO DA PASTA)`",
+      "## 2. Matriz 1-para-1 de Resolução (`B1-R4`–`B7-R4`, `S1-R4`–`S3-R4`, `M1-R4`–`M3-R4` e Snapshot S3)",
+      "## 3. Pendências Mantidas"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/GEMINI_REVIEW_THOTH_v0.5.md",
+    "sha256": "d61af3f66ce82c88c9166d6fe1c44363a44fc652bdd9a09eee8f64a5771092ba",
+    "characters": 8340,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.5 — Auditoria Documental, Inventário Snapshot S3 e Fechamento REV5",
+      "## 1. Registro de Alterações (`v0.4` → `v0.5` / REV5 — Fechamento de B1-R4..B7-R4, S1-R4..S3-R4 e M1-R4..M3-R4)",
+      "## 2. Inventário Verificado por Snapshot (S0 Local vs. S3 Google Drive) `(FATO DA PASTA)`",
+      "## 3. Próximo Passo"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_COGNITIVE_DESIGN_v0.5.md",
+    "sha256": "579ef58bf1744c7683b15371955dde70248bfd16710acd30e55697f32fcd337c",
+    "characters": 24254,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.5 — Especificação Formal Fechada do Núcleo Cognitivo e Memória (Resolução de B1-R4 a B7-R4 e S1-R4)",
+      "## 1. Registro de Alterações (`v0.4` → `v0.5` / REV5 — Fechamento de B1-R4 a B7-R4 e S1-R4)",
+      "## 2. Esquema Canônico Unificado (`Scope`, `Proposition`, `propkey-v1`, `PropositionSlice` e 7 Entidades)",
+      "### 2.1 Tipo Único `Scope` — Intervalos Semiabertos Estritamente Positivos (`B1-R4`)",
+      "### 2.2 Entidades Persistentes e Projeções Temporais",
+      "### 2.3 Algoritmo Canônico Versionado `propkey-v1` e Semântica Temporal de Status (`B5-R4`)",
+      "## 3. Particionamento Temporal e Projeções Simétricas `U_ev(e, S)` e `U_just(j, S)` (`B1-R4`, `B3-R4`)",
+      "### 3.1 Particionamento Elementar Garantido Não Vazio",
+      "### 3.2 Projeção de Evidência `effective_status(e, S)` (`U_ev`)",
+      "### 3.3 Projeção Formal de Justificativa `effective_justification_status(j, S)` (`U_just` + AND/OR — `B3-R4`)",
+      "## 4. Ponte Normativa `stance x polarity`, `Feasible(S)` Exato e Agregação `MaterialTuple` (`B4-R4`, `B6-R4`, `B7-R4`)",
+      "### 4.1 Pré-Filtro de Elegibilidade e Tabela `Evidence.stance x Claim.polarity` (`B4-R4`)",
+      "### 4.2 Mapeamento de Asserções Efetivas para `E+(Q_target, S)` / `E-(Q_target, S)` e Álgebra Exata de `Feasible(S)` (`B7-R4`)",
+      "### 4.3 Regra Completa de Agregação `TEMPORALLY_SEGMENTED` (`B6-R4`)",
+      "## 5. Regra Exata de Identificabilidade sobre `H_cons` (`B2-R4`)",
+      "## 6. Linhagem vs. Cadeia Global, RFC 8785 Verdadeiro (`S1-R4`) e Concorrência SQLite"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_DECISION_REGISTER_v0.5.md",
+    "sha256": "4620debe367c48bcf87945c4e8511227ff131e5e849d9a553e93ccd29cc532ec",
+    "characters": 9544,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.5 — Registro de Decisões Fundadoras e Matriz Completa M0 (`D-007` a `D-022`)",
+      "## 1. Decisões Fundadoras Já Registradas (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 2. Matriz Completa de Decisões M0 — Cobertura 100% Explícita (`16/16` IDs, TODOS PENDENTES) `(PROPOSTA)`",
+      "## 3. Ficha Individual de Decisão do Responsável (`D-007` a `D-022` — TODAS PENDENTES) `(PENDENTE DE VALIDAÇÃO)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_EXPERIMENT_PLAN_v0.5.md",
+    "sha256": "4ead4e887569fea6d397c65c3b53bef61dccda8ff6c0b4a8773b96edfcddb92b",
+    "characters": 16633,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.5 — Protocolos Experimentais Revisados (Fechamento de B1-R4..B7-R4, S1-R4..S3-R4 e M1-R4..M3-R4)",
+      "## 1. Registro de Alterações (`v0.4` → `v0.5` / REV5)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` e `MEMORY` (`EXP-C1a` a `EXP-C9`, Marco `M2-B`) `(PROPOSTA)`",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5b`, Marco `M5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_IMPLEMENTATION_ROADMAP_v0.5.md",
+    "sha256": "836ca7dc74d82e44c4dae7909059736940b8f98206adeed74c2205c7ca94879e",
+    "characters": 10762,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.5 — Plano de Implementação Revisado (REV5)",
+      "## 1. Registro de Alterações (`v0.4` → `v0.5` / REV5)",
+      "## 2. Sequência de Marcos (`M0` a `M6`) `(PROPOSTA)`",
+      "### 2.1 Critérios de Conclusão e Portões por Marco",
+      "## 3. Mapa de Módulos Planejado (Compatível com as 13 Pastas Oficiais — ZERO Código Criado Nesta Etapa)",
+      "## 4. Próxima Ação Obrigatória"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_INTERFACE_CONTRACTS_v0.5.md",
+    "sha256": "57180862fc19e2707813651d86dddfcb5a442997c377e2be0e010805a3110fd8",
+    "characters": 15958,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.5 — Contratos (`0.5.0-draft`), `decision_attestation` Fechada, Ed25519 Owner Auth e `P-MEM-01`",
+      "## 1. Registro de Alterações (`v0.4` → `v0.5` / REV5)",
+      "## 2. Protocolo Operacional `decision_attestation` e Autenticação Ed25519 de Rollback (`S1-R4`, `S2-R4`, `S3-R4`) `(PROPOSTA)`",
+      "### 2.1 Pipeline de Canonicalização para Hash e Assinatura (`S1-R4`)",
+      "### 2.2 Regras Estritas de `decision_attestation` (`HMAC-SHA256`, `S2-R4`, `S3-R4`)",
+      "### 2.3 Mecanismo Concreto de Autenticação `human.owner` para Rollback (`S3-R4`)",
+      "## 3. Política Operacional Completa `P-MEM-01` (`04_MEMORY/procedural/write_policy_v0.1.yaml`) `(PROPOSTA)`",
+      "## 4. Exemplos JSON Normativos (`0.5.0-draft` — Placeholders Explícitos) `(PROPOSTA)`",
+      "### 4.1 `ValidationDecision` Temporal com `observed_head` Assinado e Intervalos Exatos (`B1-R4`, `B7-R4`, `S2-R4`, `S3-R4`)",
+      "### 4.2 `ABSTAINED_UNIDENTIFIABLE` Fechado sobre `H_cons` Completo (`B2-R4`)",
+      "### 4.3 `Rollback` com Assinatura Ed25519 Offline do Responsável (`S3-R4`)",
+      "## 5. Taxonomia de Erros (`ThothError`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_NEURAL_DESIGN_v0.5.md",
+    "sha256": "e629f625d4b5e3429dd6d3702ebce6e9856d366c07df70034a0c9f7422659d8a",
+    "characters": 12246,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.5 — Desenho Neural Revisado (Fechamento de M1-R4, M2-R4 e M3-R4)",
+      "## 1. Registro de Alterações (`v0.4` → `v0.5` / REV5)",
+      "## 2. Escopo Escalonado e Limites Declarados `(PROPOSTA)`",
+      "## 3. Configurações Candidatas e Comparação de Sistemas de Tokenização",
+      "## 4. Restrições T4 (`sm_75`), RAM Dinâmica Conservadora (`M3-R4`) e Fórmula Única de `MFU_approx` (`M2-R4`)",
+      "### 4.1 Critério Dinâmico Conservador de CPU RAM (`M3-R4`) `(PROPOSTA)`",
+      "### 4.2 Fórmula Única e Inequívoca de `MFU_approx` (`M2-R4`) `(PROPOSTA)`",
+      "## 5. Bloqueio Jurídico de Dados, Licenças e LGPD (ZERO DOWNLOAD ANTES DE `D-008 + D-019 + D-020` — `M1-R4`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV5/THOTH_TECHNICAL_SPEC_v0.6.md",
+    "sha256": "8ba473cfa3a8aba1aca16efc03a2db160c6870e58740c27c4f7cc7e56789ef6b",
+    "characters": 8938,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.6 — Especificação Técnica Consolidada (Revisão REV5)",
+      "## 1. Histórico Documental (`v0.1` → `v0.6`)",
+      "## 2. Invariantes Estruturais Consolidados (REV5)",
+      "## 3. Arquitetura Consolidada (5 Componentes Desacoplados — REV5) `(PROPOSTA)`",
+      "## 4. Documentos Irmãos da Revisão REV5 (`_WORKCOPY_MISSAO_01_REV5/`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/CHANGELOG_MISSAO_01_REV7.md",
+    "sha256": "4c73a018e37ceaca28afcd29f6495400682d67c1fb954c5d14c22f92fb9d8de8",
+    "characters": 9452,
+    "sections": [
+      "# CHANGELOG_MISSAO_01_REV7 — Rastreabilidade Integral (Auditoria REV6 → Revisão REV7)",
+      "## 1. Preservação e Mapa de Arquivos (`REV6` → `REV7`) `(FATO DA PASTA)`",
+      "## 2. Matriz 1-para-1 de Fechamento dos 12 Achados (`ACH-01`–`ACH-12`)",
+      "## 3. Matriz de Disposição das Recomendações (`REC-01`–`REC-04`)",
+      "## 4. Pendências Mantidas"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/GEMINI_REVIEW_THOTH_v0.7.md",
+    "sha256": "5902c72b075a00c6fa33baac89c788196254403d555b66626b14c065f5a5e3dc",
+    "characters": 9497,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.7 — Revisão Documental REV7, Inventário Snapshot S4 e Rastreabilidade `ACH-01`–`ACH-12`",
+      "## 1. Resumo do Fechamento REV7 (`ACH-01`–`ACH-12` e Avaliação `REC-01`–`REC-04`)",
+      "### Disposição Individual das Recomendações (`REC-01`–`REC-04`)",
+      "## 2. Inventário Verificado por Snapshot (S0 Local vs. S4 Google Drive — `REC-04`) `(FATO DA PASTA)`",
+      "## 3. Separação entre Verificação Documental/Matemática e Testes Funcionais Futuros",
+      "## 4. Próximo Passo Obrigatório"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_COGNITIVE_DESIGN_v0.7.md",
+    "sha256": "d8bff7e9a2a6a6a52feddc593680f171d7a454c24bfe1e84e871da50cb228ea3",
+    "characters": 40495,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.7 — Especificação Formal Fechada do Núcleo Cognitivo e Memória (REV7: Fechamento de ACH-01 a ACH-12)",
+      "## 1. Registro de Alterações REV7 (`v0.6` → `v0.7`, preservando soluções validadas de REV1–REV6)",
+      "## 2. Esquema Canônico Unificado (`Scope`, `Proposition`, `propkey-v1`, `PropositionSlice` e Entidades)",
+      "### 2.1 Tipo Único `Scope` — Intervalos Semiabertos Estritamente Positivos (`B1-R4`)",
+      "### 2.2 Entidades Persistentes e Projeções Temporais (Diagrama ER Atualizado — `ACH-02`)",
+      "### 2.3 Algoritmo Canônico Versionado `propkey-v1`, Anti-Colisão de `qualifiers` (`ACH-08`) e Semântica Temporal de Status",
+      "## 3. Particionamento Temporal, `UNDERCUTS` Simplificado (`ACH-02`) e Projeções `U_ev` / `U_just`",
+      "### 3.1 Particionamento Elementar Garantido Não Vazio",
+      "### 3.2 Separação Estrita: Escrita (`APPEND_UNDERCUT`) vs. Projeção de Consulta (`eligible_undercutter`) (`ACH-02`)",
+      "### 3.3 Projeção de Evidência `effective_status(e, S)` (`U_ev`)",
+      "### 3.4 Projeção Formal de Justificativa `effective_justification_status(j, S)` (`U_just` + AND/OR — `B3-R4`, `B6-R5`)",
+      "## 4. Ponte `stance x polarity`, FDE Numérico por Testemunhas Consistentes (`ACH-01`), `DecisionStatus` Total (`ACH-06`) e Tuplas (`ACH-04`)",
+      "### 4.1 Pré-Filtro de Elegibilidade e Tabela `Evidence.stance x Claim.polarity` (`B4-R4`)",
+      "### 4.2 Mapeamento por Domínio e FDE Numérico Paraconsistente por Testemunhas Consistentes (`ACH-01`, `B3-R5`, `ACH-11`, `ACH-12`)",
+      "### 4.3 Regra Completa de Agregação: `DecisionMaterialTuple` vs. `ProvenanceTuple` (`B6-R4`, `B4-R5`, `ACH-04`)",
+      "### 4.4 Tabela Normativa Total de `decision_status` por Fatia (`ACH-06`)",
+      "## 5. Regra Exata de Identificabilidade Finita e Enumeração Canônica (`B2-R4`, `B5-R5`, `ACH-07`, `ACH-12`)",
+      "## 6. Linhagem vs. Cadeia Global, RFC 8785 Verdadeiro (`S1-R4`) e Concorrência SQLite (`ACH-03`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_DECISION_REGISTER_v0.7.md",
+    "sha256": "7a02b1c014f3cbb22fe28d0d96a8d4a3dcc3e2dacd38195f2fae7ca69d982f1a",
+    "characters": 10911,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.7 — Registro de Decisões Fundadoras e Matriz Completa M0 (`D-007` a `D-022`)",
+      "## 1. Decisões Fundadoras Já Registradas (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 2. Matriz Completa de Decisões M0 — Cobertura 100% Explícita (`16/16` IDs, TODOS PENDENTES) `(PROPOSTA)`",
+      "## 3. Ficha Individual de Decisão do Responsável (`D-007` a `D-022` — TODAS PENDENTES) `(PENDENTE DE VALIDAÇÃO)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_EXPERIMENT_PLAN_v0.7.md",
+    "sha256": "37829de33593eb3ccbb76aa26fb6ad87ce2e081d7ed49f70f2de160f415231d9",
+    "characters": 21062,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.7 — Protocolos Experimentais REV7 (Fechamento de ACH-01 a ACH-12)",
+      "## 1. Registro de Alterações REV7 (`v0.6` → `v0.7`)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` e `MEMORY` (`EXP-C1a` a `EXP-C9`, Marco `M2-B`) `(PROPOSTA)`",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5b`, Marco `M5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_IMPLEMENTATION_ROADMAP_v0.7.md",
+    "sha256": "86e8ac12d2008c2dc09f0eff77b2657410504f773ac995152826cc4fa95bf6e5",
+    "characters": 12140,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.7 — Plano de Implementação Revisado (REV7)",
+      "## 1. Registro de Alterações REV7 (`v0.6` → `v0.7`)",
+      "## 2. Sequência de Marcos (`M0` a `M6`) `(PROPOSTA)`",
+      "### 2.1 Critérios de Conclusão e Portões por Marco",
+      "## 3. Mapa de Módulos Planejado (Compatível com as 13 Pastas Oficiais — ZERO Código Criado Nesta Etapa)",
+      "## 4. Próxima Ação Obrigatória"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_INTERFACE_CONTRACTS_v0.7.md",
+    "sha256": "851d45c08275b0d9ebfdbe13ae16c17fafc9a6513d80fe5a7444495b9e39d097",
+    "characters": 27708,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.7 — Contratos (`0.7.0-draft`), `decision_attestation`, Ed25519 Owner Auth e `P-MEM-01`",
+      "## 1. Registro de Alterações REV7 (`v0.6` → `v0.7` / `0.7.0-draft`)",
+      "## 2. Protocolo Operacional `decision_attestation` e Autenticação Ed25519 de Rollback (`S1-R4`–`S3-R4`, `S1-R5`–`S3-R5`, `ACH-03`, `ACH-05`, `ACH-08`, `ACH-10`, `ACH-11`, `REC-03`) `(PROPOSTA)`",
+      "### 2.1 Pipeline de Canonicalização para Hash, Assinatura e Racionais",
+      "### 2.2 Regras Estritas de `decision_attestation` (`HMAC-SHA256`, `ACH-03`, `REC-03`)",
+      "### 2.3 Mecanismo Concreto de Autenticação `human.owner` para Rollback (`ACH-05`, `ACH-10`, `S2-R5`, `S3-R5`)",
+      "## 3. Política Operacional Completa `P-MEM-01` (`04_MEMORY/procedural/write_policy_v0.1.yaml`) `(PROPOSTA)`",
+      "## 4. Exemplos JSON Normativos (`0.7.0-draft` — Placeholders Explícitos) `(PROPOSTA)`",
+      "### 4.1 `ValidationDecision` — Segmentação Decisória com Proveniência Uniforme (`ACH-04` Corrigido)",
+      "### 4.1b `QueryDecision` — Decisão Uniforme (`SUSTAINED`) com Proveniência Segmentada (`PROVENANCE_SEGMENTED`, `ACH-04`)",
+      "### 4.2 `ABSTAINED_UNIDENTIFIABLE` com Contadores Observados vs. Totais Completos (`ACH-07`)",
+      "### 4.3 `Rollback` com Assinatura Ed25519 Offline do Responsável (`ACH-05`, `ACH-10`)",
+      "## 5. Taxonomia de Erros (`ThothError` — Atualizada REV7)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_NEURAL_DESIGN_v0.7.md",
+    "sha256": "4ee9f3795c44afb0bf201071af5a1aec129db33618a552e636a8ba75bf680500",
+    "characters": 12748,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.7 — Desenho Neural Revisado (REV7: Alinhamento ACH-11 e REC-01)",
+      "## 1. Registro de Alterações REV7 (`v0.6` → `v0.7`, preservando M1-R4, M3-R4 e M1-R5 validados)",
+      "## 2. Escopo Escalonado e Limites Declarados `(PROPOSTA)`",
+      "## 3. Configurações Candidatas e Comparação de Sistemas de Tokenização",
+      "## 4. Restrições T4 (`sm_75`), RAM Dinâmica Conservadora (`M3-R4`) e Fórmula Única de `MFU_approx` (`M1-R5`, `ACH-11`, `REC-01`)",
+      "### 4.1 Critério Dinâmico Conservador de CPU RAM (`M3-R4`) `(PROPOSTA)`",
+      "### 4.2 Fórmula Única e Inequívoca de `MFU_approx` (`M1-R5`, `REC-01`)",
+      "## 5. Bloqueio Jurídico de Dados, Licenças e LGPD (ZERO DOWNLOAD ANTES DE `D-008 + D-019 + D-020` — `M1-R4`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7/THOTH_TECHNICAL_SPEC_v0.8.md",
+    "sha256": "8883cc2ccfff8c899764df02e05ffa6b8a0a3bb31317e5545518d9cd7b3af237",
+    "characters": 11686,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.8 — Especificação Técnica Consolidada (Revisão REV7)",
+      "## 1. Histórico Documental (`v0.1` → `v0.8`)",
+      "## 2. Invariantes Estruturais Consolidados (REV7)",
+      "## 3. Arquitetura Consolidada (5 Componentes Desacoplados — REV7) `(PROPOSTA)`",
+      "## 4. Documentos Irmãos da Revisão REV7 (`_WORKCOPY_MISSAO_01_REV7/`) (`ACH-09` Corrigido)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/CHANGELOG_MISSAO_01_REV7.1.md",
+    "sha256": "40e347d56ef9a6d51c1462f60a454cb5310f4fa838ffbefce24969dec04c3fc3",
+    "characters": 13882,
+    "sections": [
+      "# CHANGELOG_MISSAO_01_REV7.1 — Rastreabilidade Integral (Auditoria Pós-REV7 → Revisão Cirúrgica REV7.1)",
+      "## 1. Escopo da Revisão Cirúrgica REV7.1 e Preservação `(FATO DA PASTA)`",
+      "## 2. Mapa de Arquivos (`REV7` → `REV7.1`)",
+      "## 3. Matriz 1-para-1 de Fechamento dos Seis Achados (`REV7.1-N1`–`N6`)",
+      "## 4. Matriz de Preservação e Governança (REV7.1)",
+      "## 5. Pendências Mantidas Após REV7.1"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/GEMINI_REVIEW_THOTH_v0.7.md",
+    "sha256": "5220e8fc4b04966897af3af89b720be6863c2ff7c591cef24f812f30c58629e1",
+    "characters": 9925,
+    "sections": [
+      "# GEMINI_REVIEW_THOTH_v0.7 — Revisão Documental REV7.1, Snapshot S5 (preservando S4) e Rastreabilidade `REV7.1-N1`–`N6`",
+      "## 1. Resumo das Seis Correções Cirúrgicas (`REV7.1-N1`–`N6`)",
+      "## 2. Histórico de Snapshots do Google Drive (`S0`, `S4` Preservado e Novo `S5` — `REV7.1-N5`) `(FATO DA PASTA)`",
+      "### 2.1 Histórico Preservado (`S0` Local e `S4` Pré-Envio REV7)",
+      "### 2.2 Snapshot S5 (Verificação Pós-Sincronização da REV7 no Google Drive — `REV7.1-N5`)",
+      "## 3. Reprodutibilidade da Validação Matemática (`REV7.1-N6`) e Limitações",
+      "## 4. Próximo Passo Obrigatório"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/REV7.1_INDEPENDENT_VALIDATION.md",
+    "sha256": "77902d7b32cdfcb7d8f6fe7c74850bf0c493e08d826c56f48a2b0a2796378418",
+    "characters": 14343,
+    "sections": [
+      "# REV7.1_INDEPENDENT_VALIDATION — Manifesto Documental de Validação Matemática Auxiliar (`REV7.1-N6`)",
+      "## 1. Objetivo das Suítes de Verificação Matemática (`T1`–`T5`)",
+      "## 2. Universo de Entrada, Aritmética Exata e Gerador de Instâncias",
+      "### 2.1 Representação Algébrica dos Intervalos",
+      "### 2.2 Parâmetros Exatos por Rodada",
+      "## 3. Método de Comparação com Força Bruta (Oráculos de Referência)",
+      "## 4. Contraexemplos e Casos Determinísticos (`T3` — 10 Casos)",
+      "## 5. Resultados Efetivos Observados",
+      "## 6. Instruções de Reprodução Independente (Sem Scripts no Repositório)",
+      "## 7. Limitações Explícitas `(PENDENTE DE VALIDAÇÃO)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/REV7.1_INTEGRITY_MANIFEST.md",
+    "sha256": "24c83b93aa92d15980f467652a7bcb698c90e84e4fb3cd33391c96c68a0c022b",
+    "characters": 13662,
+    "sections": [
+      "# REV7.1_INTEGRITY_MANIFEST — Snapshot S5 do Drive, Inventário SHA-256, Relatório de Diferenças (`REV7` → `REV7.1`) e Governança",
+      "## 1. Snapshot S5 do Google Drive (Preservando S0 e S4 — `REV7.1-N5`) `(FATO DA PASTA)`",
+      "### 1.1 Histórico Preservado (`S0` e `S4`)",
+      "### 1.2 Snapshot S5 (Verificação Somente Leitura Pós-Sincronização da REV7 no Google Drive)",
+      "## 2. Inventário Local Integral de `_WORKCOPY_MISSAO_01_REV7.1/` (11 Arquivos) `(FATO DA PASTA)`",
+      "## 3. Relatório de Diferenças (`REV7` → `REV7.1`)",
+      "## 4. Matriz de Preservação de Artefatos Oficiais e Históricos `(FATO DA PASTA)`",
+      "## 5. Matriz de Governança e Conformidade da Missão REV7.1"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_COGNITIVE_DESIGN_v0.7.md",
+    "sha256": "1158a7d8e97af7426a0366477510be3b975dffc05e53b4344a9987a6814bddd2",
+    "characters": 38831,
+    "sections": [
+      "# THOTH_COGNITIVE_DESIGN_v0.7 — Especificação Formal Fechada do Núcleo Cognitivo e Memória (REV7.1: Correções Cirúrgicas N1 a N4)",
+      "## 1. Registro de Alterações Cirúrgicas REV7.1 (`REV7` → `REV7.1`, preservando soluções validadas)",
+      "## 2. Esquema Canônico Unificado (`Scope`, `Proposition`, `propkey-v1`, `PropositionSlice` e Entidades)",
+      "### 2.1 Tipo Único `Scope` — Intervalos Semiabertos Estritamente Positivos (`B1-R4`)",
+      "### 2.2 Entidades Persistentes e Projeções Temporais (`ACH-02`, `REV7.1-N1`, `REV7.1-N2`)",
+      "### 2.3 Algoritmo Canônico Versionado `propkey-v1`, Anti-Colisão de `qualifiers` (`ACH-08`) e Semântica Temporal de Status",
+      "## 3. Particionamento Temporal, `UNDERCUTS` Simplificado (`ACH-02`, `REV7.1-N2`, `REV7.1-N3`) e Projeções `U_ev` / `U_just`",
+      "### 3.1 Particionamento Elementar Garantido Não Vazio",
+      "### 3.2 Separação Estrita: Escrita (`APPEND_UNDERCUT`) vs. Projeção de Consulta (`eligible_undercutter`) (`ACH-02`, `REV7.1-N3`)",
+      "### 3.3 Projeção de Evidência Direta `effective_status(e, S)` (`U_ev`)",
+      "### 3.4 Projeção Formal de Justificativa `effective_justification_status(j, S)` (`U_just` + AND/OR — `B3-R4`, `B6-R5`)",
+      "## 4. Ponte `stance x polarity`, Estados por Domínio (`REV7.1-N1`), FDE Numérico sem `epsilon` (`REV7.1-N4`) e `DecisionStatus` Total",
+      "### 4.1 Pré-Filtro de Elegibilidade e Tabela `Evidence.stance x Claim.polarity` (`B4-R4`, `REV7.1-N3`)",
+      "### 4.2 Estados de Consistência por Domínio (`REV7.1-N1`) e FDE Numérico sem `epsilon` (`ACH-01`, `REV7.1-N4`)",
+      "#### 4.2.1 Conjunto Fechado de `slot_consistency_status` nos 4 Domínios (`REV7.1-N1`)",
+      "#### 4.2.2 Álgebra Exata `NUMERIC_INTERVAL`, Decomposição Celular sem `epsilon` e Seleção Canônica em `O(n log n + m log m)` (`ACH-01`, `REV7.1-N4`)",
+      "### 4.3 Agregação Ortogonal: `DecisionMaterialTuple` vs. `ProvenanceTuple` (`B6-R4`, `B4-R5`, `ACH-04`, `REV7.1-N2`)",
+      "### 4.4 Tabela Normativa Total de `decision_status` por Fatia (`ACH-06`, `REV7.1-N1`)",
+      "## 5. Regra Exata de Identificabilidade Finita e Enumeração Canônica (`B2-R4`, `B5-R5`, `ACH-07`, `ACH-12`)",
+      "## 6. Linhagem vs. Cadeia Global, RFC 8785 Verdadeiro (`S1-R4`) e Concorrência SQLite (`ACH-03`, `REV7.1-N3`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_DECISION_REGISTER_v0.7.md",
+    "sha256": "5945adcbae49269c272f2debb23006b4c02afaaf937c74271d9f4d4ec5799f2f",
+    "characters": 10710,
+    "sections": [
+      "# THOTH_DECISION_REGISTER_v0.7 — Registro de Decisões Fundadoras e Matriz Completa M0 (`D-007` a `D-022`) (REV7.1)",
+      "## 1. Decisões Fundadoras Já Registradas (`D-001` a `D-006`) `(FATO DA PASTA)`",
+      "## 2. Matriz Completa de Decisões M0 — Cobertura 100% Explícita (`16/16` IDs, TODOS PENDENTES) `(PROPOSTA)`",
+      "## 3. Ficha Individual de Decisão do Responsável (`D-007` a `D-022` — TODAS PENDENTES) `(PENDENTE DE VALIDAÇÃO)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_EXPERIMENT_PLAN_v0.7.md",
+    "sha256": "f7dbf7d3fe52984939ecda9410bcb5d75794b8b4c386f404d3abb561ec143239",
+    "characters": 19853,
+    "sections": [
+      "# THOTH_EXPERIMENT_PLAN_v0.7 — Protocolos Experimentais (REV7.1: Ajustes Cirúrgicos N1 a N4 e N6)",
+      "## 1. Registro de Alterações Cirúrgicas REV7.1 (`REV7` → `REV7.1`)",
+      "## 2. Bloco 1 — Experimentos do `THOTH NEURAL` (`EXP-N1` a `EXP-N8`) `(PROPOSTA)`",
+      "## 3. Bloco 2 — Experimentos do `THOTH COGNITIVE` e `MEMORY` (`EXP-C1a` a `EXP-C9`, Marco `M2-B`) `(PROPOSTA)`",
+      "## 4. Bloco 3 — Experimentos Integrados (`EXP-I1` a `EXP-I5b`, Marco `M5`) `(PROPOSTA)`"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_IMPLEMENTATION_ROADMAP_v0.7.md",
+    "sha256": "bbf7f774cf6581e4b4e5e7cfcf09eb670a105648cf5e4ca3ab4a30c853ca8e84",
+    "characters": 11421,
+    "sections": [
+      "# THOTH_IMPLEMENTATION_ROADMAP_v0.7 — Plano de Implementação Revisado (REV7.1)",
+      "## 1. Registro de Alterações Cirúrgicas REV7.1 (`REV7` → `REV7.1`)",
+      "## 2. Sequência de Marcos (`M0` a `M6`) `(PROPOSTA)`",
+      "### 2.1 Critérios de Conclusão e Portões por Marco",
+      "## 3. Mapa de Módulos Planejado (Compatível com as 13 Pastas Oficiais — ZERO Código Criado Nesta Etapa)",
+      "## 4. Próxima Ação Obrigatória"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_INTERFACE_CONTRACTS_v0.7.md",
+    "sha256": "9f7e7c7422a83f146a53e103f64fe2cbce7b774f59bec01fe267d9d042fd40da",
+    "characters": 30279,
+    "sections": [
+      "# THOTH_INTERFACE_CONTRACTS_v0.7 — Contratos (`0.7.0-draft`), `decision_attestation`, Ed25519 Owner Auth e `P-MEM-01` (REV7.1)",
+      "## 1. Registro de Alterações Cirúrgicas REV7.1 (`REV7` → `REV7.1`, mantendo `0.7.0-draft`)",
+      "## 2. Protocolo Operacional `decision_attestation` e Autenticação Ed25519 de Rollback `(PROPOSTA)`",
+      "### 2.1 Pipeline de Canonicalização para Hash, Assinatura e Racionais",
+      "### 2.2 Regras Estritas de `decision_attestation` (`HMAC-SHA256`, `ACH-03`, `REC-03`, `REV7.1-N3`)",
+      "### 2.3 Mecanismo Concreto de Autenticação `human.owner` para Rollback (`ACH-05`, `ACH-10`, `S2-R5`, `S3-R5`)",
+      "## 3. Política Operacional Completa `P-MEM-01` (`04_MEMORY/procedural/write_policy_v0.1.yaml`) (`REV7.1-N3`) `(PROPOSTA)`",
+      "### 3.1 Matriz Individual de Pré-Condições por Operação de Escrita Semântica (`REV7.1-N3`)",
+      "## 4. Exemplos JSON Normativos (`0.7.0-draft` — Placeholders Explícitos) `(PROPOSTA)`",
+      "### 4.1 `ValidationDecision` — Segmentação Decisória com Proveniência Uniforme (`ACH-04`, `REV7.1-N2`)",
+      "### 4.1b `QueryDecision` — Decisão Uniforme (`SUSTAINED`) com Proveniência Segmentada (`PROVENANCE_SEGMENTED`)",
+      "### 4.1c `QueryDecision` — Rastreabilidade Completa de `UNDERCUTS` Parcial no Tempo (`REV7.1-N2`)",
+      "### 4.2 `ABSTAINED_UNIDENTIFIABLE` com Contadores Observados vs. Totais Completos (`ACH-07`)",
+      "### 4.3 `Rollback` com Assinatura Ed25519 Offline do Responsável (`ACH-05`, `ACH-10`)",
+      "## 5. Taxonomia de Erros (`ThothError`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_NEURAL_DESIGN_v0.7.md",
+    "sha256": "4ee9f3795c44afb0bf201071af5a1aec129db33618a552e636a8ba75bf680500",
+    "characters": 12748,
+    "sections": [
+      "# THOTH_NEURAL_DESIGN_v0.7 — Desenho Neural Revisado (REV7: Alinhamento ACH-11 e REC-01)",
+      "## 1. Registro de Alterações REV7 (`v0.6` → `v0.7`, preservando M1-R4, M3-R4 e M1-R5 validados)",
+      "## 2. Escopo Escalonado e Limites Declarados `(PROPOSTA)`",
+      "## 3. Configurações Candidatas e Comparação de Sistemas de Tokenização",
+      "## 4. Restrições T4 (`sm_75`), RAM Dinâmica Conservadora (`M3-R4`) e Fórmula Única de `MFU_approx` (`M1-R5`, `ACH-11`, `REC-01`)",
+      "### 4.1 Critério Dinâmico Conservador de CPU RAM (`M3-R4`) `(PROPOSTA)`",
+      "### 4.2 Fórmula Única e Inequívoca de `MFU_approx` (`M1-R5`, `REC-01`)",
+      "## 5. Bloqueio Jurídico de Dados, Licenças e LGPD (ZERO DOWNLOAD ANTES DE `D-008 + D-019 + D-020` — `M1-R4`)"
+    ],
+    "language_mentions": []
+  },
+  {
+    "path": "_WORKCOPY_MISSAO_01_REV7.1/THOTH_TECHNICAL_SPEC_v0.8.md",
+    "sha256": "30dc640f0ce64186a6ba87a05e04247c249cc3d9de47ceb88e6335554d7274c3",
+    "characters": 11625,
+    "sections": [
+      "# THOTH_TECHNICAL_SPEC_v0.8 — Especificação Técnica Consolidada (REV7.1)",
+      "## 1. Histórico Documental (`v0.1` → `v0.8` / REV7.1)",
+      "## 2. Invariantes Estruturais Consolidados (REV7.1)",
+      "## 3. Arquitetura Consolidada (5 Componentes Desacoplados — REV7.1) `(PROPOSTA)`",
+      "## 4. Documentos Irmãos da Revisão REV7.1 (`_WORKCOPY_MISSAO_01_REV7.1/`)"
+    ],
+    "language_mentions": []
+  }
+]

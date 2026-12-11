@@ -35,3 +35,11 @@ O log fornecido pelo responsável confirma treino A-Nano-Byte em corpus Wikipedi
 ## Limites atuais
 
 Nenhuma modificação remota ou parada de treino foi executada nesta revisão. Não há autenticação SSH funcional disponível ao agente; o último teste foi recusado. O responsável opera o terminal remoto. A suíte local de componentes do pipeline registrou 40 testes aprovados; não cobre o novo treinador contínuo em CUDA.
+
+## Complemento histórico
+
+O inventário histórico ampliado cobre 96 documentos em 10 diretórios (fundação, pesquisa, documentação e sete cópias de revisão), com 1.630.155 caracteres extraídos. Isso comprova cobertura de extração e rastreabilidade; não significa que todas as afirmações foram auditadas ou reproduzidas.
+
+Os registros de fechamento M2-A e M2-B declaram aceites técnicos históricos DEV6 e DEV9, respectivamente. Ambos mantêm 0.7.0-draft e distinguem fechamento técnico de autorização de fases futuras. As instruções posteriores do responsável nesta conversa autorizam publicação, implementação e treino contínuo; devem ser preservadas como mudança de orientação, sem reescrever o conteúdo histórico como se já autorizasse essas ações.
+
+Os registros de fechamento também mencionam pareceres independentes com slots de arquivamento reservados. A presença desses registros não substitui os próprios pareceres e logs; sua cadeia documental ainda exige conferência dos artefatos citados. O projeto completo não deve ser declarado concluído a partir do treino neural ou de uma lista de testes de componentes.
