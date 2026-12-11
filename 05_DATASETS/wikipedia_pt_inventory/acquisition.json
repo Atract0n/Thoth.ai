@@ -1,0 +1,14 @@
+{
+  "source_url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00000-of-00006.parquet",
+  "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+  "source_sha256": "059136d457150f9c033a4bdfb7fbea2eef2b6e58e03e2c0cb8275144ce99fb34",
+  "acquired_utc": "2026-12-11T12:50:26.674138+00:00",
+  "documents": 2000,
+  "splits": {
+    "train": 1824,
+    "val": 83,
+    "test": 93
+  },
+  "dataset_card": "https://huggingface.co/datasets/wikimedia/wikipedia/blob/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/README.md",
+  "status": "STAGED_FOR_REVIEW_NOT_APPROVED_FOR_TRAINING"
+}

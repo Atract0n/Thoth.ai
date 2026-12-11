@@ -1,0 +1,42 @@
+{
+  "documents": 2000,
+  "bytes": 36334027,
+  "splits": {
+    "test": 93,
+    "train": 1824,
+    "val": 83
+  },
+  "flagged": [
+    {
+      "id": "882",
+      "reasons": [
+        "email_pattern"
+      ]
+    },
+    {
+      "id": "5162",
+      "reasons": [
+        "email_pattern"
+      ]
+    }
+  ],
+  "review_scope": "automatic email/CPF patterns only; no manual clearance",
+  "documents_sha256": "7cf3d25bd81f9c29f42dc61c47bfcbce3fe4b32ffd9af6c9517abeea23aa5b17",
+  "sample_titles": [
+    "Astronomia",
+    "América Latina",
+    "Albino Forjaz de Sampaio",
+    "Anno Domini",
+    "Aquiles",
+    "Anarcocapitalismo",
+    "Anarquismo",
+    "Albert Einstein",
+    "Aquecimento global",
+    "Adriano",
+    "Alexandre (nome)",
+    "Allen",
+    "Afonso, Príncipe de Portugal (1475–1491)",
+    "A Ideia Perigosa de Darwin",
+    "Agricultura"
+  ]
+}
