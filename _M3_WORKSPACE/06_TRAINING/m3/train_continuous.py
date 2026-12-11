@@ -9,11 +9,12 @@ from prepare_shards import PreparedShards
 from cpu_checkpoint import save_checkpoint, restore_checkpoint, read_checkpoint, POINTER
 from thoth_neural.config import a_nano_byte_config
 from thoth_neural.model import ThothGPTModern
-from token_shard import Cursor
+from token_shard import Cursor, TokenShard
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--experimental-byte-corpus',action='store_true',help='Use a provenance-recorded corpus with limited automated screening')
     p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--dataset-sha256',required=True)
     p.add_argument('--run-dir',type=Path,required=True)
@@ -22,7 +23,19 @@ def main():
     p.add_argument('--max-steps',type=int,default=0,help='0 continues until stopped')
     a=p.parse_args()
     if a.checkpoint_every<1 or a.eval_every<1 or a.max_steps<0: p.error('invalid step count')
-    prepared=PreparedShards.load(a.dataset,a.dataset_sha256)
+    if a.experimental_byte_corpus:
+        import hashlib
+        payload=(a.dataset/'experimental.json').read_bytes()
+        if hashlib.sha256(payload).hexdigest()!=a.dataset_sha256: raise ValueError('dataset hash mismatch')
+        manifest=json.loads(payload)
+        if manifest['format']!='thoth.experimental.byte.v1': raise ValueError('invalid dataset format')
+        class ByteCorpus:
+            def open_split(self,split,variant,*,width):
+                if variant!='byte' or split not in {'train','val'}: raise ValueError('invalid split')
+                return TokenShard(a.dataset/split,manifest['shards'][split],width=width)
+        prepared=ByteCorpus()
+    else:
+        prepared=PreparedShards.load(a.dataset,a.dataset_sha256)
     if not torch.cuda.is_available(): raise RuntimeError('CUDA required')
     a.run_dir.mkdir(parents=True,exist_ok=True)
     import fcntl
@@ -78,7 +91,7 @@ def main():
             del saved
             progress=restore_checkpoint(checkpoints,**parts)
         cursor=Cursor(**progress['window'])
-        emit('START',step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
+        emit('START',experimental_byte_corpus=a.experimental_byte_corpus,step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
         try:
             while not stop and (not a.max_steps or progress['step']<a.max_steps):
                 if cursor.next_window==len(reader):
