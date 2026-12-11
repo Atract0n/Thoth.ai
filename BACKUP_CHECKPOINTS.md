@@ -22,3 +22,7 @@ Passe `--backup-remote "$THOTH_BACKUP_REMOTE"` ao treinador. O script de reiníc
 5. Confirme START com o passo recuperado e TRAIN_STEP crescente, seguido de REMOTE_BACKUP_VERIFIED.
 
 Não existe recuperação dos pesos da instância destruída demonstrada. Este mecanismo protege as novas execuções depois de configurado e validado no servidor. A sintaxe Python foi verificada localmente; transferência real para Drive e recuperação ponta a ponta ainda precisam de validação.
+
+## Intervalo de 30 minutos
+
+`--backup-every-seconds 1800` verifica o prazo nos checkpoints locais periódicos. O envio ocorre no primeiro checkpoint após vencer o intervalo; não é uma garantia de relógio exata. Um envio inicial é obrigatório antes do primeiro passo de uma execução nova; a parada limpa força outro envio. Destruição abrupta pode perder o progresso desde o último backup externo confirmado, incluindo o tempo de transferência em andamento. Os logs REMOTE_BACKUP_START e REMOTE_BACKUP_VERIFIED registram o passo e a confirmação.

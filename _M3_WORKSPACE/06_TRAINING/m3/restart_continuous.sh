@@ -43,7 +43,7 @@ git pull --ff-only origin main
 SHA=$(sha256sum "$DATA/experimental.json" | cut -d ' ' -f1)
 cd _M3_WORKSPACE
 nohup "$PY" -u 06_TRAINING/m3/train_continuous.py \
-  --backup-remote "$THOTH_BACKUP_REMOTE" --experimental-byte-corpus --dataset "$DATA" --dataset-sha256 "$SHA" \
+  --backup-every-seconds 1800 --backup-remote "$THOTH_BACKUP_REMOTE" --experimental-byte-corpus --dataset "$DATA" --dataset-sha256 "$SHA" \
   --run-dir "$RUN" --checkpoint-every 100 --eval-every 100 --max-steps 0 \
   >> "$RUN/console.log" 2>&1 < /dev/null 9>&- &
 PID=$!

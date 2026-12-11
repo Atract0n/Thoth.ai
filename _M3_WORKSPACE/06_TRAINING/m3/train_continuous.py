@@ -17,6 +17,7 @@ from remote_backup import backup_checkpoint
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--experimental-byte-corpus',action='store_true',help='Use a provenance-recorded corpus with limited automated screening')
+    p.add_argument('--backup-every-seconds',type=int,default=1800,help='Off-instance backup interval; initial and clean-stop backups are mandatory')
     p.add_argument('--backup-remote',required=True,help='Configured rclone remote folder outside GPU')
     p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--dataset-sha256',required=True)
@@ -26,7 +27,7 @@ def main():
     p.add_argument('--eval-every',type=int,default=100)
     p.add_argument('--max-steps',type=int,default=0,help='0 continues until stopped')
     a=p.parse_args()
-    if a.checkpoint_every<1 or a.eval_every<1 or a.max_steps<0 or a.validation_batches<0: p.error('invalid step count')
+    if a.checkpoint_every<1 or a.eval_every<1 or a.max_steps<0 or a.validation_batches<0 or a.backup_every_seconds<1: p.error('invalid step count')
     if a.experimental_byte_corpus:
         import hashlib
         payload=(a.dataset/'experimental.json').read_bytes()
@@ -67,9 +68,14 @@ def main():
         scaler=torch.amp.GradScaler('cuda')
         parts=dict(model=model,optimizer=optimizer,scheduler=scheduler,scaler=scaler)
         checkpoints=a.run_dir/'checkpoints'
-        def checkpoint(progress):
+        last_remote_backup=None
+        def checkpoint(progress,force_remote=False):
+            nonlocal last_remote_backup
             save_checkpoint(checkpoints,**parts,cursor=progress)
-            emit('REMOTE_BACKUP_VERIFIED',**backup_checkpoint(checkpoints,a.backup_remote))
+            if force_remote or last_remote_backup is None or time.monotonic()-last_remote_backup>=a.backup_every_seconds:
+                emit('REMOTE_BACKUP_START',step=progress['step'])
+                emit('REMOTE_BACKUP_VERIFIED',step=progress['step'],**backup_checkpoint(checkpoints,a.backup_remote))
+                last_remote_backup=time.monotonic()
             current=json.loads((checkpoints/POINTER).read_text())['generation']
             generations=sorted(checkpoints.glob('generation-*'),key=lambda p:p.stat().st_mtime,reverse=True)
             keep={current,*(p.name for p in generations[:2])}
@@ -146,7 +152,7 @@ def main():
                     if progress['step']%a.checkpoint_every==0:
                         checkpoint(progress)
                         emit('CHECKPOINT',step=progress['step'])
-                checkpoint(progress)
+                checkpoint(progress,force_remote=True)
                 emit('STOP',step=progress['step'])
             except BaseException as exc:
                 emit('FAIL',error=repr(exc)); raise
