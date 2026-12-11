@@ -18,9 +18,10 @@ def main():
     p.add_argument('--dataset-sha256',required=True)
     p.add_argument('--run-dir',type=Path,required=True)
     p.add_argument('--checkpoint-every',type=int,default=100)
+    p.add_argument('--eval-every',type=int,default=100)
     p.add_argument('--max-steps',type=int,default=0,help='0 continues until stopped')
     a=p.parse_args()
-    if a.checkpoint_every<1 or a.max_steps<0: p.error('invalid step count')
+    if a.checkpoint_every<1 or a.eval_every<1 or a.max_steps<0: p.error('invalid step count')
     prepared=PreparedShards.load(a.dataset,a.dataset_sha256)
     if not torch.cuda.is_available(): raise RuntimeError('CUDA required')
     a.run_dir.mkdir(parents=True,exist_ok=True)
@@ -52,6 +53,22 @@ def main():
             if generation.name not in keep and generation.is_dir() and not generation.is_symlink():
                 shutil.rmtree(generation)
 
+    def evaluate():
+        model.eval()
+        total=0.0; tokens=0
+        with prepared.open_split('val','byte',width=512) as val, torch.no_grad():
+            for index,(batch,_) in enumerate(val.batches_from(val.cursor(),batch_size=8)):
+                if index>=16: break
+                x=torch.from_numpy(batch.inputs).cuda(); y=torch.from_numpy(batch.labels).cuda()
+                mask=torch.from_numpy(batch.loss_mask).cuda()
+                with torch.autocast('cuda',dtype=torch.float16):
+                    logits,_=model(x,sdpa_backend='efficient')
+                    loss=torch.nn.functional.cross_entropy(logits[mask],y[mask],reduction='sum')
+                total+=loss.item(); tokens+=int(mask.sum())
+        if not tokens: raise ValueError('empty validation split')
+        emit('VALIDATION',loss=total/tokens,tokens=tokens)
+        model.train()
+
     with prepared.open_split('train','byte',width=512) as reader:
         if not len(reader): raise ValueError('empty training shard')
         progress=dict(step=0,epoch=0,window=asdict(reader.cursor()),dataset=a.dataset_sha256)
@@ -80,6 +97,8 @@ def main():
                 scaler.step(optimizer); scaler.update(); scheduler.step()
                 cursor=after; progress.update(step=progress['step']+1,window=asdict(cursor))
                 emit('TRAIN_STEP',step=progress['step'],epoch=progress['epoch'],loss=loss.item())
+                if progress['step']%a.eval_every==0:
+                    evaluate()
                 if progress['step']%a.checkpoint_every==0:
                     checkpoint(progress)
                     emit('CHECKPOINT',step=progress['step'])
