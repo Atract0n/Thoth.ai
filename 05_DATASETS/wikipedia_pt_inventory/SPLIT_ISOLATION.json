@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "documents": 1998,
+  "seconds": 11.175754200026859,
+  "method": "Exact normalized SHA256 duplicates and cross-split word 5-gram Jaccard threshold 0.8",
+  "input_sha256": "fa03a07a25783d988c0f594161f81a4a34b05dee49666c28e15d40f91a41e8c2"
+}
