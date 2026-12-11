@@ -1,0 +1,26 @@
+{
+  "input_documents": 2000,
+  "retained": 1998,
+  "excluded": [
+    {
+      "id": "882",
+      "reasons": [
+        "email"
+      ]
+    },
+    {
+      "id": "5162",
+      "reasons": [
+        "email"
+      ]
+    }
+  ],
+  "splits": {
+    "test": 93,
+    "train": 1822,
+    "val": 83
+  },
+  "filtered_sha256": "fa03a07a25783d988c0f594161f81a4a34b05dee49666c28e15d40f91a41e8c2",
+  "scope": "Automated email, formatted CPF and Brazilian international phone patterns; exact normalized deduplication. Does not certify absence of all personal data or cross-split near duplicates.",
+  "status": "REVIEW_IN_PROGRESS"
+}
