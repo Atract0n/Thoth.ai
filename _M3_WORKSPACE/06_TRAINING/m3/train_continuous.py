@@ -10,6 +10,7 @@ from cpu_checkpoint import save_checkpoint, restore_checkpoint, read_checkpoint,
 from thoth_neural.config import a_nano_byte_config
 from thoth_neural.model import ThothGPTModern
 from token_shard import Cursor, TokenShard
+from metrics import RamMonitor
 
 
 def main():
@@ -51,77 +52,87 @@ def main():
         nonlocal stop
         stop=True
     signal.signal(signal.SIGTERM,request_stop); signal.signal(signal.SIGINT,request_stop)
+    monitor=RamMonitor()
+    monitor.precheck()
+    monitor.start_background()
     torch.manual_seed(42)
-    model=ThothGPTModern(a_nano_byte_config(seed=42)).cuda()
-    optimizer=torch.optim.AdamW(model.parameters(),lr=3e-4)
-    scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer,lambda _:1.0)
-    scaler=torch.amp.GradScaler('cuda')
-    parts=dict(model=model,optimizer=optimizer,scheduler=scheduler,scaler=scaler)
-    checkpoints=a.run_dir/'checkpoints'
-    def checkpoint(progress):
-        save_checkpoint(checkpoints,**parts,cursor=progress)
-        current=json.loads((checkpoints/POINTER).read_text())['generation']
-        generations=sorted(checkpoints.glob('generation-*'),key=lambda p:p.stat().st_mtime,reverse=True)
-        keep={current,*(p.name for p in generations[:2])}
-        for generation in generations:
-            if generation.name not in keep and generation.is_dir() and not generation.is_symlink():
-                shutil.rmtree(generation)
-
-    def evaluate():
-        model.eval()
-        total=0.0; tokens=0; byte_count=0
-        with prepared.open_split('val','byte',width=512) as val, torch.no_grad():
-            for index,(batch,_) in enumerate(val.batches_from(val.cursor(),batch_size=8)):
-                if a.validation_batches and index>=a.validation_batches: break
-                x=torch.from_numpy(batch.inputs).cuda(); y=torch.from_numpy(batch.labels).cuda()
-                mask=torch.from_numpy(batch.loss_mask).cuda()
-                with torch.autocast('cuda',dtype=torch.float16):
-                    logits,_=model(x,sdpa_backend='efficient')
-                    loss=torch.nn.functional.cross_entropy(logits[mask],y[mask],reduction='sum')
-                total+=loss.item(); tokens+=int(mask.sum()); byte_count+=int((mask & (y>=4)).sum())
-        if not tokens: raise ValueError('empty validation split')
-        emit('VALIDATION',step=progress['step'],loss=total/tokens,bpb=total/byte_count/math.log(2) if byte_count else None,tokens=tokens,bytes=byte_count,full_split=a.validation_batches==0)
-        model.train()
-
-    with prepared.open_split('train','byte',width=512) as reader:
-        if not len(reader): raise ValueError('empty training shard')
-        progress=dict(step=0,epoch=0,window=asdict(reader.cursor()),dataset=a.dataset_sha256)
-        if (checkpoints/POINTER).exists():
-            saved=read_checkpoint(checkpoints)
-            if saved['cursor']['dataset']!=a.dataset_sha256: raise ValueError('resume dataset differs')
-            del saved
-            progress=restore_checkpoint(checkpoints,**parts)
-        cursor=Cursor(**progress['window'])
-        emit('START',experimental_byte_corpus=a.experimental_byte_corpus,step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
-        try:
-            while not stop and (not a.max_steps or progress['step']<a.max_steps):
-                if cursor.next_window==len(reader):
-                    cursor=reader.cursor(); progress['epoch']+=1
-                batch,after=next(reader.batches_from(cursor,batch_size=8))
-                x=torch.from_numpy(batch.inputs).cuda(); y=torch.from_numpy(batch.labels).cuda()
-                mask=torch.from_numpy(batch.loss_mask).cuda()
-                optimizer.zero_grad(set_to_none=True)
-                model.train()
-                with torch.autocast('cuda',dtype=torch.float16):
-                    logits,_=model(x,sdpa_backend='efficient')
-                    loss=torch.nn.functional.cross_entropy(logits[mask],y[mask])
-                if not torch.isfinite(loss): raise RuntimeError('nonfinite loss')
-                scaler.scale(loss).backward(); scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)
-                scale_before=scaler.get_scale()
-                scaler.step(optimizer); scaler.update()
-                skipped=scaler.get_scale()<scale_before
-                if not skipped: scheduler.step()
-                cursor=after; progress.update(step=progress['step']+1,window=asdict(cursor))
-                emit('TRAIN_STEP',step=progress['step'],epoch=progress['epoch'],loss=loss.item(),bpb=loss.item()*int(mask.sum())/max(1,int((mask & (y>=4)).sum()))/math.log(2),optimizer_step_applied=not skipped,lr=optimizer.param_groups[0]['lr'],grad_scale=scaler.get_scale())
-                if progress['step']%a.eval_every==0:
-                    evaluate()
-                if progress['step']%a.checkpoint_every==0:
-                    checkpoint(progress)
-                    emit('CHECKPOINT',step=progress['step'])
-            checkpoint(progress)
-            emit('STOP',step=progress['step'])
-        except BaseException as exc:
-            emit('FAIL',error=repr(exc)); raise
+    try:
+        model=ThothGPTModern(a_nano_byte_config(seed=42)).cuda()
+        optimizer=torch.optim.AdamW(model.parameters(),lr=3e-4)
+        scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer,lambda _:1.0)
+        scaler=torch.amp.GradScaler('cuda')
+        parts=dict(model=model,optimizer=optimizer,scheduler=scheduler,scaler=scaler)
+        checkpoints=a.run_dir/'checkpoints'
+        def checkpoint(progress):
+            save_checkpoint(checkpoints,**parts,cursor=progress)
+            current=json.loads((checkpoints/POINTER).read_text())['generation']
+            generations=sorted(checkpoints.glob('generation-*'),key=lambda p:p.stat().st_mtime,reverse=True)
+            keep={current,*(p.name for p in generations[:2])}
+            for generation in generations:
+                if generation.name not in keep and generation.is_dir() and not generation.is_symlink():
+                    shutil.rmtree(generation)
+    
+        def evaluate():
+            model.eval()
+            total=0.0; tokens=0; byte_count=0
+            with prepared.open_split('val','byte',width=512) as val, torch.no_grad():
+                for index,(batch,_) in enumerate(val.batches_from(val.cursor(),batch_size=8)):
+                    if a.validation_batches and index>=a.validation_batches: break
+                    monitor.check_cooperative_abort(checkpoint='before_batch')
+                    x=torch.from_numpy(batch.inputs).cuda(); y=torch.from_numpy(batch.labels).cuda()
+                    mask=torch.from_numpy(batch.loss_mask).cuda()
+                    with torch.autocast('cuda',dtype=torch.float16):
+                        logits,_=model(x,sdpa_backend='efficient')
+                        loss=torch.nn.functional.cross_entropy(logits[mask],y[mask],reduction='sum')
+                    total+=loss.item(); tokens+=int(mask.sum()); byte_count+=int((mask & (y>=4)).sum())
+            if not tokens: raise ValueError('empty validation split')
+            emit('VALIDATION',step=progress['step'],loss=total/tokens,bpb=total/byte_count/math.log(2) if byte_count else None,tokens=tokens,bytes=byte_count,full_split=a.validation_batches==0)
+            model.train()
+    
+        with prepared.open_split('train','byte',width=512) as reader:
+            if not len(reader): raise ValueError('empty training shard')
+            progress=dict(step=0,epoch=0,window=asdict(reader.cursor()),dataset=a.dataset_sha256)
+            if (checkpoints/POINTER).exists():
+                saved=read_checkpoint(checkpoints)
+                if saved['cursor']['dataset']!=a.dataset_sha256: raise ValueError('resume dataset differs')
+                del saved
+                progress=restore_checkpoint(checkpoints,**parts)
+            cursor=Cursor(**progress['window'])
+            emit('START',experimental_byte_corpus=a.experimental_byte_corpus,step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
+            try:
+                while not stop and (not a.max_steps or progress['step']<a.max_steps):
+                    if cursor.next_window==len(reader):
+                        cursor=reader.cursor(); progress['epoch']+=1
+                    batch,after=next(reader.batches_from(cursor,batch_size=8))
+                    monitor.check_cooperative_abort(checkpoint='before_batch')
+                    x=torch.from_numpy(batch.inputs).cuda(); y=torch.from_numpy(batch.labels).cuda()
+                    mask=torch.from_numpy(batch.loss_mask).cuda()
+                    optimizer.zero_grad(set_to_none=True)
+                    model.train()
+                    with torch.autocast('cuda',dtype=torch.float16):
+                        logits,_=model(x,sdpa_backend='efficient')
+                        loss=torch.nn.functional.cross_entropy(logits[mask],y[mask])
+                    if not torch.isfinite(loss): raise RuntimeError('nonfinite loss')
+                    scaler.scale(loss).backward(); scaler.unscale_(optimizer)
+                    torch.nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)
+                    monitor.check_cooperative_abort(checkpoint='before_optimizer')
+                    scale_before=scaler.get_scale()
+                    scaler.step(optimizer); scaler.update()
+                    skipped=scaler.get_scale()<scale_before
+                    if not skipped: scheduler.step()
+                    cursor=after; progress.update(step=progress['step']+1,window=asdict(cursor))
+                    emit('TRAIN_STEP',step=progress['step'],epoch=progress['epoch'],loss=loss.item(),bpb=loss.item()*int(mask.sum())/max(1,int((mask & (y>=4)).sum()))/math.log(2),optimizer_step_applied=not skipped,lr=optimizer.param_groups[0]['lr'],grad_scale=scaler.get_scale())
+                    if progress['step']%a.eval_every==0:
+                        evaluate()
+                    if progress['step']%a.checkpoint_every==0:
+                        checkpoint(progress)
+                        emit('CHECKPOINT',step=progress['step'])
+                checkpoint(progress)
+                emit('STOP',step=progress['step'])
+            except BaseException as exc:
+                emit('FAIL',error=repr(exc)); raise
+    finally:
+        monitor.stop_background()
+        emit('RAM_REPORT',**asdict(monitor.evaluate()))
 
 if __name__=='__main__': main()
