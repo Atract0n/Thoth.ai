@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'02_NEURAL_MODEL/src'),str(ROOT/'06_TRAINING/scripts')]
 import torch
 from prepare_shards import PreparedShards
-from cpu_checkpoint import save_checkpoint, restore_checkpoint
+from cpu_checkpoint import save_checkpoint, restore_checkpoint, read_checkpoint, POINTER
 from thoth_neural.config import a_nano_byte_config
 from thoth_neural.model import ThothGPTModern
 from token_shard import Cursor
@@ -46,9 +46,11 @@ def main():
     with prepared.open_split('train','byte',width=512) as reader:
         if not len(reader): raise ValueError('empty training shard')
         progress=dict(step=0,epoch=0,window=asdict(reader.cursor()),dataset=a.dataset_sha256)
-        if (checkpoints/'LATEST_COMMIT.json').exists():
+        if (checkpoints/POINTER).exists():
+            saved=read_checkpoint(checkpoints)
+            if saved['cursor']['dataset']!=a.dataset_sha256: raise ValueError('resume dataset differs')
+            del saved
             progress=restore_checkpoint(checkpoints,**parts)
-            if progress['dataset']!=a.dataset_sha256: raise ValueError('resume dataset differs')
         cursor=Cursor(**progress['window'])
         emit('START',step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
         try:
