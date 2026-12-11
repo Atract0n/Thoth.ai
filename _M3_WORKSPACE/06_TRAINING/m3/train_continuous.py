@@ -1,0 +1,80 @@
+"""Continuous CUDA training on verified prepared byte shards; resume automatically."""
+import argparse, json, signal, sys, time
+from pathlib import Path
+from dataclasses import asdict
+ROOT=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(ROOT/'02_NEURAL_MODEL/src'),str(ROOT/'06_TRAINING/scripts')]
+import torch
+from prepare_shards import PreparedShards
+from cpu_checkpoint import save_checkpoint, restore_checkpoint
+from thoth_neural.config import a_nano_byte_config
+from thoth_neural.model import ThothGPTModern
+from token_shard import Cursor
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--dataset',type=Path,required=True)
+    p.add_argument('--dataset-sha256',required=True)
+    p.add_argument('--run-dir',type=Path,required=True)
+    p.add_argument('--checkpoint-every',type=int,default=100)
+    p.add_argument('--max-steps',type=int,default=0,help='0 continues until stopped')
+    a=p.parse_args()
+    if a.checkpoint_every<1 or a.max_steps<0: p.error('invalid step count')
+    prepared=PreparedShards.load(a.dataset,a.dataset_sha256)
+    if not torch.cuda.is_available(): raise RuntimeError('CUDA required')
+    a.run_dir.mkdir(parents=True,exist_ok=True)
+    import fcntl
+    lock=(a.run_dir/'train.lock').open('w')
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    log=(a.run_dir/'train.jsonl').open('a',buffering=1)
+    def emit(event,**fields):
+        row=json.dumps(dict(time_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),event=event,**fields))
+        log.write(row+'\n'); print(row,flush=True)
+    stop=False
+    def request_stop(*_):
+        nonlocal stop
+        stop=True
+    signal.signal(signal.SIGTERM,request_stop); signal.signal(signal.SIGINT,request_stop)
+    torch.manual_seed(42)
+    model=ThothGPTModern(a_nano_byte_config(seed=42)).cuda()
+    optimizer=torch.optim.AdamW(model.parameters(),lr=3e-4)
+    scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer,lambda _:1.0)
+    scaler=torch.amp.GradScaler('cuda')
+    parts=dict(model=model,optimizer=optimizer,scheduler=scheduler,scaler=scaler)
+    checkpoints=a.run_dir/'checkpoints'
+    with prepared.open_split('train','byte',width=512) as reader:
+        if not len(reader): raise ValueError('empty training shard')
+        progress=dict(step=0,epoch=0,window=asdict(reader.cursor()),dataset=a.dataset_sha256)
+        if (checkpoints/'LATEST_COMMIT.json').exists():
+            progress=restore_checkpoint(checkpoints,**parts)
+            if progress['dataset']!=a.dataset_sha256: raise ValueError('resume dataset differs')
+        cursor=Cursor(**progress['window'])
+        emit('START',step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
+        try:
+            while not stop and (not a.max_steps or progress['step']<a.max_steps):
+                if cursor.next_window==len(reader):
+                    cursor=reader.cursor(); progress['epoch']+=1
+                batch,after=next(reader.batches_from(cursor,batch_size=8))
+                x=torch.from_numpy(batch.inputs).cuda(); y=torch.from_numpy(batch.labels).cuda()
+                mask=torch.from_numpy(batch.loss_mask).cuda()
+                optimizer.zero_grad(set_to_none=True)
+                model.train()
+                with torch.autocast('cuda',dtype=torch.float16):
+                    logits,_=model(x,sdpa_backend='efficient')
+                    loss=torch.nn.functional.cross_entropy(logits[mask],y[mask])
+                if not torch.isfinite(loss): raise RuntimeError('nonfinite loss')
+                scaler.scale(loss).backward(); scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)
+                scaler.step(optimizer); scaler.update(); scheduler.step()
+                cursor=after; progress.update(step=progress['step']+1,window=asdict(cursor))
+                emit('TRAIN_STEP',step=progress['step'],epoch=progress['epoch'],loss=loss.item())
+                if progress['step']%a.checkpoint_every==0:
+                    save_checkpoint(checkpoints,**parts,cursor=progress)
+                    emit('CHECKPOINT',step=progress['step'])
+            save_checkpoint(checkpoints,**parts,cursor=progress)
+            emit('STOP',step=progress['step'])
+        except BaseException as exc:
+            emit('FAIL',error=repr(exc)); raise
+
+if __name__=='__main__': main()
