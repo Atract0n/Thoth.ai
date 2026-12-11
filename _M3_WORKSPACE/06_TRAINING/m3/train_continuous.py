@@ -19,6 +19,7 @@ def main():
     p.add_argument('--experimental-byte-corpus',action='store_true',help='Use a provenance-recorded corpus with limited automated screening')
     p.add_argument('--backup-every-seconds',type=int,default=1800,help='Off-instance backup interval; initial and clean-stop backups are mandatory')
     p.add_argument('--backup-remote',required=True,help='Configured rclone remote folder outside GPU')
+    p.add_argument('--continue-from',type=Path,help='Explicitly transfer existing weights and optimizer to a new corpus in a new run directory')
     p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--dataset-sha256',required=True)
     p.add_argument('--run-dir',type=Path,required=True)
@@ -44,6 +45,8 @@ def main():
     if not torch.cuda.is_available(): raise RuntimeError('CUDA required')
     import subprocess
     subprocess.run(['rclone','lsf',a.backup_remote],check=True,timeout=60,stdout=subprocess.DEVNULL)
+    if a.continue_from and (a.run_dir/'checkpoints'/POINTER).exists():
+        raise ValueError('continue-from requires a new run directory; resume existing runs without it')
     a.run_dir.mkdir(parents=True,exist_ok=True)
     import fcntl
     lock=(a.run_dir/'train.lock').open('w')
@@ -121,6 +124,13 @@ def main():
                 if saved['cursor']['dataset']!=a.dataset_sha256: raise ValueError('resume dataset differs')
                 del saved
                 progress=restore_checkpoint(checkpoints,**parts)
+            if a.continue_from:
+                previous=restore_checkpoint(a.continue_from,**parts)
+                progress.update(step=previous['step'],epoch=0,window=asdict(reader.cursor()),
+                    previous_dataset=previous.get('dataset'),previous_step=previous['step'])
+                emit('CORPUS_TRANSITION',from_checkpoint=str(a.continue_from),
+                     previous_dataset=previous.get('dataset'),dataset=a.dataset_sha256,
+                     preserved_optimizer=True,step=progress['step'])
             cursor=Cursor(**progress['window'])
             if not (checkpoints/POINTER).exists(): checkpoint(progress)
             emit('START',experimental_byte_corpus=a.experimental_byte_corpus,step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
