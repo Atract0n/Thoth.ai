@@ -1,0 +1,5 @@
+thoth_adapter
+thoth_cognitive
+thoth_memory
+thoth_neural
+thoth_runtime

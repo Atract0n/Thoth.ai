@@ -1,0 +1,79 @@
+{
+  "engine_version": "0.7.0.dev9",
+  "contract_version": "0.7.0-draft",
+  "torch_imported": false,
+  "independence_classification": {
+    "algorithmic_independence_only": [
+      "oracle_brute_subsets_1d (shares RationalIntervalExact.intersect/subset_of)",
+      "oracle_brute_neg_cover_1d (shares RationalIntervalExact.subtract)",
+      "oracle_brute_fixed_point_dag (shares domain_fde_bridge, undercut_projection, justification_projection)",
+      "oracle_brute_temporal_ref (shares AggregatedSlice canonical keys)"
+    ],
+    "full_implementation_independence": [
+      "independent_interval_ref_pos_and_neg_aff (zero imports from thoth_cognitive; pure fractions.Fraction 4-tuples)",
+      "independent_interval_ref_neg_cover (zero imports from thoth_cognitive; pure fractions.Fraction 4-tuples)"
+    ]
+  },
+  "oracles": {
+    "oracle_brute_subsets_1d": {
+      "independence_level": "algorithmic",
+      "seed": 20260707,
+      "trials": 5000,
+      "cardinality_range": "n in 0..7",
+      "divergences": 0,
+      "elapsed_ms": 3738.93,
+      "status": "PASS"
+    },
+    "oracle_brute_neg_cover_1d": {
+      "independence_level": "algorithmic",
+      "seed": 20260708,
+      "trials": 3000,
+      "cardinality_range": "m in 0..6",
+      "divergences": 0,
+      "elapsed_ms": 753.77,
+      "status": "PASS"
+    },
+    "oracle_brute_fixed_point_dag": {
+      "independence_level": "algorithmic",
+      "seed": 20260909,
+      "trials": 500,
+      "cardinality_range": "card(J) in 1..7 (multi-domain + AFFIRM/NEGATE + UNDERCUTS, full-DAG comparison)",
+      "non_unique_fixed_points": 0,
+      "divergences": 0,
+      "elapsed_ms": 31547.25,
+      "status": "PASS"
+    },
+    "oracle_brute_temporal_ref": {
+      "independence_level": "algorithmic",
+      "seed": 20261010,
+      "trials": 200,
+      "interval_range": "1..10 temporal evidences/undercuts per DAG query",
+      "divergences": 0,
+      "elapsed_ms": 3611.46,
+      "status": "PASS"
+    },
+    "independent_interval_ref_pos_and_neg_aff": {
+      "independence_level": "full_implementation_zero_shared_primitives",
+      "seed": 20261301,
+      "trials": 1500,
+      "cardinality_range": "n in 0..7 (permuted, open/closed/degenerate/inf)",
+      "divergences": 0,
+      "elapsed_ms": 941.84,
+      "status": "PASS"
+    },
+    "independent_interval_ref_neg_cover": {
+      "independence_level": "full_implementation_zero_shared_primitives",
+      "seed": 20261302,
+      "trials": 1000,
+      "cardinality_range": "m in 0..6 (permuted, open/closed/degenerate/inf)",
+      "divergences": 0,
+      "elapsed_ms": 246.79,
+      "status": "PASS"
+    }
+  },
+  "prior_oracles_trials": 8700,
+  "new_independent_oracles_trials": 2500,
+  "total_oracle_trials": 11200,
+  "total_divergences": 0,
+  "overall_status": "PASS"
+}

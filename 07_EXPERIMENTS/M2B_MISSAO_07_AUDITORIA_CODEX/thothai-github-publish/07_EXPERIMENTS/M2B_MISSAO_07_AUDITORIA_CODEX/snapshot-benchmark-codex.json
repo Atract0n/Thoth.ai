@@ -1,0 +1,126 @@
+{
+  "archive_sha256": "4256759cc6dd3c14cab0db1bfbd6fb4462bec5ec71e5f5bbdfcc14c6d10486f3",
+  "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.1",
+  "sqlite": "3.53.4",
+  "method": "One warm-up per mode, then seven untraced latency samples and one separate tracemalloc run; warm read-only connection, synthetic projections, fixture setup excluded.",
+  "cases": [
+    {
+      "propositions_claims_evidences_each": 25,
+      "build": {
+        "samples_ms": [
+          0.1891,
+          0.1966,
+          0.1963,
+          0.2882,
+          0.2059,
+          0.1936,
+          0.2834
+        ],
+        "median_ms": 0.1966,
+        "peak_kib": 32.546875
+      },
+      "sqlite_readonly_load": {
+        "samples_ms": [
+          2.5161,
+          2.4461,
+          2.4759,
+          2.4146,
+          3.3128,
+          2.4039,
+          2.4239
+        ],
+        "median_ms": 2.4461,
+        "peak_kib": 119.587890625
+      }
+    },
+    {
+      "propositions_claims_evidences_each": 100,
+      "build": {
+        "samples_ms": [
+          0.5366,
+          0.527,
+          0.5274,
+          0.5217,
+          0.5309,
+          0.5147,
+          0.4791
+        ],
+        "median_ms": 0.527,
+        "peak_kib": 105.7109375
+      },
+      "sqlite_readonly_load": {
+        "samples_ms": [
+          8.3425,
+          8.6768,
+          8.8249,
+          8.2677,
+          7.6867,
+          7.6615,
+          8.1133
+        ],
+        "median_ms": 8.2677,
+        "peak_kib": 381.0068359375
+      }
+    },
+    {
+      "propositions_claims_evidences_each": 250,
+      "build": {
+        "samples_ms": [
+          1.0972,
+          1.0549,
+          1.3983,
+          1.1237,
+          1.0581,
+          1.3649,
+          1.0652
+        ],
+        "median_ms": 1.0972,
+        "peak_kib": 215.296875
+      },
+      "sqlite_readonly_load": {
+        "samples_ms": [
+          20.4723,
+          19.6499,
+          19.573,
+          20.506,
+          18.5509,
+          17.9766,
+          18.6864
+        ],
+        "median_ms": 19.573,
+        "peak_kib": 851.466796875
+      }
+    },
+    {
+      "propositions_claims_evidences_each": 10000,
+      "build": {
+        "samples_ms": [
+          88.1706,
+          90.1972,
+          93.5463,
+          91.4441,
+          90.2728,
+          88.3002,
+          87.4161
+        ],
+        "median_ms": 90.1972,
+        "peak_kib": 7686.5625
+      },
+      "sqlite_readonly_load": {
+        "samples_ms": [
+          879.2753,
+          1070.7045,
+          905.4384,
+          920.1178,
+          905.7837,
+          898.638,
+          891.8084
+        ],
+        "median_ms": 905.4384,
+        "peak_kib": 27762.7080078125
+      }
+    }
+  ]
+}

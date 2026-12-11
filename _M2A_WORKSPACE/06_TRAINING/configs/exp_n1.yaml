@@ -1,0 +1,25 @@
+experiment_id: EXP-N1
+description: "Random initialization from scratch, exact real parameter audit, L0 vs ln(V), seed divergence"
+package_version: "0.7.0.dev4"
+contract_version: "0.7.0-draft"
+data_source: "SYNTHETIC_ONLY"
+variants:
+  - A-Nano-Subword
+  - A-Nano-Byte
+seed_primary: 42
+seed_alt: 1337
+data_seed: 20260712
+batch_mode: uniform_non_special
+batch_size: 4
+seq_len: 256
+dtype: float32
+dropout: 0.0
+thresholds:
+  l0_abs_tol_from_ln_v: 0.50
+  emb_std_min: 0.018
+  emb_std_max: 0.022
+  resid_std_min: 0.0045
+  resid_std_max: 0.0072
+  min_l2_distance_between_seeds: 1.0
+  rmsnorm_max_abs_dev_from_one: 0.0
+  retrospective_relaxation_forbidden: true

@@ -1,0 +1,8 @@
+# THOTH.ai — Política de Privacidade Episódica P-EPI-01 (D-020)
+# Bloqueia persistência de conversas reais em EPISODIC até aprovação operacional dedicada.
+
+policy_id: "P-EPI-01"
+policy_version: "0.1.0-draft"
+episodic_user_content_enabled: false
+technical_audit_logs_without_pii_enabled: true
+pii_regex_is_auxiliary_layer_only: true

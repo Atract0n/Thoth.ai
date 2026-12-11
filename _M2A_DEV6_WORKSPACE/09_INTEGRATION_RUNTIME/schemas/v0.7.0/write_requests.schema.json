@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thoth.ai.local/schemas/v0.7.0/write_requests.schema.json",
+  "title": "THOTH.ai Memory Write, Attestation and Ed25519 Rollback Contracts (0.7.0-draft, M1.1 Hardened)",
+  "x-thoth-contract-version": "0.7.0-draft",
+  "x-thoth-canonical-write-digest": "sha256(RFC8785_JCS({v:1, contract_version, target_layer, operation, payload}))",
+  "$defs": {
+    "DecisionAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "key_id",
+        "issuer",
+        "audience",
+        "validation_decision_id",
+        "request_id",
+        "idempotency_key",
+        "nonce",
+        "issued_at_utc",
+        "expires_at_utc",
+        "target_layer",
+        "semantic_write_permitted",
+        "observed_head_event_seq",
+        "observed_head_event_sha256",
+        "canonical_payload_sha256",
+        "attestation_mac"
+      ],
+      "properties": {
+        "alg": { "type": "string", "const": "HMAC-SHA256" },
+        "key_id": { "type": "string", "minLength": 1 },
+        "issuer": { "type": "string", "const": "thoth.cognitive" },
+        "audience": { "type": "string", "const": "thoth.memory.write_policy" },
+        "validation_decision_id": { "type": "string", "minLength": 1 },
+        "request_id": { "type": "string", "minLength": 1 },
+        "idempotency_key": { "type": "string", "minLength": 1 },
+        "nonce": { "type": "string", "minLength": 8 },
+        "issued_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "expires_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "target_layer": { "$ref": "common_defs.schema.json#/$defs/TargetLayer" },
+        "semantic_write_permitted": { "type": "boolean" },
+        "observed_head_event_seq": { "type": "integer", "minimum": 0 },
+        "observed_head_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "canonical_payload_sha256": {
+          "$ref": "common_defs.schema.json#/$defs/Sha256Hex",
+          "description": "SHA-256 over RFC 8785 JCS of {v: 1, contract_version, target_layer, operation, payload} (M1-B02)."
+        },
+        "attestation_mac": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" }
+      }
+    },
+    "MemoryWriteOperation": {
+      "type": "string",
+      "enum": [
+        "REGISTER_SOURCE",
+        "APPEND_CLAIM",
+        "APPEND_EVIDENCE",
+        "APPEND_UNDERCUT",
+        "APPEND_JUSTIFICATION",
+        "APPEND_CONFLICT",
+        "APPEND_RETRACTION",
+        "REACTIVATE_JUSTIFICATION",
+        "UPDATE_SOURCE_STATUS"
+      ]
+    },
+    "RegisterSourcePayload": {
+      "$ref": "entities.schema.json#/$defs/Source"
+    },
+    "AppendClaimPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "proposition_key",
+        "subject_id",
+        "predicate_id",
+        "value_domain_type",
+        "domain_config",
+        "polarity",
+        "object_value",
+        "scope",
+        "origin_source_id",
+        "origin_type",
+        "quarantine_state",
+        "lifecycle_status"
+      ],
+      "properties": {
+        "claim_id": { "type": "string", "minLength": 1 },
+        "proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "subject_id": { "type": "string", "minLength": 1 },
+        "predicate_id": { "type": "string", "minLength": 1 },
+        "value_domain_type": { "$ref": "common_defs.schema.json#/$defs/ValueDomainType" },
+        "domain_config": { "type": "object" },
+        "polarity": { "$ref": "common_defs.schema.json#/$defs/ClaimPolarity" },
+        "object_value": {},
+        "normalized_value_json": { "type": ["string", "null"] },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "origin_source_id": { "type": "string", "minLength": 1 },
+        "origin_type": { "type": "string", "minLength": 1 },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" },
+        "lifecycle_status": { "$ref": "common_defs.schema.json#/$defs/ClaimLifecycleStatus" }
+      }
+    },
+    "AppendEvidencePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_id",
+        "stance",
+        "claim_id",
+        "target_evidence_id",
+        "target_justification_id",
+        "scope",
+        "excerpt_or_payload_hash",
+        "rationale",
+        "quarantine_state",
+        "intrinsic_status",
+        "created_at_utc"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "stance": { "type": "string", "enum": ["SUPPORTS", "CONTESTS"] },
+        "claim_id": { "type": "string", "minLength": 1 },
+        "target_evidence_id": { "type": "null" },
+        "target_justification_id": { "type": "null" },
+        "evidence_kind": { "type": "string", "minLength": 1 },
+        "strength_class": { "type": "string", "minLength": 1 },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "method": { "type": "string", "minLength": 1 },
+        "excerpt_or_payload_hash": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" },
+        "intrinsic_status": { "$ref": "common_defs.schema.json#/$defs/IntrinsicEvidenceStatus" },
+        "created_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "AppendUndercutPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_id",
+        "stance",
+        "claim_id",
+        "target_evidence_id",
+        "target_justification_id",
+        "scope",
+        "excerpt_or_payload_hash",
+        "rationale",
+        "quarantine_state",
+        "intrinsic_status",
+        "created_at_utc"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "stance": { "type": "string", "const": "UNDERCUTS" },
+        "claim_id": { "type": "null" },
+        "target_evidence_id": { "type": ["string", "null"], "minLength": 1 },
+        "target_justification_id": { "type": ["string", "null"], "minLength": 1 },
+        "evidence_kind": { "type": "string", "minLength": 1 },
+        "strength_class": { "type": "string", "minLength": 1 },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "method": { "type": "string", "minLength": 1 },
+        "excerpt_or_payload_hash": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" },
+        "intrinsic_status": { "$ref": "common_defs.schema.json#/$defs/IntrinsicEvidenceStatus" },
+        "created_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "target_evidence_id": { "type": "string", "minLength": 1 },
+            "target_justification_id": { "type": "null" }
+          }
+        },
+        {
+          "properties": {
+            "target_evidence_id": { "type": "null" },
+            "target_justification_id": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "AppendJustificationPayload": {
+      "$ref": "entities.schema.json#/$defs/Justification"
+    },
+    "AppendConflictPayload": {
+      "$ref": "entities.schema.json#/$defs/Conflict"
+    },
+    "AppendRetractionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_kind", "target_id"],
+      "properties": {
+        "target_kind": { "type": "string", "enum": ["EVIDENCE", "JUSTIFICATION"] },
+        "target_id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ReactivateJustificationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["justification_id", "reason"],
+      "properties": {
+        "justification_id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "UpdateSourceStatusPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "status"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "common_defs.schema.json#/$defs/SourceStatus" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "MemoryWriteRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "target_layer",
+        "operation",
+        "payload",
+        "decision_attestation",
+        "extensions"
+      ],
+      "properties": {
+        "envelope": { "$ref": "common_defs.schema.json#/$defs/Envelope" },
+        "target_layer": { "$ref": "common_defs.schema.json#/$defs/TargetLayer" },
+        "operation": { "$ref": "#/$defs/MemoryWriteOperation" },
+        "payload": { "type": "object" },
+        "decision_attestation": {
+          "oneOf": [
+            { "$ref": "#/$defs/DecisionAttestation" },
+            { "type": "null" }
+          ]
+        },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "target_layer": { "const": "SEMANTIC" } }, "required": ["target_layer"] },
+          "then": {
+            "properties": {
+              "decision_attestation": {
+                "$ref": "#/$defs/DecisionAttestation",
+                "properties": { "target_layer": { "const": "SEMANTIC" } }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "REGISTER_SOURCE" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/RegisterSourcePayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "APPEND_CLAIM" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/AppendClaimPayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "APPEND_EVIDENCE" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/AppendEvidencePayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "APPEND_UNDERCUT" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/AppendUndercutPayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "APPEND_JUSTIFICATION" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/AppendJustificationPayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "APPEND_CONFLICT" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/AppendConflictPayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "APPEND_RETRACTION" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/AppendRetractionPayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "REACTIVATE_JUSTIFICATION" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/ReactivateJustificationPayload" } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "UPDATE_SOURCE_STATUS" } }, "required": ["operation"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/UpdateSourceStatusPayload" } } }
+        }
+      ]
+    },
+    "OwnerRollbackAuthorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "owner_key_id",
+        "operation",
+        "target_event_seq",
+        "allow_cross_branch_restore",
+        "observed_head_event_seq",
+        "observed_head_event_sha256",
+        "nonce",
+        "issued_at_utc",
+        "expires_at_utc",
+        "reason",
+        "signature_hex"
+      ],
+      "properties": {
+        "alg": { "type": "string", "const": "Ed25519" },
+        "owner_key_id": { "type": "string", "minLength": 1 },
+        "operation": { "type": "string", "const": "ROLLBACK_CHECKPOINT_SWITCH" },
+        "target_event_seq": { "type": "integer", "minimum": 0 },
+        "allow_cross_branch_restore": { "type": "boolean" },
+        "observed_head_event_seq": { "type": "integer", "minimum": 1 },
+        "observed_head_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "nonce": { "type": "string", "minLength": 8 },
+        "issued_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "expires_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "reason": { "type": "string", "minLength": 1 },
+        "signature_hex": { "type": "string", "pattern": "^[0-9a-fA-F]{128}$" }
+      }
+    },
+    "RollbackRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "target_event_seq",
+        "allow_cross_branch_restore",
+        "owner_rollback_authorization"
+      ],
+      "properties": {
+        "operation": { "type": "string", "const": "ROLLBACK_CHECKPOINT_SWITCH" },
+        "target_event_seq": { "type": "integer", "minimum": 0 },
+        "allow_cross_branch_restore": { "type": "boolean" },
+        "owner_rollback_authorization": { "$ref": "#/$defs/OwnerRollbackAuthorization" },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      }
+    },
+    "RollbackReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "transaction_mode",
+        "normalization_pre_step",
+        "canonicalization",
+        "event_seq",
+        "parent_event_seq",
+        "head_event_seq",
+        "epoch_id",
+        "prev_global_event_sha256",
+        "parent_state_event_sha256",
+        "event_sha256",
+        "active_domain_event_seqs",
+        "history_deleted"
+      ],
+      "properties": {
+        "status": { "type": "string", "const": "OK" },
+        "transaction_mode": { "type": "string", "const": "BEGIN_IMMEDIATE_ATOMIC" },
+        "normalization_pre_step": { "type": "string", "const": "thoth-norm-v1-unicode-nfc" },
+        "canonicalization": { "type": "string", "const": "RFC8785_JCS_STRICT" },
+        "event_seq": { "type": "integer", "minimum": 1 },
+        "parent_event_seq": { "type": "integer", "minimum": 0 },
+        "head_event_seq": { "type": "integer", "minimum": 1 },
+        "epoch_id": { "type": "integer", "minimum": 1 },
+        "prev_global_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "parent_state_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "active_domain_event_seqs": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "history_deleted": { "type": "boolean", "const": false }
+      }
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thoth.ai.local/schemas/v0.7.0/query_decision.schema.json",
+  "title": "THOTH.ai QueryDecision, ValidationDecision and Identifiability Contracts (0.7.0-draft)",
+  "x-thoth-contract-version": "0.7.0-draft",
+  "$defs": {
+    "UndercutterRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "undercutter_id",
+        "undercutter_status",
+        "target_evidence_id",
+        "target_justification_id",
+        "source_id",
+        "scope",
+        "quarantine_state"
+      ],
+      "properties": {
+        "undercutter_id": { "type": "string", "minLength": 1 },
+        "undercutter_status": { "$ref": "common_defs.schema.json#/$defs/UndercutterStatus" },
+        "target_evidence_id": { "type": ["string", "null"], "minLength": 1 },
+        "target_justification_id": { "type": ["string", "null"], "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "target_evidence_id": { "type": "string", "minLength": 1 },
+            "target_justification_id": { "type": "null" }
+          }
+        },
+        {
+          "properties": {
+            "target_evidence_id": { "type": "null" },
+            "target_justification_id": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "FdeWitnesses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positive_witness_claim_ids", "negative_witness_claim_ids"],
+      "properties": {
+        "positive_witness_claim_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "negative_witness_claim_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ProvenanceTuple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_claim_ids",
+        "active_evidence_ids",
+        "active_justification_ids",
+        "active_source_ids",
+        "evidence_state",
+        "active_undercutter_ids",
+        "undercutter_records",
+        "fde_witnesses"
+      ],
+      "properties": {
+        "active_claim_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "active_evidence_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "active_justification_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "active_source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "evidence_state": {
+          "type": "object",
+          "additionalProperties": { "$ref": "common_defs.schema.json#/$defs/EffectiveEvidenceStatus" }
+        },
+        "active_undercutter_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "undercutter_records": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/UndercutterRecord" }
+        },
+        "fde_witnesses": { "$ref": "#/$defs/FdeWitnesses" }
+      }
+    },
+    "PropositionSlice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment_start_utc",
+        "segment_end_utc",
+        "raw_fde_value",
+        "quarantine_state",
+        "slot_consistency_status",
+        "feasible_region_exact",
+        "decision_status",
+        "open_conflict_ids",
+        "provenance_tuple"
+      ],
+      "properties": {
+        "segment_start_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "segment_end_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "raw_fde_value": { "$ref": "common_defs.schema.json#/$defs/FdeValue" },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" },
+        "slot_consistency_status": { "$ref": "common_defs.schema.json#/$defs/SlotConsistencyStatus" },
+        "feasible_region_exact": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "items": { "$ref": "common_defs.schema.json#/$defs/RationalInterval" }
+            }
+          ]
+        },
+        "decision_status": { "$ref": "common_defs.schema.json#/$defs/DecisionStatus" },
+        "open_conflict_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "provenance_tuple": { "$ref": "#/$defs/ProvenanceTuple" },
+        "preferred_hypothesis": { "type": "null" }
+      }
+    },
+    "QueryDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposition_key",
+        "query_interval",
+        "overall_decision_status",
+        "overall_provenance_status",
+        "slices"
+      ],
+      "properties": {
+        "proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "query_interval": { "$ref": "common_defs.schema.json#/$defs/QueryInterval" },
+        "overall_decision_status": { "$ref": "common_defs.schema.json#/$defs/OverallDecisionStatus" },
+        "overall_provenance_status": { "$ref": "common_defs.schema.json#/$defs/OverallProvenanceStatus" },
+        "slices": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/PropositionSlice" }
+        },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      }
+    },
+    "ObservationModelRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "model_version",
+        "admissibility_basis",
+        "enumeration_order_spec",
+        "max_hypotheses",
+        "enumeration_complete",
+        "evaluated_hypothesis_count",
+        "observed_consistent_count",
+        "observed_distinct_answer_count",
+        "total_consistent_hypothesis_count",
+        "total_distinct_query_answer_count",
+        "observation_set_sha256",
+        "observed_output",
+        "divergent_witness_hypotheses",
+        "divergent_query_values",
+        "missing_discriminating_observation"
+      ],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "model_version": { "type": "string", "minLength": 1 },
+        "admissibility_basis": { "type": "string", "minLength": 1 },
+        "enumeration_order_spec": { "type": "string", "minLength": 1 },
+        "max_hypotheses": { "type": "integer", "minimum": 1 },
+        "enumeration_complete": { "type": "boolean" },
+        "evaluated_hypothesis_count": { "type": "integer", "minimum": 0 },
+        "observed_consistent_count": { "type": "integer", "minimum": 0 },
+        "observed_distinct_answer_count": { "type": "integer", "minimum": 0 },
+        "total_consistent_hypothesis_count": { "type": ["integer", "null"], "minimum": 0 },
+        "total_distinct_query_answer_count": { "type": ["integer", "null"], "minimum": 0 },
+        "observation_set_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "observed_output": { "type": "object" },
+        "divergent_witness_hypotheses": { "type": "array", "items": { "type": "object" } },
+        "divergent_query_values": { "type": "array" },
+        "missing_discriminating_observation": { "type": ["string", "null"] }
+      },
+      "if": {
+        "properties": { "enumeration_complete": { "const": false } },
+        "required": ["enumeration_complete"]
+      },
+      "then": {
+        "properties": {
+          "total_consistent_hypothesis_count": { "type": "null" },
+          "total_distinct_query_answer_count": { "type": "null" }
+        }
+      },
+      "else": {
+        "properties": {
+          "total_consistent_hypothesis_count": { "type": "integer", "minimum": 0 },
+          "total_distinct_query_answer_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "IdentifiabilityDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query_target", "decision_status", "observation_model_ref"],
+      "properties": {
+        "query_target": { "type": "string", "minLength": 1 },
+        "decision_status": { "$ref": "common_defs.schema.json#/$defs/DecisionStatus" },
+        "observation_model_ref": { "$ref": "#/$defs/ObservationModelRef" },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      }
+    },
+    "ValidationDecisionResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["envelope", "status", "payload", "extensions"],
+      "properties": {
+        "envelope": { "$ref": "common_defs.schema.json#/$defs/Envelope" },
+        "status": { "type": "string", "enum": ["OK", "ERROR"] },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "validation_decision_id",
+            "engine_version",
+            "rule_bundle_version",
+            "decision_attestation",
+            "query_decision"
+          ],
+          "properties": {
+            "validation_decision_id": { "type": "string", "minLength": 1 },
+            "engine_version": { "type": "string", "minLength": 1 },
+            "rule_bundle_version": { "type": "string", "minLength": 1 },
+            "decision_attestation": { "$ref": "write_requests.schema.json#/$defs/DecisionAttestation" },
+            "query_decision": { "$ref": "#/$defs/QueryDecision" }
+          }
+        },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      }
+    }
+  }
+}

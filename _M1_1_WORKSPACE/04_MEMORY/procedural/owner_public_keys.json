@@ -1,0 +1,7 @@
+{
+  "_notice": "THOTH.ai READ_ONLY Owner Ed25519 Public Keyring (M1 safe fail-closed default). ZERO real or invented private/public keys are shipped in this repository. Tests inject ephemeral in-memory keys exclusively.",
+  "schema_version": "0.7.0-draft",
+  "algorithm": "Ed25519",
+  "fail_closed_on_empty": true,
+  "keys": []
+}

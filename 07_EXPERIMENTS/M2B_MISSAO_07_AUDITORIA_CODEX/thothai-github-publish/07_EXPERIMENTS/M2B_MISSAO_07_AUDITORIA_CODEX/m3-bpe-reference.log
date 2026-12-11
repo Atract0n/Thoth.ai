@@ -1,0 +1,9 @@
+test_lexicographic_tie_break (__main__.TokenizerTests.test_lexicographic_tie_break) ... ok
+test_roundtrip_and_no_unknown_on_fresh_samples (__main__.TokenizerTests.test_roundtrip_and_no_unknown_on_fresh_samples) ... ok
+test_train_only_and_manifest_binding (__main__.TokenizerTests.test_train_only_and_manifest_binding) ... ok
+test_whitespace_punctuation_and_digit_boundaries (__main__.TokenizerTests.test_whitespace_punctuation_and_digit_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK

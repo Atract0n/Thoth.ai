@@ -1,0 +1,41 @@
+experiment_id: EXP-N2
+description: "Direct forward/backward causality test (+ NC-1/NC-2/NC-3) and prefix-unique synthetic micro-batch overfit"
+package_version: "0.7.0.dev5"
+contract_version: "0.7.0-draft"
+data_source: "SYNTHETIC_ONLY"
+variants:
+  - A-Nano-Subword
+  - A-Nano-Byte
+seed: 42
+data_seed: 20260712
+causal_test:
+  dtype: float32
+  dropout: 0.0
+  batch_size: 2
+  seq_len: 64
+  cut_positions: [0, 1, 32, 62]
+  max_abs_diff_forward: 0.0
+  max_abs_grad_future_backward: 0.0
+  require_negative_controls: [NC-1, NC-2, NC-3]
+synthetic_overfit:
+  batch_mode: prefix_unique_overfit
+  batch_size: 4
+  grad_accumulation: 1
+  seq_len: 256
+  require_prefix_conflict_count: 0
+  learning_rate: 0.001
+  scheduler: constant
+  warmup_steps: 0
+  dropout: 0.0
+  weight_decay: 0.0
+  adamw_beta1: 0.9
+  adamw_beta2: 0.95
+  adamw_eps: 1.0e-8
+  grad_clip_max_norm: 1.0
+  max_steps: 300
+  early_stop_consecutive_pass_steps: 5
+  thresholds:
+    max_final_loss: 0.10
+    min_loss_reduction_ratio: 0.95
+    min_next_token_accuracy: 0.99
+    retrospective_relaxation_forbidden: true

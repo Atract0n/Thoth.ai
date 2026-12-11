@@ -1,0 +1,2 @@
+torch 2.15.0+cpu cuda_available False cuda_build None py 3.12.3
+ASSERT_CPU_ONLY_OK

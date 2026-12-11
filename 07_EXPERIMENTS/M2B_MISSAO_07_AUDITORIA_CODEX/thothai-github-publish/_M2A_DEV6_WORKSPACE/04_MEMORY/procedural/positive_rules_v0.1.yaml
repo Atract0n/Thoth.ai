@@ -1,0 +1,9 @@
+# THOTH.ai — Bundle Declarativo de Regras Positivas v0.1 (M1-F Adendo)
+# Fragmento normativo: DAG finito acíclico de slots cognitivos, sem OUT-premises e sem autoarestas.
+
+bundle_version: "positive-rules-v0.1.0-draft"
+fragment: "POSITIVE_ACYCLIC_SLOT_DAG_V01"
+forbid_out_premises: true
+acyclic_slot_dag_required: true
+forbid_reflexive_slot_edges: true
+rules: []

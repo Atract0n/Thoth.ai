@@ -1,0 +1,467 @@
+{
+  "archive_sha256": {
+    "m12": "d686280da3414ec3b6eb5dbf52363cc4947e7325cb0880c291412da02e4ddec1",
+    "dev6": "da04fb05dc3f3741ee648d6e60842e1c72182477e538c4fc9832a884a491ac50",
+    "dev9": "4256759cc6dd3c14cab0db1bfbd6fb4462bec5ec71e5f5bbdfcc14c6d10486f3"
+  },
+  "m12_scope": "All 53 members minus four explicitly identified release files",
+  "m12_excluded": [
+    "02_NEURAL_MODEL/src/thoth_neural/__init__.py",
+    "03_COGNITIVE_ARCHITECTURE/src/thoth_cognitive/__init__.py",
+    "README.md",
+    "pyproject.toml"
+  ],
+  "m12_protected": [
+    {
+      "path": ".gitignore",
+      "sha256": "65d194e23bcf7d5359a068c35469c83134142d2724c9968f9841e1d3dc75e386"
+    },
+    {
+      "path": "00_FOUNDATION/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_RESEARCH/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "04_MEMORY/procedural/__init__.py",
+      "sha256": "065eb0219e83b8ccee931513078720bcb2abf5a084cd953c9c1a94b1975b109f"
+    },
+    {
+      "path": "04_MEMORY/procedural/episodic_privacy_policy.yaml",
+      "sha256": "884c587cdb6ea81f9377da5f4eff3d150df9b1019f48191c5aa8fd94bf0e0fb8"
+    },
+    {
+      "path": "04_MEMORY/procedural/owner_public_keys.json",
+      "sha256": "40d7ddcd2670cb604a43f34444eeac9a238595aee19adc99845352274ce00592"
+    },
+    {
+      "path": "04_MEMORY/procedural/positive_rules_v0.1.yaml",
+      "sha256": "b371a50982f1d6767d41e23ac97591be32a930583b0c5680fdf099e5d9d4b31c"
+    },
+    {
+      "path": "04_MEMORY/procedural/procedural_integrity.json",
+      "sha256": "1dba43e26ee557a793635d88dfd33e5b7f78e32751210bec6109625c0921661a"
+    },
+    {
+      "path": "04_MEMORY/procedural/write_policy_v0.1.yaml",
+      "sha256": "d365080229c608ca0dcfb9ad98921a655e79dad6840a6897e659e5f3e10484be"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/__init__.py",
+      "sha256": "510ac51423a03e81b1a1f00a8bf6bd819b7386205aa0d568c4d4c15b0d9e1308"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/attestation.py",
+      "sha256": "14f6ce8eb8dd1d305549f7c574b73d7a86edcb94e7b4663318c6766fc2bb7aa4"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/owner_auth_ed25519.py",
+      "sha256": "4117be62bb49e6b379d47ca5b299d950981e2601e7a9c4959d63780712342311"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/rfc8785_jcs.py",
+      "sha256": "f8c5b58260ef40afb589237b797351e0dd3a2dbeeaf3a09cc33b41f98b682651"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/schema.sql",
+      "sha256": "7f3c1667dca4eb78b64d2695701f07cf67903a7119459431a5cf561b6fbf7caf"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/slot_dependency_validator.py",
+      "sha256": "7a97d5f04550dcf9311e90d693deeeb41c1ba579da30d9f6689acffd1d34ed37"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/thoth_norm_v1.py",
+      "sha256": "a94bec192bae3678571f9b5692b413da525d34ecc9e4ffb23d58853dfdf485d6"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/write_policy.py",
+      "sha256": "0037dd5f44ce663e8a3276dba5de68530641fde08977e42e4dd51c3375595a7a"
+    },
+    {
+      "path": "04_MEMORY/tests/test_addendum_slot_dag.py",
+      "sha256": "d42610d656bac03e7543ad816db3fd48365deed65465748a4467c400ed78e122"
+    },
+    {
+      "path": "04_MEMORY/tests/test_attestation_security.py",
+      "sha256": "0745860bd037e7383dd6bbea2da703e9b7d11ddefcc6468a8461f23badc5fb2d"
+    },
+    {
+      "path": "04_MEMORY/tests/test_jcs_rfc8785_vectors.py",
+      "sha256": "939233977e26746ccfb8366c93c6428eae09d34a63587a0a3bd1e7462e4f3c2b"
+    },
+    {
+      "path": "04_MEMORY/tests/test_m1_1_regressions.py",
+      "sha256": "1ea045b05fac8f710136dc3e784c1a0744f810170ed22b201663fd3a3bd9707a"
+    },
+    {
+      "path": "04_MEMORY/tests/test_m1_2_regressions.py",
+      "sha256": "4fffb1849193e3f45908b32e91345becad1ef6b55fef09b45492f38dcb70b070"
+    },
+    {
+      "path": "04_MEMORY/tests/test_owner_ed25519.py",
+      "sha256": "697e9ba014cebf795179cfb85bfbf5a177e83fe4065a2540a9a8dcf91397815d"
+    },
+    {
+      "path": "04_MEMORY/tests/test_write_policy_sqlite.py",
+      "sha256": "e663753f1dcd4c29d386cd19e61582c6c6003476c37b01a91d1de1f682a4ad6a"
+    },
+    {
+      "path": "05_DATASETS/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "06_TRAINING/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "07_EXPERIMENTS/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "08_EVALUATION/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/__init__.py",
+      "sha256": "f5b23fc18d315c15e6602f19e373759ee0fcba64928b57772e8f151ffa7efb7d"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/common_defs.schema.json",
+      "sha256": "ac4803f40592e53b4ab261d77a67a1a9cf93d7ebc8136943f86d7d53ad279804"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/entities.schema.json",
+      "sha256": "5fbed48598b07b4c379cda59f72f32a36aa603e860491da9ac5e3d9f1c1380fb"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/query_decision.schema.json",
+      "sha256": "674be7b27c1d6b92636668d4b646f69081ed7d52fe85cbaaf9d93b9f5fb00c76"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/slot_dependency_rule.schema.json",
+      "sha256": "f9ab6d779c743f5f62cba8ddb000d81232de93715e5d4d217711bbbde3254afe"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/write_requests.schema.json",
+      "sha256": "445eadccb62ff8d2f622e85886ccddfdae342192fe485ed83d176f938455036c"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_adapter/__init__.py",
+      "sha256": "df8c21fd92a5aea8df50bbf16c601fe462796e2426ad96481768aeec9046655a"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/__init__.py",
+      "sha256": "5ad7d7c54121dc222c454ec5be41d4c27a6613f953d9fdebb9dad5aec7a9f008"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/errors.py",
+      "sha256": "65b837ef95e12c624e5b97eb5a1a096fc065711609652ccee1d6214da2ec90cf"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/models_pydantic.py",
+      "sha256": "173b2299f3907f6a3441d08e8ce805b29ad5e2e1bafe9fd3b6c6ba6abdcb8ea5"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/schema_registry.py",
+      "sha256": "aa9d15efa6b6a14cf8a49a06de1985258033c81a74cf0a2582213be96175ab3f"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py",
+      "sha256": "6194d9cb15d7e470d611d50ebb1e2098e1ac3434f17b09021ef78d1fc0cd58c7"
+    },
+    {
+      "path": "10_CHECKPOINTS_RELEASES/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "11_DOCUMENTATION/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "12_BACKUPS/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NOTICE_PROPRIETARY.md",
+      "sha256": "326081d1fc21800bc1f458fd3a0d3c6d8604334db1b767296d754df04a0d781a"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "sha256": "89e90e1717f13dee3afcb83ceacfdb95b97980d31ab9727be981f9152e2aba67"
+    },
+    {
+      "path": "requirements-colab-compat.txt",
+      "sha256": "0284e0e7fd6a6d239464ef90bdc102b5ab3d962f7caa7e1ca78c9fff2f2b4d7a"
+    },
+    {
+      "path": "requirements-linux-py312.lock",
+      "sha256": "9e734780aa4908209cc6d27a20da3b527aac0ee9d8c67e107c5dc22e753742da"
+    },
+    {
+      "path": "requirements-windows-py315.lock",
+      "sha256": "13eb6477647b339b644b49cd352a0765c4846a50bb35e1efe4f7f9f6c0b27c1d"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "ef7f266355646c46fc7fce97432d4e902b5a641b033101cac68b738056d381db"
+    }
+  ],
+  "dev6_scope": [
+    "02_NEURAL_MODEL/",
+    "04_MEMORY/",
+    "06_TRAINING/",
+    "09_INTEGRATION_RUNTIME/"
+  ],
+  "dev6_protected": [
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/__init__.py",
+      "sha256": "ac77190bb27920f385e782817b1dc5f27e9795feff29187603835e3bad28f683"
+    },
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/batches.py",
+      "sha256": "4eeaa90fbc7fbab2ce61246da33f6c9bd04e30198468c862838e3c1a926d040a"
+    },
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/config.py",
+      "sha256": "5110c570d28296046c980c39da7caf1288ece6070bebc8901331e9d2733fbc0e"
+    },
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/inference.py",
+      "sha256": "ea383b73155005fc3577886b03e3ac69956624e860d779503339c4999d9d77b6"
+    },
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/layers.py",
+      "sha256": "823f06c97d6747c25c418e1ec3420da4420977d050a1284ffe2abdc5c480ffe1"
+    },
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/model.py",
+      "sha256": "008bb4de308752fafc448b35cef2653ecbc5708baf753757751529e71019bf98"
+    },
+    {
+      "path": "02_NEURAL_MODEL/src/thoth_neural/tokenizer.py",
+      "sha256": "6808a74b135b7812b2e3b5f095355f1a5cb25a42a1856759a4e2e9437e687ad7"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_causal_mask.py",
+      "sha256": "4bf126c15092a039c305cb446f6363e28d08e7e842feb5ccfe24bea6b7ac2337"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_init_audit.py",
+      "sha256": "e5e96a0f3badff592513a0a854d45fdaaa1bd50bb16d3a078db86ba2e54eded3"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_m2a_dev5_regressions.py",
+      "sha256": "1647cb4c68a036c63878ccefa861e88ec88448a89d68cbb54dedb5547faddc92"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_m2a_dev6_f09_ram_guardrail.py",
+      "sha256": "709da8d48946aa2b409ccc135e86c5e59cc683da2901379c2bb04549e4a366c5"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_param_counts.py",
+      "sha256": "3a55712a70456ece3a109afe3b47df7cd5a8b3d568e6dc583f6623caf46aeaa4"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_ram_and_mfu_formula.py",
+      "sha256": "2b81c392969e6490e757c9be7e98ad0d4adaeb4e21d0ec5c7677e7d71d06bda9"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_sdpa.py",
+      "sha256": "86716a40f1b5ae438b1466caa5a21fca2a7a26f28857cd3c1d9437d8f9ac3161"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_synthetic_overfit.py",
+      "sha256": "917aa72e28304e8d911bbaae039adaf510142da0957c854fa4f51b31510b0ee8"
+    },
+    {
+      "path": "02_NEURAL_MODEL/tests/test_tokenizer_and_batches.py",
+      "sha256": "ca3dd28c287e6315a445aa103edc52f01c0429e0b9808b2a9a0837c1667ba738"
+    },
+    {
+      "path": "04_MEMORY/procedural/__init__.py",
+      "sha256": "065eb0219e83b8ccee931513078720bcb2abf5a084cd953c9c1a94b1975b109f"
+    },
+    {
+      "path": "04_MEMORY/procedural/episodic_privacy_policy.yaml",
+      "sha256": "884c587cdb6ea81f9377da5f4eff3d150df9b1019f48191c5aa8fd94bf0e0fb8"
+    },
+    {
+      "path": "04_MEMORY/procedural/owner_public_keys.json",
+      "sha256": "40d7ddcd2670cb604a43f34444eeac9a238595aee19adc99845352274ce00592"
+    },
+    {
+      "path": "04_MEMORY/procedural/positive_rules_v0.1.yaml",
+      "sha256": "b371a50982f1d6767d41e23ac97591be32a930583b0c5680fdf099e5d9d4b31c"
+    },
+    {
+      "path": "04_MEMORY/procedural/procedural_integrity.json",
+      "sha256": "1dba43e26ee557a793635d88dfd33e5b7f78e32751210bec6109625c0921661a"
+    },
+    {
+      "path": "04_MEMORY/procedural/write_policy_v0.1.yaml",
+      "sha256": "d365080229c608ca0dcfb9ad98921a655e79dad6840a6897e659e5f3e10484be"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/__init__.py",
+      "sha256": "510ac51423a03e81b1a1f00a8bf6bd819b7386205aa0d568c4d4c15b0d9e1308"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/attestation.py",
+      "sha256": "14f6ce8eb8dd1d305549f7c574b73d7a86edcb94e7b4663318c6766fc2bb7aa4"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/owner_auth_ed25519.py",
+      "sha256": "4117be62bb49e6b379d47ca5b299d950981e2601e7a9c4959d63780712342311"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/rfc8785_jcs.py",
+      "sha256": "f8c5b58260ef40afb589237b797351e0dd3a2dbeeaf3a09cc33b41f98b682651"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/schema.sql",
+      "sha256": "7f3c1667dca4eb78b64d2695701f07cf67903a7119459431a5cf561b6fbf7caf"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/slot_dependency_validator.py",
+      "sha256": "7a97d5f04550dcf9311e90d693deeeb41c1ba579da30d9f6689acffd1d34ed37"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/thoth_norm_v1.py",
+      "sha256": "a94bec192bae3678571f9b5692b413da525d34ecc9e4ffb23d58853dfdf485d6"
+    },
+    {
+      "path": "04_MEMORY/src/thoth_memory/write_policy.py",
+      "sha256": "0037dd5f44ce663e8a3276dba5de68530641fde08977e42e4dd51c3375595a7a"
+    },
+    {
+      "path": "04_MEMORY/tests/test_addendum_slot_dag.py",
+      "sha256": "d42610d656bac03e7543ad816db3fd48365deed65465748a4467c400ed78e122"
+    },
+    {
+      "path": "04_MEMORY/tests/test_attestation_security.py",
+      "sha256": "0745860bd037e7383dd6bbea2da703e9b7d11ddefcc6468a8461f23badc5fb2d"
+    },
+    {
+      "path": "04_MEMORY/tests/test_jcs_rfc8785_vectors.py",
+      "sha256": "939233977e26746ccfb8366c93c6428eae09d34a63587a0a3bd1e7462e4f3c2b"
+    },
+    {
+      "path": "04_MEMORY/tests/test_m1_1_regressions.py",
+      "sha256": "1ea045b05fac8f710136dc3e784c1a0744f810170ed22b201663fd3a3bd9707a"
+    },
+    {
+      "path": "04_MEMORY/tests/test_m1_2_regressions.py",
+      "sha256": "4fffb1849193e3f45908b32e91345becad1ef6b55fef09b45492f38dcb70b070"
+    },
+    {
+      "path": "04_MEMORY/tests/test_owner_ed25519.py",
+      "sha256": "697e9ba014cebf795179cfb85bfbf5a177e83fe4065a2540a9a8dcf91397815d"
+    },
+    {
+      "path": "04_MEMORY/tests/test_write_policy_sqlite.py",
+      "sha256": "e663753f1dcd4c29d386cd19e61582c6c6003476c37b01a91d1de1f682a4ad6a"
+    },
+    {
+      "path": "06_TRAINING/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "06_TRAINING/configs/exp_n1.yaml",
+      "sha256": "b3d9e9a8b9ff55eabab79e1d436228fe6e2e3f7a72faa84ed8b3b4976ee4762b"
+    },
+    {
+      "path": "06_TRAINING/configs/exp_n2.yaml",
+      "sha256": "aced92527a2fc0cbc5e102ff98d31b9121feefd1328703ad3de9bb346dc84953"
+    },
+    {
+      "path": "06_TRAINING/configs/exp_n6a.yaml",
+      "sha256": "a28a339152c5687db9c2436f9bf4ecba83c63adad1a2531f5a5504efe5bb66ad"
+    },
+    {
+      "path": "06_TRAINING/configs/exp_n7.yaml",
+      "sha256": "c86db9b3d35d4be98a0b36bdb6d6071d294531ad1e54c3d1046cccd4d003e2b0"
+    },
+    {
+      "path": "06_TRAINING/notebooks/THOTH_M2A_COLAB_T4_v0.1.ipynb",
+      "sha256": "b5b9e7ed070f5b355226fa55a6d7fedf8d84103bea5552f9abaa03d1593a5823"
+    },
+    {
+      "path": "06_TRAINING/scripts/__init__.py",
+      "sha256": "a430018d21b7032a7aadf044ac2af9c29ea78f3fadbf30a661b499777e48b5a9"
+    },
+    {
+      "path": "06_TRAINING/scripts/checkpoint_io.py",
+      "sha256": "290838aa6f3b74ff900e2ca5ca28b4b54340d48505ae9df631e523ed827626e3"
+    },
+    {
+      "path": "06_TRAINING/scripts/metrics.py",
+      "sha256": "674e2aa26e5f3b1a5e831d657857476b259c1658d633c5d6b71e3c1ed5923c67"
+    },
+    {
+      "path": "06_TRAINING/scripts/profile_t4.py",
+      "sha256": "6acb13e12785bb3f1a3a23cc171858ec9c6086a9915acec5c3e4bc4253f8d75a"
+    },
+    {
+      "path": "06_TRAINING/scripts/train.py",
+      "sha256": "3eb6b767a942b18da4cb9bd1d1eb80f3dfd6fdfe7bac66105027c12b9cd0e20d"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/__init__.py",
+      "sha256": "f5b23fc18d315c15e6602f19e373759ee0fcba64928b57772e8f151ffa7efb7d"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/common_defs.schema.json",
+      "sha256": "ac4803f40592e53b4ab261d77a67a1a9cf93d7ebc8136943f86d7d53ad279804"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/entities.schema.json",
+      "sha256": "5fbed48598b07b4c379cda59f72f32a36aa603e860491da9ac5e3d9f1c1380fb"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/query_decision.schema.json",
+      "sha256": "674be7b27c1d6b92636668d4b646f69081ed7d52fe85cbaaf9d93b9f5fb00c76"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/slot_dependency_rule.schema.json",
+      "sha256": "f9ab6d779c743f5f62cba8ddb000d81232de93715e5d4d217711bbbde3254afe"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/schemas/v0.7.0/write_requests.schema.json",
+      "sha256": "445eadccb62ff8d2f622e85886ccddfdae342192fe485ed83d176f938455036c"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_adapter/__init__.py",
+      "sha256": "df8c21fd92a5aea8df50bbf16c601fe462796e2426ad96481768aeec9046655a"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/__init__.py",
+      "sha256": "5ad7d7c54121dc222c454ec5be41d4c27a6613f953d9fdebb9dad5aec7a9f008"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/errors.py",
+      "sha256": "65b837ef95e12c624e5b97eb5a1a096fc065711609652ccee1d6214da2ec90cf"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/models_pydantic.py",
+      "sha256": "173b2299f3907f6a3441d08e8ce805b29ad5e2e1bafe9fd3b6c6ba6abdcb8ea5"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/src/thoth_runtime/schema_registry.py",
+      "sha256": "aa9d15efa6b6a14cf8a49a06de1985258033c81a74cf0a2582213be96175ab3f"
+    },
+    {
+      "path": "09_INTEGRATION_RUNTIME/tests/test_contracts_v070.py",
+      "sha256": "6194d9cb15d7e470d611d50ebb1e2098e1ac3434f17b09021ef78d1fc0cd58c7"
+    }
+  ],
+  "checkout": {
+    "path": "C:\\Users\\llipper.ink\\AppData\\Local\\Temp\\thoth-rehearsal-2b99b21a62c542929b2f9fc3f9f11f64",
+    "verified": {
+      "m12_protected": 49,
+      "dev6_protected": 60
+    }
+  }
+}

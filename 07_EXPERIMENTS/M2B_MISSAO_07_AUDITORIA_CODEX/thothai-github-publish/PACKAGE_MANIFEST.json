@@ -1,0 +1,17 @@
+{
+  "files": {
+    "02_NEURAL_MODEL/src/thoth_neural/__init__.py": "ac77190bb27920f385e782817b1dc5f27e9795feff29187603835e3bad28f683",
+    "02_NEURAL_MODEL/src/thoth_neural/batches.py": "4eeaa90fbc7fbab2ce61246da33f6c9bd04e30198468c862838e3c1a926d040a",
+    "02_NEURAL_MODEL/src/thoth_neural/config.py": "5110c570d28296046c980c39da7caf1288ece6070bebc8901331e9d2733fbc0e",
+    "02_NEURAL_MODEL/src/thoth_neural/inference.py": "ea383b73155005fc3577886b03e3ac69956624e860d779503339c4999d9d77b6",
+    "02_NEURAL_MODEL/src/thoth_neural/layers.py": "823f06c97d6747c25c418e1ec3420da4420977d050a1284ffe2abdc5c480ffe1",
+    "02_NEURAL_MODEL/src/thoth_neural/model.py": "008bb4de308752fafc448b35cef2653ecbc5708baf753757751529e71019bf98",
+    "02_NEURAL_MODEL/src/thoth_neural/tokenizer.py": "6808a74b135b7812b2e3b5f095355f1a5cb25a42a1856759a4e2e9437e687ad7",
+    "06_TRAINING/m3/README.md": "81c768a3a14e7730b3816458c40fe6922825c085d6a13df5480a42cb802f9d15",
+    "06_TRAINING/m3/cpu_checkpoint.py": "234224ca3f0da1e4c4ed848313c646aa3f89a776886ac3dd06b7e8aff0073b2b",
+    "06_TRAINING/m3/run_resume_rtx4090.py": "276ceec5d66824fdcb273e46dc748630fb12f2d47740bebd16cf0e9df97aa762",
+    "06_TRAINING/m3/token_shard.py": "5cf36a810160fdf7842d87fd1decd607adb4094f496cf96b7b61da4cd0276d79",
+    "06_TRAINING/scripts/metrics.py": "674e2aa26e5f3b1a5e831d657857476b259c1658d633c5d6b71e3c1ed5923c67"
+  },
+  "scope": "synthetic RTX 4090 checkpoint/replay only; no real corpus"
+}

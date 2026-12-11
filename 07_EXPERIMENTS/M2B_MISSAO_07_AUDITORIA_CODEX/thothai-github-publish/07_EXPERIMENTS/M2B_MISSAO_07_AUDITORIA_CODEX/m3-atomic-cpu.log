@@ -1,0 +1,3 @@
+PASS: interrupção simulada preservou passo 50 e trajetória até o passo 62.
+PASS: nova geração no passo 63 recuperada após publicação.
+PASS: alteração no manifesto detectada pelo hash do ponteiro.

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "archive_sha256": "4256759cc6dd3c14cab0db1bfbd6fb4462bec5ec71e5f5bbdfcc14c6d10486f3",
+  "torch_version": "2.15.0+cpu",
+  "hardware": "CPU smoke",
+  "backend": "math",
+  "batch": 2,
+  "context": 8,
+  "measured_steps": 3,
+  "median_step_ms": 78.3744999935152,
+  "tokens_per_second": 202.95296563619837,
+  "first_loss": 5.89617395401001,
+  "last_loss": 5.578134536743164,
+  "scale_drops": 0,
+  "peak_vram_bytes": null
+}

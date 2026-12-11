@@ -1,0 +1,8 @@
+pydantic<3,>=2.9
+jsonschema<5,>=4.23
+PyYAML<7,>=6.0.2
+cryptography<52,>=43.0
+rfc8785<1,>=0.1.4
+
+[dev]
+pytest<10,>=8.3

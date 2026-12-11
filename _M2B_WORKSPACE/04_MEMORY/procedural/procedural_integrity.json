@@ -1,0 +1,24 @@
+{
+  "manifest_version": "1.0",
+  "contract_version": "0.7.0-draft",
+  "runtime_mutable": false,
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "write_policy_v0.1.yaml": {
+      "size_bytes": 1665,
+      "sha256": "D365080229C608CA0DCFB9AD98921A655E79DAD6840A6897E659E5F3E10484BE"
+    },
+    "episodic_privacy_policy.yaml": {
+      "size_bytes": 340,
+      "sha256": "884C587CDB6EA81F9377DA5F4EFF3D150DF9B1019F48191C5AA8FD94BF0E0FB8"
+    },
+    "positive_rules_v0.1.yaml": {
+      "size_bytes": 365,
+      "sha256": "B371A50982F1D6767D41E23AC97591BE32A930583B0C5680FDF099E5D9D4B31C"
+    },
+    "owner_public_keys.json": {
+      "size_bytes": 330,
+      "sha256": "40D7DDCD2670CB604A43F34444EEAC9A238595AEE19ADC99845352274CE00592"
+    }
+  }
+}

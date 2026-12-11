@@ -1,0 +1,9 @@
+test_bpb_invariant_under_token_segmentation (__main__.ProtocolTests.test_bpb_invariant_under_token_segmentation) ... ok
+test_resume_preserves_all_100_batch_identities (__main__.ProtocolTests.test_resume_preserves_all_100_batch_identities) ... ok
+test_seal_detects_changed_bytes (__main__.ProtocolTests.test_seal_detects_changed_bytes) ... ok
+test_training_and_evaluation_boundaries (__main__.ProtocolTests.test_training_and_evaluation_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thoth.ai.local/schemas/v0.7.0/entities.schema.json",
+  "title": "THOTH.ai Core Semantic Entities (0.7.0-draft)",
+  "x-thoth-contract-version": "0.7.0-draft",
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_type",
+        "name",
+        "author_or_org",
+        "uri_or_location",
+        "acquired_at_utc",
+        "license_spdx",
+        "content_sha256",
+        "independence_group_id",
+        "reliability_tier",
+        "status"
+      ],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "source_type": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "author_or_org": { "type": "string", "minLength": 1 },
+        "uri_or_location": { "type": "string", "minLength": 1 },
+        "acquired_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "license_spdx": { "type": "string", "minLength": 1 },
+        "content_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "independence_group_id": { "type": "string", "minLength": 1 },
+        "reliability_tier": { "$ref": "common_defs.schema.json#/$defs/ReliabilityTier" },
+        "status": { "$ref": "common_defs.schema.json#/$defs/SourceStatus" }
+      }
+    },
+    "Proposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposition_key",
+        "subject_id",
+        "predicate_id",
+        "value_domain_type",
+        "timeless_scope"
+      ],
+      "properties": {
+        "proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "subject_id": { "type": "string", "minLength": 1 },
+        "predicate_id": { "type": "string", "minLength": 1 },
+        "value_domain_type": { "$ref": "common_defs.schema.json#/$defs/ValueDomainType" },
+        "timeless_scope": { "$ref": "common_defs.schema.json#/$defs/TimelessScope" },
+        "canonical_text": { "type": ["string", "null"] }
+      }
+    },
+    "Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "proposition_key",
+        "polarity",
+        "object_value",
+        "scope",
+        "origin_source_id",
+        "origin_type",
+        "quarantine_state",
+        "lifecycle_status"
+      ],
+      "properties": {
+        "claim_id": { "type": "string", "minLength": 1 },
+        "proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "polarity": { "$ref": "common_defs.schema.json#/$defs/ClaimPolarity" },
+        "object_value": {},
+        "normalized_value_json": { "type": ["string", "null"] },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "origin_source_id": { "type": "string", "minLength": 1 },
+        "origin_type": { "type": "string", "minLength": 1 },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" },
+        "lifecycle_status": { "$ref": "common_defs.schema.json#/$defs/ClaimLifecycleStatus" }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_id",
+        "stance",
+        "claim_id",
+        "target_evidence_id",
+        "target_justification_id",
+        "evidence_kind",
+        "strength_class",
+        "scope",
+        "method",
+        "excerpt_or_payload_hash",
+        "rationale",
+        "quarantine_state",
+        "intrinsic_status",
+        "created_at_utc"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "stance": { "$ref": "common_defs.schema.json#/$defs/EvidenceStance" },
+        "claim_id": { "type": ["string", "null"], "minLength": 1 },
+        "target_evidence_id": { "type": ["string", "null"], "minLength": 1 },
+        "target_justification_id": { "type": ["string", "null"], "minLength": 1 },
+        "evidence_kind": { "type": "string", "minLength": 1 },
+        "strength_class": { "type": "string", "minLength": 1 },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "method": { "type": "string", "minLength": 1 },
+        "excerpt_or_payload_hash": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "quarantine_state": { "$ref": "common_defs.schema.json#/$defs/QuarantineState" },
+        "intrinsic_status": { "$ref": "common_defs.schema.json#/$defs/IntrinsicEvidenceStatus" },
+        "created_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" }
+      },
+      "if": {
+        "properties": { "stance": { "const": "UNDERCUTS" } },
+        "required": ["stance"]
+      },
+      "then": {
+        "properties": { "claim_id": { "type": "null" } },
+        "oneOf": [
+          {
+            "properties": {
+              "target_evidence_id": { "type": "string", "minLength": 1 },
+              "target_justification_id": { "type": "null" }
+            }
+          },
+          {
+            "properties": {
+              "target_evidence_id": { "type": "null" },
+              "target_justification_id": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "claim_id": { "type": "string", "minLength": 1 },
+          "target_evidence_id": { "type": "null" },
+          "target_justification_id": { "type": "null" }
+        }
+      }
+    },
+    "JustificationPremise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposition_key", "target_query_spec", "required_polarity"],
+      "properties": {
+        "proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "target_query_spec": { "type": "object" },
+        "required_polarity": { "$ref": "common_defs.schema.json#/$defs/ClaimPolarity" }
+      }
+    },
+    "Justification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "justification_id",
+        "target_claim_id",
+        "target_proposition_key",
+        "inference_id",
+        "in_premises",
+        "scope",
+        "evidence_ids",
+        "rule_id",
+        "rule_version",
+        "intrinsic_status"
+      ],
+      "properties": {
+        "justification_id": { "type": "string", "minLength": 1 },
+        "target_claim_id": { "type": "string", "minLength": 1 },
+        "target_proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "inference_id": { "type": "string", "minLength": 1 },
+        "in_premises": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/JustificationPremise" }
+        },
+        "scope": { "$ref": "common_defs.schema.json#/$defs/Scope" },
+        "evidence_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "rule_version": { "type": "string", "minLength": 1 },
+        "intrinsic_status": { "$ref": "common_defs.schema.json#/$defs/IntrinsicJustificationStatus" }
+      }
+    },
+    "Conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflict_id",
+        "proposition_key",
+        "conflicting_claim_ids",
+        "conflict_type",
+        "overlap_interval",
+        "status"
+      ],
+      "properties": {
+        "conflict_id": { "$ref": "common_defs.schema.json#/$defs/CanonicalConflictId" },
+        "proposition_key": { "$ref": "common_defs.schema.json#/$defs/PropositionKey" },
+        "conflicting_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "conflict_type": { "$ref": "common_defs.schema.json#/$defs/ConflictType" },
+        "overlap_interval": { "$ref": "common_defs.schema.json#/$defs/QueryInterval" },
+        "status": { "$ref": "common_defs.schema.json#/$defs/ConflictStatus" },
+        "opened_at_event_seq": { "type": ["integer", "null"], "minimum": 1 },
+        "resolved_at_event_seq": { "type": ["integer", "null"], "minimum": 1 },
+        "resolution_revision_event_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

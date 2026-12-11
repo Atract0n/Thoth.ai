@@ -1,0 +1,9 @@
+test_blocks_bad_utf8_invalid_split_empty_and_repeated_doc_id (__main__.LeakOracleTests.test_blocks_bad_utf8_invalid_split_empty_and_repeated_doc_id) ... ok
+test_distinct_docs_and_same_split_pairs (__main__.LeakOracleTests.test_distinct_docs_and_same_split_pairs) ... ok
+test_nfc_whitespace_and_controls_preserve_exact_identity (__main__.LeakOracleTests.test_nfc_whitespace_and_controls_preserve_exact_identity) ... ok
+test_threshold_includes_exactly_eighty_percent (__main__.LeakOracleTests.test_threshold_includes_exactly_eighty_percent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thoth.ai.local/schemas/v0.7.0/slot_dependency_rule.schema.json",
+  "title": "THOTH.ai Acyclic Positive Slot Rule Bundle Schema (0.7.0-draft, M1-F Addendum)",
+  "x-thoth-contract-version": "0.7.0-draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundle_version",
+    "fragment",
+    "forbid_out_premises",
+    "acyclic_slot_dag_required",
+    "forbid_reflexive_slot_edges",
+    "rules"
+  ],
+  "properties": {
+    "bundle_version": { "type": "string", "minLength": 1 },
+    "fragment": { "type": "string", "const": "POSITIVE_ACYCLIC_SLOT_DAG_V01" },
+    "forbid_out_premises": { "type": "boolean", "const": true },
+    "acyclic_slot_dag_required": { "type": "boolean", "const": true },
+    "forbid_reflexive_slot_edges": { "type": "boolean", "const": true },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "rule_version", "in_premises", "target_predicate_slot"],
+        "properties": {
+          "rule_id": { "type": "string", "minLength": 1 },
+          "rule_version": { "type": "string", "minLength": 1 },
+          "in_premises": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["predicate_slot", "required_polarity"],
+              "properties": {
+                "predicate_slot": { "type": "string", "minLength": 1 },
+                "required_polarity": { "$ref": "common_defs.schema.json#/$defs/ClaimPolarity" }
+              }
+            }
+          },
+          "target_predicate_slot": { "type": "string", "minLength": 1 },
+          "target_polarity": { "$ref": "common_defs.schema.json#/$defs/ClaimPolarity" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

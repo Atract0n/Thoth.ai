@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thoth.ai.local/schemas/v0.7.0/write_requests.schema.json",
+  "title": "THOTH.ai Memory Write, Attestation and Ed25519 Rollback Contracts (0.7.0-draft)",
+  "x-thoth-contract-version": "0.7.0-draft",
+  "$defs": {
+    "DecisionAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "key_id",
+        "issuer",
+        "audience",
+        "validation_decision_id",
+        "request_id",
+        "idempotency_key",
+        "nonce",
+        "issued_at_utc",
+        "expires_at_utc",
+        "target_layer",
+        "semantic_write_permitted",
+        "observed_head_event_seq",
+        "observed_head_event_sha256",
+        "canonical_payload_sha256",
+        "attestation_mac"
+      ],
+      "properties": {
+        "alg": { "type": "string", "const": "HMAC-SHA256" },
+        "key_id": { "type": "string", "minLength": 1 },
+        "issuer": { "type": "string", "const": "thoth.cognitive" },
+        "audience": { "type": "string", "const": "thoth.memory.write_policy" },
+        "validation_decision_id": { "type": "string", "minLength": 1 },
+        "request_id": { "type": "string", "minLength": 1 },
+        "idempotency_key": { "type": "string", "minLength": 1 },
+        "nonce": { "type": "string", "minLength": 8 },
+        "issued_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "expires_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "target_layer": { "$ref": "common_defs.schema.json#/$defs/TargetLayer" },
+        "semantic_write_permitted": { "type": "boolean" },
+        "observed_head_event_seq": { "type": "integer", "minimum": 0 },
+        "observed_head_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "canonical_payload_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "attestation_mac": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" }
+      }
+    },
+    "MemoryWriteOperation": {
+      "type": "string",
+      "enum": [
+        "REGISTER_SOURCE",
+        "APPEND_CLAIM",
+        "APPEND_EVIDENCE",
+        "APPEND_UNDERCUT",
+        "APPEND_JUSTIFICATION",
+        "APPEND_CONFLICT",
+        "APPEND_RETRACTION",
+        "UPDATE_SOURCE_STATUS"
+      ]
+    },
+    "MemoryWriteRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "target_layer",
+        "operation",
+        "payload",
+        "decision_attestation",
+        "extensions"
+      ],
+      "properties": {
+        "envelope": { "$ref": "common_defs.schema.json#/$defs/Envelope" },
+        "target_layer": { "$ref": "common_defs.schema.json#/$defs/TargetLayer" },
+        "operation": { "$ref": "#/$defs/MemoryWriteOperation" },
+        "payload": { "type": "object" },
+        "decision_attestation": {
+          "oneOf": [
+            { "$ref": "#/$defs/DecisionAttestation" },
+            { "type": "null" }
+          ]
+        },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      }
+    },
+    "OwnerRollbackAuthorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "owner_key_id",
+        "operation",
+        "target_event_seq",
+        "allow_cross_branch_restore",
+        "observed_head_event_seq",
+        "observed_head_event_sha256",
+        "nonce",
+        "issued_at_utc",
+        "expires_at_utc",
+        "reason",
+        "signature_hex"
+      ],
+      "properties": {
+        "alg": { "type": "string", "const": "Ed25519" },
+        "owner_key_id": { "type": "string", "minLength": 1 },
+        "operation": { "type": "string", "const": "ROLLBACK_CHECKPOINT_SWITCH" },
+        "target_event_seq": { "type": "integer", "minimum": 0 },
+        "allow_cross_branch_restore": { "type": "boolean" },
+        "observed_head_event_seq": { "type": "integer", "minimum": 1 },
+        "observed_head_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "nonce": { "type": "string", "minLength": 8 },
+        "issued_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "expires_at_utc": { "$ref": "common_defs.schema.json#/$defs/TimestampUtc" },
+        "reason": { "type": "string", "minLength": 1 },
+        "signature_hex": { "type": "string", "pattern": "^[0-9a-fA-F]{128}$" }
+      }
+    },
+    "RollbackRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "target_event_seq",
+        "allow_cross_branch_restore",
+        "owner_rollback_authorization"
+      ],
+      "properties": {
+        "operation": { "type": "string", "const": "ROLLBACK_CHECKPOINT_SWITCH" },
+        "target_event_seq": { "type": "integer", "minimum": 0 },
+        "allow_cross_branch_restore": { "type": "boolean" },
+        "owner_rollback_authorization": { "$ref": "#/$defs/OwnerRollbackAuthorization" },
+        "extensions": { "$ref": "common_defs.schema.json#/$defs/Extensions" }
+      }
+    },
+    "RollbackReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "transaction_mode",
+        "normalization_pre_step",
+        "canonicalization",
+        "event_seq",
+        "parent_event_seq",
+        "head_event_seq",
+        "epoch_id",
+        "prev_global_event_sha256",
+        "parent_state_event_sha256",
+        "event_sha256",
+        "active_domain_event_seqs",
+        "history_deleted"
+      ],
+      "properties": {
+        "status": { "type": "string", "const": "OK" },
+        "transaction_mode": { "type": "string", "const": "BEGIN_IMMEDIATE_ATOMIC" },
+        "normalization_pre_step": { "type": "string", "const": "thoth-norm-v1-unicode-nfc" },
+        "canonicalization": { "type": "string", "const": "RFC8785_JCS_STRICT" },
+        "event_seq": { "type": "integer", "minimum": 1 },
+        "parent_event_seq": { "type": "integer", "minimum": 0 },
+        "head_event_seq": { "type": "integer", "minimum": 1 },
+        "epoch_id": { "type": "integer", "minimum": 1 },
+        "prev_global_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "parent_state_event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "event_sha256": { "$ref": "common_defs.schema.json#/$defs/Sha256Hex" },
+        "active_domain_event_seqs": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "history_deleted": { "type": "boolean", "const": false }
+      }
+    }
+  }
+}

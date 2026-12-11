@@ -1,0 +1,22 @@
+Checkpoint publicado após os primeiros 50 passos.
+{
+  "status": "PASS",
+  "device": "cpu",
+  "steps": 100,
+  "checkpoint_after": 50,
+  "variant": "A-Nano-Byte",
+  "torch": "2.15.0+cpu",
+  "weights_optimizer_scheduler_scaler_rng": "exact",
+  "shard_sha256": "535d9ccf07a23c4a2c35a7529031c93e41ae701ce81f26b9be856eeccb6d0188",
+  "trace_sha256": "bf775692745c20b8d09c7b38ccce31cd4c421d6d6dfbedcc89bb08a55ce64bfb",
+  "final_cursor": {
+    "next_step": 100,
+    "epoch": 2,
+    "window": {
+      "manifest_sha256": "535d9ccf07a23c4a2c35a7529031c93e41ae701ce81f26b9be856eeccb6d0188",
+      "policy": "document",
+      "width": 8,
+      "next_window": 20
+    }
+  }
+}

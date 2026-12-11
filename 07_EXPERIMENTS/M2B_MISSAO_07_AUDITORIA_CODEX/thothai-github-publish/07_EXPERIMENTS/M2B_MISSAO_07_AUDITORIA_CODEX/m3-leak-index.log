@@ -1,0 +1,4 @@
+PASS: 80 corpora sintéticos, 4.800 documentos e 1373 pares detectados com paridade integral.
+PASS: limiar inclusivo de 0,80 e duplicatas curtas sem 5-gramas.
+PASS: 4.800 pares no cenário denso, sem perda de cobertura.
+PASS: 800 documentos, 213333 pares potenciais, 363 ocorrências; referência 341.8 ms, índice 23.3 ms (uma medição local).

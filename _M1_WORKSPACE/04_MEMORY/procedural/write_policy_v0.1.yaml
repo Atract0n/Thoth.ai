@@ -1,0 +1,48 @@
+# THOTH.ai — Política Operacional Declarativa P-MEM-01 (v0.1, READ_ONLY em runtime)
+# Privado e Proprietário (D-019). Base: REV7.1 CONTRACTS §3 / §3.1 + Adendo M1-F.
+
+policy_id: "P-MEM-01"
+policy_version: "0.1.0-draft"
+contract_version: "0.7.0-draft"
+runtime_mutable: false
+write_autonomy_enabled: false
+
+layers:
+  WORKING:
+    write_mode: "EPHEMERAL_RAM_ONLY"
+    max_ttl_seconds: 3600
+    can_promote_to_semantic: false
+  EPISODIC:
+    write_mode: "APPEND_ONLY_TECHNICAL_AUDIT"
+    episodic_user_content_enabled: false
+    requires_policy_for_user_content: "P-EPI-01"
+  SEMANTIC:
+    write_mode: "TRANSACTIONAL_BEGIN_IMMEDIATE"
+    require_decision_attestation: true
+    attestation_alg: "HMAC-SHA256"
+    attestation_max_ttl_seconds: 60
+    clock_skew_seconds: 5
+    require_semantic_write_permitted_before_ledger: true
+    check_idempotency_before_observed_head: true
+    require_exact_observed_head_on_new_op: true
+    rollback_requires_owner_ed25519: true
+    owner_auth_max_ttl_seconds: 300
+    forbid_quarantined_semantic_write: true
+    forbid_tier0_semantic_write: true
+    require_initial_intrinsic_status_asserted_active: true
+    allow_nested_undercuts_v01: false
+    enforce_acyclic_slot_dag_v01: true
+    revalidate_acyclicity_on_rollback_and_reactivation: true
+    operations:
+      - "REGISTER_SOURCE"
+      - "APPEND_CLAIM"
+      - "APPEND_EVIDENCE"
+      - "APPEND_UNDERCUT"
+      - "APPEND_JUSTIFICATION"
+      - "APPEND_CONFLICT"
+      - "APPEND_RETRACTION"
+      - "UPDATE_SOURCE_STATUS"
+      - "ROLLBACK_CHECKPOINT_SWITCH"
+  PROCEDURAL:
+    write_mode: "READ_ONLY"
+    runtime_write_permitted: false

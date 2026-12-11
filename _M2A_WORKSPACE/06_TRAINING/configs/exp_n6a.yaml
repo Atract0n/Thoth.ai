@@ -1,0 +1,59 @@
+experiment_id: EXP-N6a
+description: "200-step numerical stability comparison: FP16 AMP + GradScaler vs pure FP32 on identical synthetic batches"
+package_version: "0.7.0.dev4"
+contract_version: "0.7.0-draft"
+data_source: "SYNTHETIC_ONLY"
+required_hardware: "NVIDIA T4 sm_75 (Google Colab Pro)"
+variants:
+  - A-Nano-Subword
+  - A-Nano-Byte
+seed: 42
+data_seed: 20260712
+num_steps: 200
+batch_mode: structured_markov_stream
+batch_size: 4
+grad_accumulation: 1
+seq_len: 256
+markov_stream_spec:
+  active_offset: 4
+  core_size: 256
+  primary_mul: 17
+  primary_add: 13
+  secondary_mul: 31
+  secondary_add: 29
+  p_primary: 0.60
+  p_secondary: 0.25
+  p_jump: 0.15
+  step_seed_stride: 1000003
+  step_seed_mask: 2147483647
+  generation_order: "cpu_generator_col0_then_pos_1_to_T_row_vectorized"
+optimizer:
+  name: AdamW
+  peak_lr: 0.0003
+  min_lr: 0.00003
+  scheduler: linear_warmup_cosine
+  warmup_steps: 20
+  dropout: 0.0
+  weight_decay: 0.1
+  exclude_1d_and_emb_from_wd: true
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  grad_clip_max_norm: 1.0
+grad_scaler:
+  init_scale: 65536.0
+  growth_factor: 2.0
+  backoff_factor: 0.5
+  growth_interval: 2000
+  arbitrary_scale_floor_forbidden: true
+thresholds:
+  min_effective_optimizer_steps: 180
+  max_skipped_steps: 20
+  max_consecutive_skipped_steps: 5
+  step0_abs_loss_tol: 0.01
+  last20_rel_loss_tol: 0.05
+  last20_abs_loss_tol: 0.15
+  post_warmup_max_step_loss_diff: 0.50
+  min_net_loss_drop: 0.10
+  require_batch_sha256_parity: true
+  retrospective_relaxation_forbidden: true

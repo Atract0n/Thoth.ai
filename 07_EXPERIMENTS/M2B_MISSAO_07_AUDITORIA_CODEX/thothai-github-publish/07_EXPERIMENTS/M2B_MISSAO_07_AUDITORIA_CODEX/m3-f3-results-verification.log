@@ -1,0 +1,4 @@
+PASS workers=0: 100 samples, data_fraction=0.00425001, tokens/s=71629.845, F-09 passed
+PASS workers=1: 100 samples, data_fraction=0.00110159, tokens/s=73314.934, F-09 passed
+PASS workers=2: 100 samples, data_fraction=0.00117463, tokens/s=74978.095, F-09 passed
+PASS: hash, 300 measured samples, metrics and acceptance thresholds independently verified

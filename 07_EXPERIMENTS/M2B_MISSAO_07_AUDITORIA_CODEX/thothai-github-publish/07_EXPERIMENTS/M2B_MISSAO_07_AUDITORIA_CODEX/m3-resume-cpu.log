@@ -1,0 +1,2 @@
+PASS: 100 passos; perdas, cursores, LR, escala, pesos, AdamW e RNG idênticos.
+PASS: adulteração de JSON e safetensors rejeitada antes da restauração.

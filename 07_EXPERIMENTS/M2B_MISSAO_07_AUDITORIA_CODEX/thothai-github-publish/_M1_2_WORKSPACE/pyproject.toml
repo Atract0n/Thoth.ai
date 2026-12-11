@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thoth-ai-m1"
+version = "0.7.0.dev3"
+description = "THOTH.ai M1.2 Integrity-Hardened Code Foundation, Executable Contracts (0.7.0-draft), RFC 8785 JCS, Security and Transactional Policy Layer (Private & Proprietary)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "THOTH.ai Project Owner" }
+]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "pydantic>=2.9,<3",
+    "jsonschema>=4.23,<5",
+    "PyYAML>=6.0.2,<7",
+    "cryptography>=43.0,<52",
+    "rfc8785>=0.1.4,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+]
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "thoth_memory",
+    "thoth_memory.procedural",
+    "thoth_runtime",
+    "thoth_runtime.schemas_v070",
+    "thoth_neural",
+    "thoth_cognitive",
+    "thoth_adapter",
+]
+
+[tool.setuptools.package-dir]
+thoth_memory = "04_MEMORY/src/thoth_memory"
+"thoth_memory.procedural" = "04_MEMORY/procedural"
+thoth_runtime = "09_INTEGRATION_RUNTIME/src/thoth_runtime"
+"thoth_runtime.schemas_v070" = "09_INTEGRATION_RUNTIME/schemas/v0.7.0"
+thoth_neural = "02_NEURAL_MODEL/src/thoth_neural"
+thoth_cognitive = "03_COGNITIVE_ARCHITECTURE/src/thoth_cognitive"
+thoth_adapter = "09_INTEGRATION_RUNTIME/src/thoth_adapter"
+
+[tool.setuptools.package-data]
+thoth_memory = ["*.sql"]
+"thoth_memory.procedural" = ["*.yaml", "*.json"]
+"thoth_runtime.schemas_v070" = ["*.json"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -vv --strict-markers"
+pythonpath = [
+    "04_MEMORY/src",
+    "09_INTEGRATION_RUNTIME/src",
+    "02_NEURAL_MODEL/src",
+    "03_COGNITIVE_ARCHITECTURE/src",
+]
+testpaths = [
+    "04_MEMORY/tests",
+    "09_INTEGRATION_RUNTIME/tests",
+]
+markers = [
+    "m1_contracts: M1-B JSON Schema and Pydantic v2 contract tests",
+    "m1_jcs: M1-C thoth-norm-v1 and RFC 8785 JCS vector tests",
+    "m1_security: M1-D HMAC-SHA256 attestation and Ed25519 owner auth tests",
+    "m1_sqlite: M1-E SQLite transactional persistence, P-MEM-01 and concurrency tests",
+    "m1_addendum: M1-F slot dependency DAG and addendum structural tests",
+    "m1_1_regression: M1.1 corrective patch regression tests (M1-B01..B06, M1-R01..R03)",
+    "m1_2_regression: M1.2 final integrity patch regression tests (M1.1-B04-R, M1.1-B02-R)",
+]

@@ -1,0 +1,10 @@
+# THOTH.ai M1.1 Google Colab / Linux CPU Compatible Requirements (UTF-8, no BOM, LF)
+# Compatible with Python >= 3.11 (including Colab Python 3.11/3.12 runtimes).
+# For offline Linux/audit environments, install rfc8785 from offline_wheelhouse_pure/ using:
+#   pip install --no-index --find-links offline_wheelhouse_pure rfc8785==0.1.4
+pydantic>=2.9,<3
+jsonschema>=4.23,<5
+PyYAML>=6.0.2,<7
+cryptography>=43.0,<52
+rfc8785==0.1.4
+pytest>=8.3,<10
