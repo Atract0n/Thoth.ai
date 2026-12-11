@@ -14,6 +14,13 @@ def setup():
     model=ThothGPTModern(a_nano_byte_config(seed=42)).cuda()
     optimizer=torch.optim.AdamW(model.parameters(),lr=3e-4)
     return dict(model=model,optimizer=optimizer,scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer,lambda _:1.),scaler=torch.amp.GradScaler('cuda',enabled=False))
+def cpu_copy(value):
+    if isinstance(value,torch.Tensor):return value.detach().cpu()
+    if isinstance(value,dict):return {k:cpu_copy(v) for k,v in value.items()}
+    if isinstance(value,list):return [cpu_copy(v) for v in value]
+    if isinstance(value,tuple):return tuple(cpu_copy(v) for v in value)
+    return value
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--remote',required=True);a=p.parse_args()
     with tempfile.TemporaryDirectory(prefix='thoth-restore-test-') as temp:
@@ -37,7 +44,7 @@ def main():
         expected=read_checkpoint(restored)
         new=setup();actual_cursor=restore_checkpoint(restored,**new)
         assert actual_cursor==cursor
-        for key in new:compare_state(expected[key],new[key].state_dict(),key)
+        for key in new:compare_state(expected[key],cpu_copy(new[key].state_dict()),key)
         assert torch.equal(expected['rng_cpu'],torch.get_rng_state())
         for left,right in zip(expected['rng_cuda'],torch.cuda.get_rng_state_all()):assert torch.equal(left[0],right)
         print('CHECKPOINT_REMOTE_RESTORE_PASS: model, optimizer, scheduler, scaler, cursor and RNG match',flush=True)
