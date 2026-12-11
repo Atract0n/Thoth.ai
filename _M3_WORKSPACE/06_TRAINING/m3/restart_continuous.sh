@@ -5,6 +5,8 @@ REPO="$HOME/thoth-ai"
 RUN="$HOME/thoth-continuous"
 DATA="$HOME/thoth-corpus-byte"
 PY=/home/ubuntu/venvs/thoth-m3-4090/bin/python
+: "${THOTH_BACKUP_REMOTE:?Configure THOTH_BACKUP_REMOTE to an rclone remote folder first}"
+rclone lsf "$THOTH_BACKUP_REMOTE" >/dev/null
 mkdir -p "$RUN"
 exec > >(tee -a "$RUN/restart-$(date -u +%Y%m%dT%H%M%SZ).log") 2>&1
 # Hold a distinct administration lock while stopping and starting the trainer.
@@ -41,7 +43,7 @@ git pull --ff-only origin main
 SHA=$(sha256sum "$DATA/experimental.json" | cut -d ' ' -f1)
 cd _M3_WORKSPACE
 nohup "$PY" -u 06_TRAINING/m3/train_continuous.py \
-  --experimental-byte-corpus --dataset "$DATA" --dataset-sha256 "$SHA" \
+  --backup-remote "$THOTH_BACKUP_REMOTE" --experimental-byte-corpus --dataset "$DATA" --dataset-sha256 "$SHA" \
   --run-dir "$RUN" --checkpoint-every 100 --eval-every 100 --max-steps 0 \
   >> "$RUN/console.log" 2>&1 < /dev/null 9>&- &
 PID=$!

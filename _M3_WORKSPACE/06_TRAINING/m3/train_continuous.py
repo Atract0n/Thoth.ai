@@ -11,11 +11,13 @@ from thoth_neural.config import a_nano_byte_config
 from thoth_neural.model import ThothGPTModern
 from token_shard import Cursor, TokenShard
 from metrics import RamMonitor
+from remote_backup import backup_checkpoint
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--experimental-byte-corpus',action='store_true',help='Use a provenance-recorded corpus with limited automated screening')
+    p.add_argument('--backup-remote',required=True,help='Configured rclone remote folder outside GPU')
     p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--dataset-sha256',required=True)
     p.add_argument('--run-dir',type=Path,required=True)
@@ -39,6 +41,8 @@ def main():
     else:
         prepared=PreparedShards.load(a.dataset,a.dataset_sha256)
     if not torch.cuda.is_available(): raise RuntimeError('CUDA required')
+    import subprocess
+    subprocess.run(['rclone','lsf',a.backup_remote],check=True,timeout=60,stdout=subprocess.DEVNULL)
     a.run_dir.mkdir(parents=True,exist_ok=True)
     import fcntl
     lock=(a.run_dir/'train.lock').open('w')
@@ -65,6 +69,7 @@ def main():
         checkpoints=a.run_dir/'checkpoints'
         def checkpoint(progress):
             save_checkpoint(checkpoints,**parts,cursor=progress)
+            emit('REMOTE_BACKUP_VERIFIED',**backup_checkpoint(checkpoints,a.backup_remote))
             current=json.loads((checkpoints/POINTER).read_text())['generation']
             generations=sorted(checkpoints.glob('generation-*'),key=lambda p:p.stat().st_mtime,reverse=True)
             keep={current,*(p.name for p in generations[:2])}
@@ -111,6 +116,7 @@ def main():
                 del saved
                 progress=restore_checkpoint(checkpoints,**parts)
             cursor=Cursor(**progress['window'])
+            if not (checkpoints/POINTER).exists(): checkpoint(progress)
             emit('START',experimental_byte_corpus=a.experimental_byte_corpus,step=progress['step'],dataset=a.dataset_sha256,gpu=torch.cuda.get_device_name(0))
             try:
                 while not stop and (not a.max_steps or progress['step']<a.max_steps):
