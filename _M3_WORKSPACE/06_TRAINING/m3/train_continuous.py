@@ -1,5 +1,5 @@
 """Continuous CUDA training on verified prepared byte shards; resume automatically."""
-import argparse, json, signal, sys, time
+import argparse, json, signal, sys, time, shutil
 from pathlib import Path
 from dataclasses import asdict
 ROOT=Path(__file__).resolve().parents[2]
@@ -43,6 +43,15 @@ def main():
     scaler=torch.amp.GradScaler('cuda')
     parts=dict(model=model,optimizer=optimizer,scheduler=scheduler,scaler=scaler)
     checkpoints=a.run_dir/'checkpoints'
+    def checkpoint(progress):
+        save_checkpoint(checkpoints,**parts,cursor=progress)
+        current=json.loads((checkpoints/POINTER).read_text())['generation']
+        generations=sorted(checkpoints.glob('generation-*'),key=lambda p:p.stat().st_mtime,reverse=True)
+        keep={current,*(p.name for p in generations[:2])}
+        for generation in generations:
+            if generation.name not in keep and generation.is_dir() and not generation.is_symlink():
+                shutil.rmtree(generation)
+
     with prepared.open_split('train','byte',width=512) as reader:
         if not len(reader): raise ValueError('empty training shard')
         progress=dict(step=0,epoch=0,window=asdict(reader.cursor()),dataset=a.dataset_sha256)
@@ -72,9 +81,9 @@ def main():
                 cursor=after; progress.update(step=progress['step']+1,window=asdict(cursor))
                 emit('TRAIN_STEP',step=progress['step'],epoch=progress['epoch'],loss=loss.item())
                 if progress['step']%a.checkpoint_every==0:
-                    save_checkpoint(checkpoints,**parts,cursor=progress)
+                    checkpoint(progress)
                     emit('CHECKPOINT',step=progress['step'])
-            save_checkpoint(checkpoints,**parts,cursor=progress)
+            checkpoint(progress)
             emit('STOP',step=progress['step'])
         except BaseException as exc:
             emit('FAIL',error=repr(exc)); raise
