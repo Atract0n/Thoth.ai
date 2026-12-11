@@ -1,0 +1,18 @@
+{
+  "status": "STAGING_PENDING_CONTENT_REVIEW",
+  "vocabulary_size": 260,
+  "splits": {
+    "train": {
+      "documents": 1822,
+      "manifest_sha256": "25014bf3713c80b8ef08487529e0ddcfba1cc2f9139cc212421d408bcd2a1d21",
+      "windows": 65044
+    },
+    "val": {
+      "documents": 83,
+      "manifest_sha256": "a2c7eac833dd10cd81fab7f322b8e0cd0bd8100dcd40eaa30e66fd228b67ef82",
+      "windows": 2706
+    }
+  },
+  "test_documents_held_out": 93,
+  "source_documents_sha256": "fa03a07a25783d988c0f594161f81a4a34b05dee49666c28e15d40f91a41e8c2"
+}
