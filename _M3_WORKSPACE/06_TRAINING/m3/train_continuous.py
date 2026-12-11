@@ -68,6 +68,8 @@ def main():
             current=json.loads((checkpoints/POINTER).read_text())['generation']
             generations=sorted(checkpoints.glob('generation-*'),key=lambda p:p.stat().st_mtime,reverse=True)
             keep={current,*(p.name for p in generations[:2])}
+            if (checkpoints/'BEST.json').exists():
+                keep.add(json.loads((checkpoints/'BEST.json').read_text())['generation'])
             for generation in generations:
                 if generation.name not in keep and generation.is_dir() and not generation.is_symlink():
                     shutil.rmtree(generation)
@@ -87,6 +89,17 @@ def main():
                     total+=loss.item(); tokens+=int(mask.sum()); byte_count+=int((mask & (y>=4)).sum())
             if not tokens: raise ValueError('empty validation split')
             emit('VALIDATION',step=progress['step'],loss=total/tokens,bpb=total/byte_count/math.log(2) if byte_count else None,tokens=tokens,bytes=byte_count,full_split=a.validation_batches==0)
+            score=total/tokens
+            if not math.isfinite(score): raise RuntimeError('nonfinite validation loss')
+            if a.validation_batches==0 and score<progress.get('best_validation_loss',float('inf')):
+                progress['best_validation_loss']=score
+                progress['best_validation_step']=progress['step']
+                generation=save_checkpoint(checkpoints,**parts,cursor=progress)
+                best=dict(generation=generation,step=progress['step'],loss=score,dataset=a.dataset_sha256)
+                pending=checkpoints/'BEST.pending.json'
+                pending.write_text(json.dumps(best),encoding='utf-8')
+                pending.replace(checkpoints/'BEST.json')
+                emit('BEST_CHECKPOINT',**best)
             model.train()
     
         with prepared.open_split('train','byte',width=512) as reader:
