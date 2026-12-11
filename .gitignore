@@ -1,0 +1,4 @@
+/client_secret_*.json
+/rclone.conf
+/rclone-token*.json
+/acesso.txt
